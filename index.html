@@ -53,8 +53,8 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .vis{background:var(--soft);border-radius:28px;aspect-ratio:5/4;display:grid;place-items:center;padding:clamp(18px,3vw,36px);overflow:hidden}
 .vis svg{width:100%;height:100%}
 .vis.road{padding:0}
-.vis.photo{background:var(--bg);padding:clamp(10px,2vw,24px)}.vis img{display:block;width:auto;height:auto;max-width:55%;max-height:70%;margin:auto}
-a.vis{transition:transform .2s}a.vis:hover{transform:scale(1.015)}
+.vis.photo{background:var(--bg);padding:clamp(10px,2vw,24px)}.vis .hit{display:block;width:55%;max-height:70%;margin:auto;transition:transform .2s}.vis .hit img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}.vis .hit.on{transform:scale(1.02)}.vis .hit.off{cursor:default}
+
 @media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj .vis{order:-1}.proj.rev .txt{order:0}}
 </style>
 <main class="wrap" id="projets">
@@ -62,14 +62,14 @@ a.vis{transition:transform .2s}a.vis:hover{transform:scale(1.015)}
     <div class="txt"><div class="num">Projet 01</div><h2>La Boutique des Bacs</h2>
       <p>Un site vitrine pour la vente de doudounes à l'effigie du CIFA.</p>
       <a class="go" href="https://boutique.jmb.cam/" target="_blank" rel="noopener">Voir la boutique <span aria-hidden="true">→</span></a></div>
-    <a class="vis photo" href="https://boutique.jmb.cam/" target="_blank" rel="noopener" aria-label="Ouvrir le site de La Boutique des Bacs"><img src="doudoune.webp?v=4" alt="Doudoune sans manches noire avec le logo CIFA" width="390" height="651"></a>
+    <div class="vis photo"><a class="hit" href="https://boutique.jmb.cam/" target="_blank" rel="noopener" aria-label="Ouvrir le site de La Boutique des Bacs"><img src="doudoune.webp?v=4" alt="Doudoune sans manches noire avec le logo CIFA" width="390" height="651"></a></div>
   </section>
   <section class="proj rev">
     <div class="txt"><div class="num">Projet 02</div><h2>Examen blanc du code de la route</h2>
       <p>Un entraînement au code en ligne, comme le vrai examen, pour réviser avec ma classe.</p>
       <ul class="pts"><li>40 questions tirées au hasard parmi 103</li><li>30 secondes par question, comme à l'examen</li><li>Note sur 40 et correction détaillée à la fin</li></ul>
       <a class="go" id="codeLink" href="/code/">Passer l'examen <span aria-hidden="true">→</span></a></div>
-    <a class="vis photo" href="/code/" aria-label="Passer l'examen du code"><img src="code-route.webp" alt="Panneau rond rouge Code de la Route" width="391" height="391"></a>
+    <div class="vis photo"><a class="hit" href="/code/" aria-label="Passer l'examen du code"><img src="code-route.webp" alt="Panneau rond rouge Code de la Route" width="391" height="391"></a></div>
   </section>
 </main>
 
@@ -82,6 +82,18 @@ footer b{color:var(--ink)}footer i{font-style:normal;color:var(--acc)}
 
 <script>
 {document.getElementById('codeLink').href='/code/';}
+
+{
+for(const a of document.querySelectorAll('.vis .hit')){
+  const img=a.querySelector('img');let data=null,cw=0,ch=0;
+  const prep=()=>{try{const c=document.createElement('canvas');cw=c.width=img.naturalWidth;ch=c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);data=x.getImageData(0,0,cw,ch).data}catch(e){data=null}};
+  if(img.complete)prep();else img.addEventListener('load',prep);
+  const solid=ev=>{if(!data)return true;const r=img.getBoundingClientRect();const px=Math.floor((ev.clientX-r.left)/r.width*cw),py=Math.floor((ev.clientY-r.top)/r.height*ch);if(px<0||py<0||px>=cw||py>=ch)return false;return data[(py*cw+px)*4+3]>40};
+  a.addEventListener('mousemove',ev=>{const s=solid(ev);a.classList.toggle('on',s);a.classList.toggle('off',!s)});
+  a.addEventListener('mouseleave',()=>a.classList.remove('on','off'));
+  a.addEventListener('click',ev=>{if(ev.clientX||ev.clientY){if(!solid(ev))ev.preventDefault()}});
+}
+}
 </script>
 </body>
 </html>
