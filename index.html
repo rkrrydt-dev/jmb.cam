@@ -172,9 +172,10 @@ function move(){
   if(eats){score++;sc.textContent='SCORE '+score;food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
   draw();
 }
-function win(){alive=false;clearInterval(timer);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P", monospace';ctx.textAlign='center';ctx.fillText('GAGNÉ !',COLS*CELL/2,ROWS*CELL/2-40);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
+function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}}
+function win(){alive=false;clearInterval(timer);rec();ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P", monospace';ctx.textAlign='center';ctx.fillText('GAGNÉ !',COLS*CELL/2,ROWS*CELL/2-40);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
 function over(){alive=false;clearInterval(timer);
-  if(!auto&&score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
+  if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
 function start(){size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
 play.addEventListener('click',()=>{auto=false;start()});
