@@ -64,6 +64,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .joueur .lignes span{color:var(--txt)}
 .mini{display:flex;gap:12px;flex-wrap:wrap;border-top:2px solid #22325f;padding-top:8px;font-size:19px;color:var(--mut)}
 .mini b{color:#fff;font-weight:400}
+.trk{font-size:18px;text-decoration:none;margin-top:auto}
+.trk:hover{text-decoration:underline}
+.lignes small{color:var(--mut);font-size:17px}
+.equipe{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.equipe span{background:var(--nuit2);border:2px solid #2a3c70;padding:4px 10px;font-size:20px}.equipe b{color:var(--gold);font-weight:400}
 footer{position:relative;z-index:1;text-align:left;color:var(--mut);max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 40px}
 .retour{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:var(--gold);color:#1b1b1b;text-decoration:none;font:11px "Press Start 2P";box-shadow:4px 4px 0 #8a6d00}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -78,6 +82,7 @@ footer{position:relative;z-index:1;text-align:left;color:var(--mut);max-width:11
       <h1>NCEZC</h1>
       <span class="jeu" id="jeu">VALORANT</span>
       <p>La team. Nos tournois, nos victoires et les stats de chaque joueur.</p>
+      <div class="equipe" id="equipe"></div>
     </div>
     <img class="ile" src="../ile-ncezc.webp?v=3" alt="L'île flottante NCEZC avec son château" width="264" height="301">
   </header>
@@ -91,7 +96,7 @@ footer{position:relative;z-index:1;text-align:left;color:var(--mut);max-width:11
 </div>
 <footer><p>© 2026 NCEZC · JMB</p></footer>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 (()=>{
 const D=window.NCEZC||{joueurs:[],tournois:[],matchs:[]};
@@ -100,6 +105,7 @@ const fD=s=>s?s.split('-').reverse().join('/'):'';
 const $=id=>document.getElementById(id);
 const T=D.tournois||[],M=(D.matchs||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')),J=D.joueurs||[];
 if(D.jeu)$('jeu').textContent=D.jeu.toUpperCase();
+const E=D.equipe;if(E)$('equipe').innerHTML=`<span>Premier : <b>${esc(E.nom)}</b> ${esc(E.tag||'')}</span><span>${esc(E.region)} · ${esc(E.division)}</span><span>Classement <b>${esc(E.classement)}</b></span>${E.lien?`<a href="${esc(E.lien)}" target="_blank" rel="noopener" style="align-self:center">Voir l'équipe ▶</a>`:''}`;
 
 /* Chiffres clés */
 const v=M.filter(m=>m.resultat==='V').length,enCours=T.filter(t=>t.statut==='en cours').length;
@@ -120,14 +126,14 @@ $('matchs').innerHTML=M.length?`<div class="tw"><table><thead><tr><th>Date</th><
 const st={};J.forEach(j=>st[j.pseudo]={m:0,k:0,d:0,a:0,acs:0,v:0});
 for(const m of M)for(const [p,s] of Object.entries(m.stats||{})){const x=st[p]=st[p]||{m:0,k:0,d:0,a:0,acs:0,v:0};x.m++;x.k+=+s.k||0;x.d+=+s.d||0;x.a+=+s.a||0;x.acs+=+s.acs||0;if(m.resultat==='V')x.v++}
 const kd=x=>x.d?(x.k/x.d).toFixed(2):(x.k?x.k.toFixed(2):'—');
-const acs=x=>x.m?Math.round(x.acs/x.m):0;
-const rows=Object.entries(st).filter(([,x])=>x.m).sort((a,b)=>acs(b[1])-acs(a[1])||(b[1].k-a[1].k));
-$('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</th><th>Joueur</th><th class="n">Matchs</th><th class="n">Kills</th><th class="n">Morts</th><th class="n">Assists</th><th class="n">K/D</th><th class="n">ACS moyen</th></tr></thead><tbody>${rows.map(([p,x],i)=>{const j=J.find(q=>q.pseudo===p);return`<tr class="${i===0?'top1':''}"><td>${i===0?'👑':i+1}</td><td>${j&&j.image?`<img class="tete" src="${esc(j.image)}" alt="">`:''}${esc(p)}</td><td class="n">${x.m}</td><td class="n">${x.k}</td><td class="n">${x.d}</td><td class="n">${x.a}</td><td class="n">${kd(x)}</td><td class="n">${acs(x)}</td></tr>`}).join('')}</tbody></table></div><p style="color:var(--mut);margin:10px 0 0">Classement par score de combat moyen (ACS).</p>`
+const acsOf=(p,x)=>{const j=J.find(q=>q.pseudo===p);return j&&j.acsPremier?Math.round(j.acsPremier):(x.m&&x.acs?Math.round(x.acs/x.m):0)};const acs=x=>x.m?Math.round(x.acs/x.m):0;
+const rows=Object.entries(st).filter(([,x])=>x.m).sort((a,b)=>acsOf(b[0],b[1])-acsOf(a[0],a[1])||(b[1].k-a[1].k));
+$('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</th><th>Joueur</th><th class="n">Matchs</th><th class="n">Kills</th><th class="n">Morts</th><th class="n">Assists</th><th class="n">K/D</th><th class="n">ACS moyen</th></tr></thead><tbody>${rows.map(([p,x],i)=>{const j=J.find(q=>q.pseudo===p);return`<tr class="${i===0?'top1':''}"><td>${i===0?'👑':i+1}</td><td>${j&&j.image?`<img class="tete" src="${esc(j.image)}" alt="">`:''}${esc(p)}</td><td class="n">${x.m}</td><td class="n">${x.k}</td><td class="n">${x.d}</td><td class="n">${x.a}</td><td class="n">${kd(x)}</td><td class="n">${acsOf(p,x)||'—'}</td></tr>`}).join('')}</tbody></table></div><p style="color:var(--mut);margin:10px 0 0">Matchs Premier de NCEC Corp. Classement par score de combat moyen (ACS) en Premier.${D.majLe?' Stats tracker.gg du '+fD(D.majLe)+'.':''}</p>`
   :'<div class="vide">Le classement apparaîtra dès que les stats du premier match seront ajoutées.</div>';
 
 /* Roster */
 const couleurs=['#ff4655','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#ef7d32'];
-$('roster').innerHTML=J.map((j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3>${j.role?`<div class="role">${esc(j.role)}</div>`:''}<div class="lignes">${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.rang?`Rang : <span>${esc(j.rang)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${x.m?`<div class="mini"><span>K/D <b>${kd(x)}</b></span><span>ACS <b>${acs(x)}</b></span><span>Matchs <b>${x.m}</b></span></div>`:''}</article>`}).join('');
+$('roster').innerHTML=J.map((j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3>${j.role?`<div class="role">${esc(j.role)}</div>`:''}<div class="lignes">${j.rang?`Rang : <span>${esc(j.rang)}</span>${j.peak&&j.peak!==j.rang?` <small>(max ${esc(j.peak)})</small>`:''}<br>`:''}${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${j.saison?`<div class="mini"><span>K/D <b>${j.saison.kd.toFixed(2)}</b></span><span>ACS <b>${Math.round(j.saison.acs)}</b></span><span>Victoires <b>${esc(j.saison.win)}</b></span><span>HS <b>${esc(j.saison.hs)}</b></span><span>Matchs <b>${j.saison.matchs}</b></span></div>`:''}${j.tracker?`<a class="trk" href="${esc(j.tracker)}" target="_blank" rel="noopener">${esc(j.riot||'Profil')} · tracker.gg ▶</a>`:''}</article>`}).join('');
 })();
 </script>
 </body>
