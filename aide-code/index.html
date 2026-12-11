@@ -58,8 +58,9 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
 .perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-top:24px}
 .pm{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .pm:hover{border-color:var(--blue);transform:translateY(-3px)}
-.pm .big{width:100%;height:150px;border-radius:18px;background:var(--tint);display:grid;place-items:center}
-.pm .big svg{width:190px;height:110px}
+.pm .big{width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:var(--tint)}
+.pm .big img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.pm:hover .big img{transform:scale(1.04)}
 .pm h3{font-size:38px}
 .pm p{margin:0;color:var(--mut)}
 .pm ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
@@ -71,14 +72,14 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
   <p class="sub">Clique sur le permis que tu prépares pour accéder à ses cours et à son examen blanc.</p>
   <div class="perms">
     <a class="pm" href="/aide-code/permis-b/">
-      <div class="big"><svg viewBox="0 0 190 110" aria-hidden="true"><path d="M20 72 Q24 40 60 36 L80 18 Q90 10 104 10 H128 Q142 10 152 22 L168 40 Q182 44 184 62 V80 H16Z" fill="#0b4ea2"/><path d="M84 22 Q90 16 100 16 H124 Q134 16 140 24 L152 40 H72Z" fill="#cfe0f7"/><rect x="108" y="16" width="5" height="24" fill="#0b4ea2"/><circle cx="54" cy="82" r="18" fill="#111"/><circle cx="54" cy="82" r="8" fill="#ccc"/><circle cx="148" cy="82" r="18" fill="#111"/><circle cx="148" cy="82" r="8" fill="#ccc"/><rect x="170" y="52" width="12" height="8" rx="3" fill="#ffd54a"/></svg></div>
+      <div class="big"><img src="/aide-code/voiture-s.webp" alt="Voiture d'auto-école JMB" width="600" height="400" loading="lazy"></div>
       <h3>Permis B</h3>
       <p>Pour conduire une voiture.</p>
       <ul><li>11 leçons et un questionnaire de 20 questions</li><li>Examen blanc de 40 questions, comme le vrai code</li></ul>
       <span class="go">Choisir le permis B →</span>
     </a>
     <a class="pm" href="/aide-code/permis-moto/">
-      <div class="big"><svg viewBox="0 0 190 110" aria-hidden="true"><circle cx="40" cy="78" r="26" fill="none" stroke="#111" stroke-width="9"/><circle cx="150" cy="78" r="26" fill="none" stroke="#111" stroke-width="9"/><circle cx="40" cy="78" r="6" fill="#999"/><circle cx="150" cy="78" r="6" fill="#999"/><path d="M40 78 L78 50 H112 L150 78" stroke="#0b4ea2" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 40 Q92 26 118 40 L112 52 H78Z" fill="#d7141a"/><path d="M118 40 L130 22 H146" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="58" y="36" width="24" height="10" rx="4" fill="#111"/><path d="M96 54 L104 78" stroke="#555" stroke-width="7"/><circle cx="148" cy="26" r="5" fill="#ffd54a"/></svg></div>
+      <div class="big"><img src="/aide-code/moto-s.webp" alt="Moto de moto-école JMB" width="600" height="400" loading="lazy"></div>
       <h3>Permis moto</h3>
       <p>Pour conduire une moto : permis A1, A2 et A.</p>
       <ul><li>11 leçons spéciales moto et un questionnaire de 20 questions</li><li>Examen blanc au format de l'ETM (code moto)</li></ul>
