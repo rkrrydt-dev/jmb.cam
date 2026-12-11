@@ -309,15 +309,15 @@ window.JMBScores=(()=>{
   const fmt=n=>Math.floor(n).toLocaleString('fr-FR');
   let pseudo='';try{pseudo=clean(localStorage.getItem('jmb-pseudo'))}catch(e){}
   inp.value=pseudo;
-  inp.addEventListener('change',()=>{pseudo=clean(inp.value);inp.value=pseudo;try{localStorage.setItem('jmb-pseudo',pseudo)}catch(e){}msg.textContent=pseudo?'✔ enregistré':'';setTimeout(()=>msg.textContent='',2500);if(pseudo)rattraper()});
+  inp.addEventListener('change',()=>{pseudo=clean(inp.value);inp.value=pseudo;try{localStorage.setItem('jmb-pseudo',pseudo)}catch(e){}msg.textContent=pseudo?'✔ enregistré':'';setTimeout(()=>msg.textContent='',2500);if(pseudo){rattraper();window.dispatchEvent(new Event('jmb-pseudo'))}});
   let dernier=null;
   let admin='';try{admin=localStorage.getItem('jmb-admin')||''}catch(e){}
   const bar=document.getElementById('admbar');
   function saison(d){if(!d||!d.saison)return;for(const j of ['snake','doudoune']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
   const vivant={snake:0,doudoune:0};
   window.addEventListener('jmb-reset',e=>{vivant[e.detail]=0});
-  function liste(d,jeu){let l=((d&&d[jeu])||[]).slice();const v=Math.floor(vivant[jeu]);if(pseudo&&v>0){const i=l.findIndex(x=>String(x.nom).toLowerCase()===pseudo.toLowerCase());if(i>=0){if(v>l[i].score)l[i]={nom:l[i].nom,score:v}}else l.push({nom:pseudo,score:v});l.sort((a,b)=>b.score-a.score);l=l.slice(0,5)}return l}
-  function live(jeu,v){if(!(v>vivant[jeu]))return;vivant[jeu]=v;if(dernier&&pseudo)show(dernier)}
+  function liste(d,jeu){let l=((d&&d[jeu])||[]).slice();const v=Math.floor(vivant[jeu]);if(pseudo&&v>0){const i=l.findIndex(x=>String(x.nom).toLowerCase()===pseudo.toLowerCase());if(i>=0){if(v>l[i].score||jeu==='doudoune')l[i]={nom:l[i].nom,score:v}}else l.push({nom:pseudo,score:v});l.sort((a,b)=>b.score-a.score);l=l.slice(0,5)}return l}
+  function live(jeu,v){if(jeu==='doudoune'?Math.floor(v)===Math.floor(vivant[jeu]):!(v>vivant[jeu]))return;vivant[jeu]=v;if(dernier&&pseudo)show(dernier)}
   function show(d){dernier=d;saison(d);bar.hidden=!admin;for(const box of document.querySelectorAll('.top')){const jeu=box.dataset.jeu,l=liste(d,jeu);
     let r=box.querySelector('.rst');if(admin&&!r){r=document.createElement('button');r.className='rst';r.textContent='RESET';r.onclick=()=>reset(jeu);box.querySelector('b').after(r)}if(!admin&&r)r.remove();
     const ol=box.querySelector('ol'),h=l.length?l.map(x=>`<li class="${x.nom===pseudo?'moi':''}"><span>${esc(x.nom)}</span><em>${fmt(x.score)}</em>${admin?`<button class="del" data-nom="${esc(x.nom)}" title="Supprimer">✕</button>`:''}</li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>';if(ol.innerHTML!==h)ol.innerHTML=h}}
@@ -332,7 +332,8 @@ window.JMBScores=(()=>{
   async function charger(){if(!URL_SCORES)return off();const d=await call(admin?{action:'login',cle:admin}:{action:'top'});if(d){if(admin&&!d.admin){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}}show(d)}}
   const cle=j=>'jmb-envoye-'+j+'-'+((dernier&&dernier.saison&&dernier.saison[j])||0)+'-'+pseudo.toLowerCase();
   async function envoyer(jeu,score,keep){
-    score=Math.floor(score);if(!(score>0))return;
+    const exact=jeu==='doudoune';score=Math.floor(score);if(!(score>0)&&!(exact&&score===0))return;
+    if(exact){if(!pseudo)return;const d=await call({action:'add',jeu,nom:pseudo,score},keep);if(d)show(d);return}
     try{const k='jmb-best-'+jeu;if(score>(+localStorage.getItem(k)||0))localStorage.setItem(k,score)}catch(e){}
     if(!pseudo){msg.textContent='Entre un pseudo pour apparaître au classement !';return}
     let prev=0;try{prev=+localStorage.getItem(cle(jeu))||0}catch(e){}
@@ -340,7 +341,7 @@ window.JMBScores=(()=>{
     const d=await call({action:'add',jeu,nom:pseudo,score},keep);
     if(d){try{localStorage.setItem(cle(jeu),score)}catch(e){}show(d)}
   }
-  function rattraper(){for(const j of ['snake','doudoune']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
+  function rattraper(){for(const j of ['snake']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
   charger();setInterval(()=>{if(!document.hidden)charger()},4000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
   return{envoyer,charger,live,estAdmin:()=>!!admin};
@@ -381,15 +382,16 @@ let last=performance.now();
 setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}},200);
 function sauver(){try{localStorage.setItem('jmb-doudoune',JSON.stringify(st))}catch(e){}}
 setInterval(sauver,5000);
-let envoyeA=0;
-function envoyer(keep){if(st.tot>=1&&st.tot>envoyeA*1.02){envoyeA=st.tot;window.JMBScores&&JMBScores.envoyer('doudoune',st.tot,keep)}}
+let envoyeA=-1;
+window.addEventListener('jmb-pseudo',()=>{envoyeA=-1;envoyer()});
+function envoyer(keep){const v=Math.floor(st.n);if(v!==envoyeA&&(v>=1||envoyeA>0)){envoyeA=v;window.JMBScores&&JMBScores.envoyer('doudoune',v,keep)}}
 setInterval(()=>{if(!document.hidden)envoyer()},8000);
-setInterval(()=>{if(window.JMBScores)JMBScores.live('doudoune',st.tot)},1000);
+setInterval(()=>{if(window.JMBScores)JMBScores.live('doudoune',st.n)},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){sauver();envoyer(true)}});
 window.addEventListener('pagehide',()=>{sauver();envoyer(true)});
 document.getElementById('hack').addEventListener('click',()=>{st.n+=1e6;st.tot+=1e6;maj();sauver()});
 window.addEventListener('jmb-admin',()=>{dessinerShop();maj()});
-window.addEventListener('jmb-reset',e=>{if(e.detail==='doudoune'){st={n:0,tot:0,own:{}};envoyeA=0;sauver();dessinerShop();maj()}if(e.detail==='snake'){try{localStorage.removeItem('jmb-snake');localStorage.removeItem('jmb-best-snake')}catch(_){}const h=document.getElementById('hi');if(h)h.textContent='RECORD 0'}});
+window.addEventListener('jmb-reset',e=>{if(e.detail==='doudoune'){st={n:0,tot:0,own:{}};envoyeA=-1;sauver();dessinerShop();maj()}if(e.detail==='snake'){try{localStorage.removeItem('jmb-snake');localStorage.removeItem('jmb-best-snake')}catch(_){}const h=document.getElementById('hi');if(h)h.textContent='RECORD 0'}});
 dessinerShop();maj();
 }
 </script>
