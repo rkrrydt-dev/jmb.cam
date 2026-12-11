@@ -50,6 +50,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .pts li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translateY(-2px)}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;margin-top:26px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;transition:background .2s}
 .go:hover{background:var(--acc);color:#fff}
+.gos{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.gos .go{margin-top:0}.go.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}.go.alt:hover{border-color:var(--acc)}
 .vis{background:var(--soft);border-radius:28px;aspect-ratio:5/4;display:grid;place-items:center;padding:clamp(18px,3vw,36px);overflow:hidden}
 .vis svg{width:100%;height:100%}
 .vis.road{padding:0}
@@ -66,9 +67,9 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
   </section>
   <section class="proj rev">
     <div class="txt"><div class="num">Projet 02</div><h2>Aide au code de la route</h2>
-      <p>Un entraînement au code en ligne, comme le vrai examen, pour réviser avec ma classe.</p>
-      <ul class="pts"><li>40 questions tirées au hasard parmi 103</li><li>30 secondes par question, comme à l'examen</li><li>Note sur 40 et correction détaillée à la fin</li></ul>
-      <a class="go" id="codeLink" href="/code/">Passer l'examen <span aria-hidden="true">→</span></a></div>
+      <p>Un entraînement au code en ligne pour le <strong>permis B (voiture)</strong>, avec un examen blanc et des cours pour réviser.</p>
+      <ul class="pts"><li>40 questions tirées au hasard parmi 103</li><li>30 secondes par question, comme à l'examen</li><li>Note sur 40 et correction détaillée à la fin</li><li>11 leçons par thème et un questionnaire de 20 questions</li></ul>
+      <div class="gos"><a class="go" id="codeLink" href="/code/">Passer l'examen <span aria-hidden="true">→</span></a><a class="go alt" href="/cours/">Prendre des cours <span aria-hidden="true">→</span></a></div></div>
     <div class="vis photo"><a class="hit" href="/code/" aria-label="Passer l'examen du code"><img src="code-route.webp" alt="Panneau rond rouge Code de la Route" width="391" height="391"></a></div>
   </section>
 </main>
