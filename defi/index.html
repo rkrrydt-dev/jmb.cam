@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défi du jour — Aide au code</title>
+<meta name="description" content="Le défi du jour du code de la route : 10 questions tirées au hasard, les mêmes pour tout le monde, renouvelées chaque jour à minuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0d1520);--card:light-dark(#fff,#16212f);--ink:light-dark(#111a26,#e9eef5);--mut:light-dark(#566275,#9aa8ba);--blue:#0b4ea2;--red:#d7141a;--ok:#0f8a4b;--line:light-dark(#d5dbe4,#2a3748);--tint:light-dark(#e8f0fb,#14294a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 22px}
+.top .in{max-width:860px;margin:auto}
+.back{color:#fff;opacity:.85;font-size:15px;text-decoration:none}
+.top .row{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:4px 0 0;opacity:.88;font-size:16px}
+.chip{font-family:"Barlow Condensed";font-size:20px;background:#fff;color:var(--blue);border-radius:10px;padding:6px 14px;white-space:nowrap}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin:16px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+main{max-width:860px;margin:auto;padding:clamp(22px,4vw,40px) max(5vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,34px)}
+.intro h2{font-size:clamp(30px,5vw,42px)}
+.intro p{color:var(--mut);margin:10px 0 0;max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stats b{display:block;font-family:"Barlow Condensed";font-size:32px;line-height:1.1;color:var(--blue)}
+.stats span{color:var(--mut);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;font-size:18px;margin-top:24px;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.q{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.q.nosign{grid-template-columns:minmax(0,1fr)}
+.sign{width:150px;height:150px;display:grid;place-items:center}
+.sign svg{width:100%;height:100%}
+.theme{font-size:14px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.qt{font-size:21px;font-weight:600;margin:4px 0 0}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);transition:border-color .15s,background .15s}
+.opt b{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:light-dark(#e6ecf4,#243245);font-family:"Barlow Condensed";font-size:19px}
+.opt:not(:disabled):hover{border-color:#7a9cc9}
+.opt:disabled{cursor:default}
+.opt.bon{border-color:var(--ok);background:light-dark(#e3f5ea,#0f2a1c)}
+.opt.bon b{background:var(--ok);color:#fff}
+.opt.faux{border-color:var(--red);background:light-dark(#fde7e8,#3a1618)}
+.opt.faux b{background:var(--red);color:#fff}
+.expl{margin-top:18px;border-left:4px solid var(--ok);padding:10px 14px;background:light-dark(#f3f7f3,#132119);border-radius:0 10px 10px 0}
+.expl.ko{border-color:var(--red);background:light-dark(#fdf3f3,#2a1414)}
+.expl strong{display:block;font-size:18px}
+.res{text-align:center}
+.res .big{font-size:clamp(64px,12vw,96px);color:var(--blue)}
+.res p{color:var(--mut);margin:6px 0 0}
+.recap{display:grid;gap:10px;margin-top:22px}
+.recap div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:5px solid var(--ok)}
+.recap div.ko{border-left-color:var(--red)}
+.recap small{display:block;color:var(--mut)}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr);gap:12px}.sign{width:100%;height:130px}.qt{font-size:19px}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer .in{max-width:860px;margin:auto;padding:22px max(5vw,16px)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" id="back" href="/aide-code/">← Aide au code</a>
+  <div class="row">
+    <div><h1 id="titre">Défi du jour</h1><p id="sous"></p></div>
+    <div class="chip" id="chip">10 questions</div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<footer><div class="in">Aide au code de la route · un projet <a href="/">JMB.</a></div></footer>
+<script src="/b-data.js?v=1"></script>
+<script src="/moto-data.js?v=1"></script>
+<script>
+{
+const MOTO=new URLSearchParams(location.search).get('permis')==='moto';
+const PERMIS=MOTO?'moto':'b';
+const S=Object.assign({},window.B_S,window.MOTO_S||{});
+const Q=MOTO?window.MOTO_Q:window.B_Q;
+const N=10,L='ABCD';
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('back').href=MOTO?'/aide-code/permis-moto/':'/aide-code/permis-b/';
+$('back').textContent=MOTO?'← Permis moto':'← Permis B';
+document.title='Défi du jour — '+(MOTO?'permis moto':'permis B');
+
+// Le jour est celui de Paris : tout le monde change de défi à minuit (heure française).
+const fmtJour=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
+const fmtHeure=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const jour=()=>fmtJour.format(new Date());
+function resteAvantMinuit(){const [h,m,s]=fmtHeure.format(new Date()).split(':').map(Number);return 86400-(h*3600+m*60+s)}
+const hms=t=>[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':');
+const joli=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+
+// Tirage identique pour tout le monde le même jour.
+function graine(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function tirage(d){const r=graine(d+'|'+PERMIS),idx=Q.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx.slice(0,N)}
+
+const K='jmb-defi-'+PERMIS,KS='jmb-defi-serie-'+PERMIS;
+const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function veille(d){const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)}
+function serie(){const s=lire(KS);if(!s)return 0;return(s.last===jour()||s.last===veille(jour()))?s.n:0}
+
+let J,ordre,i,rep,entrainement;
+function signe(q){return q.s?(q.s==='lim'?S.lim(q.n):S[q.s]):''}
+function entete(){
+  $('sous').textContent=(MOTO?'Permis moto':'Permis B')+' · '+joli(J)+' · nouveau défi dans '+hms(resteAvantMinuit());
+}
+function prog(n){$('prog').style.width=(n/N*100)+'%'}
+
+function accueil(){
+  J=jour();ordre=tirage(J);entete();prog(0);$('chip').textContent='10 questions';
+  const fait=lire(K),ok=fait&&fait.date===J;
+  app.innerHTML=`<section class="card intro">
+    <h2>${ok?'Défi du jour terminé':'Le défi du jour'}</h2>
+    <p>${ok?`Tu as fait <b>${fait.score}/10</b> aujourd'hui. Un nouveau défi arrive à minuit.`:`10 questions tirées au hasard parmi les ${Q.length} questions du ${MOTO?'code moto':'code'}. Ce sont les mêmes pour tout le monde aujourd'hui, et elles changent chaque jour à minuit.`}</p>
+    <div class="stats">
+      <div><b id="cd">${hms(resteAvantMinuit())}</b><span>avant le prochain défi</span></div>
+      <div><b>${serie()}</b><span>jour${serie()>1?'s':''} de suite</span></div>
+      <div><b>${ok?fait.score+'/10':'–'}</b><span>ton score du jour</span></div>
+    </div>
+    <div class="btns">${ok?`<button class="btn" id="corr">Revoir la correction</button><button class="btn sec" id="go">Refaire pour m'entraîner</button>`:`<button class="btn" id="go">Relever le défi</button>`}</div>
+  </section>`;
+  $('go').onclick=()=>demarrer(ok);
+  if(ok)$('corr').onclick=()=>resultat(fait.rep,true);
+}
+
+function demarrer(train){entrainement=train;i=0;rep=[];question()}
+
+function question(){
+  const q=Q[ordre[i]],sg=signe(q);prog(i);$('chip').textContent=`Question ${i+1}/${N}`;
+  app.innerHTML=`<section class="card">
+    <div class="q${sg?'':' nosign'}">${sg?`<div class="sign" aria-hidden="true">${sg}</div>`:''}
+      <div><div class="theme">${esc(q.t)}</div><p class="qt">${esc(q.q)}</p></div></div>
+    <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+    <div id="suite"></div>
+  </section>`;
+  for(const b of app.querySelectorAll('.opt'))b.onclick=()=>repondre(+b.dataset.k);
+  app.querySelector('.opt').focus({preventScroll:true});
+}
+
+function repondre(k){
+  const q=Q[ordre[i]],bon=q.a.includes(k);rep[i]=k;
+  for(const b of app.querySelectorAll('.opt')){const n=+b.dataset.k;b.disabled=true;if(q.a.includes(n))b.classList.add('bon');else if(n===k)b.classList.add('faux')}
+  const der=i===N-1;
+  $('suite').innerHTML=`<div class="expl${bon?'':' ko'}"><strong>${bon?'Bonne réponse !':'Mauvaise réponse'}</strong>${esc(q.e)}</div>
+    <button class="btn" id="next">${der?'Voir mon résultat':'Question suivante →'}</button>`;
+  $('next').onclick=()=>{if(der)fin();else{i++;question()}};
+  $('next').focus({preventScroll:true});prog(i+1);
+}
+
+function fin(){
+  const score=rep.filter((k,n)=>Q[ordre[n]].a.includes(k)).length;
+  if(!entrainement&&jour()===J){
+    ecrire(K,{date:J,score,rep});
+    const s=lire(KS);ecrire(KS,{last:J,n:s&&s.last===veille(J)?s.n+1:(s&&s.last===J?s.n:1)});
+  }
+  resultat(rep,false);
+}
+
+function resultat(r,revue){
+  const score=r.filter((k,n)=>Q[ordre[n]].a.includes(k)).length;prog(N);$('chip').textContent=score+'/10';
+  const mot=score===10?'Sans faute, bravo !':score>=8?'Très bien !':score>=5?'Pas mal, continue !':'Révise un peu les cours et reviens demain !';
+  app.innerHTML=`<section class="card res">
+    <div class="big">${score}/10</div><h2 style="font-size:28px;margin-top:6px">${mot}</h2>
+    <p>${entrainement&&!revue?'Partie d\'entraînement : ton score du jour ne change pas.':'Prochain défi dans <b id="cd">'+hms(resteAvantMinuit())+'</b>.'}</p>
+    <div class="btns" style="justify-content:center"><button class="btn sec" id="ret">Retour au défi</button><a class="btn" href="${MOTO?'/cours-moto/':'/cours/'}">Revoir les cours</a></div>
+  </section>
+  <section class="recap">${ordre.map((n,j)=>{const q=Q[n],ok=q.a.includes(r[j]);return`<div class="${ok?'':'ko'}"><small>${j+1}. ${esc(q.t)}</small><b>${esc(q.q)}</b><br>${ok?'✔':'✘ Ta réponse : '+esc(q.o[r[j]]??'—')+'<br>✔'} ${esc(q.a.map(a=>q.o[a]).join(' / '))}<small>${esc(q.e)}</small></div>`}).join('')}</section>`;
+  $('ret').onclick=accueil;
+}
+
+setInterval(()=>{entete();const c=$('cd');if(c)c.textContent=hms(resteAvantMinuit());if(J&&jour()!==J&&app.querySelector('.intro'))accueil()},1000);
+accueil();
+}
+</script>
+</body>
+</html>

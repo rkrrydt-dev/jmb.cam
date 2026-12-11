@@ -44,7 +44,7 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
 .choose h2{font-size:clamp(32px,4.5vw,44px)}
 .perm{font-size:clamp(22px,3vw,28px);margin:26px 0 0;display:flex;align-items:center;gap:10px}
 .sub{color:var(--mut);margin:8px 0 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-top:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:24px}
 .c{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .c:hover{border-color:var(--blue);transform:translateY(-3px)}
 .c .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
@@ -54,7 +54,7 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
 .c ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .c li{display:flex;gap:10px;align-items:baseline}
 .c li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
-.c .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;color:#fff}
+.c .go{white-space:nowrap;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;color:#fff}
 </style>
 <main class="wrap choose">
   <h2>Que veux-tu faire ?</h2>
@@ -73,6 +73,13 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
       <p>Pour te mettre dans les conditions du vrai examen.</p>
       <ul><li>40 questions tirées au hasard parmi 103</li><li>30 secondes par question</li><li>Il faut 35 bonnes réponses, avec la correction détaillée à la fin</li></ul>
       <span class="go" style="background:var(--red)">Commencer l'examen →</span>
+    </a>
+    <a class="c" href="/defi/">
+      <div class="ic" style="background:light-dark(#fff4d6,#3a2e0e)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="4" fill="#e3a008"/><rect x="6" y="9" width="28" height="7" rx="3" fill="#b77d00"/><path d="M13 5 V12 M27 5 V12" stroke="#b77d00" stroke-width="3" stroke-linecap="round"/><path d="M20 19 L22 24 L27 24.5 L23 27.5 L24.5 32 L20 29.5 L15.5 32 L17 27.5 L13 24.5 L18 24Z" fill="#fff"/></svg></div>
+      <h3>Défi du jour</h3>
+      <p>10 questions pour t'entraîner un peu chaque jour.</p>
+      <ul><li>Tirées au hasard parmi les 103 questions</li><li>Les mêmes pour tout le monde, nouvelles chaque jour à minuit</li><li>La correction après chaque question</li></ul>
+      <span class="go" style="background:#b77d00">Relever le défi →</span>
     </a>
   </div>
 </main>
