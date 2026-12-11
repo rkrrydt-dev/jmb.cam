@@ -84,7 +84,7 @@ th{background:#e8f0e8}
 <div class="ground"></div>
 <script>
 {
-const BOT_URL='';/* lien /exec de l'application Web */
+const BOT_URL='https://script.google.com/macros/s/AKfycbx7b7_PBLI8guRkdhWyvrBUxMtNn_hXqbJ-NoZzmcPDQawJ3236B17kx6AGhOjDDeNe/exec';/* lien /exec de l'application Web */
 const open=document.getElementById('open'),soon=document.getElementById('soon');
 if(BOT_URL){open.href=BOT_URL;open.hidden=false;soon.hidden=true}
 const load=(id,f)=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.getElementById(id).textContent=t}).catch(()=>{document.getElementById(id).textContent="Le code n'a pas pu se charger."});
