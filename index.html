@@ -26,8 +26,26 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 <style>
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .cloud{position:absolute;opacity:.9;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:drift linear infinite}
-.ile{position:absolute;z-index:1;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}
+.ile{position:absolute;z-index:3;display:block;text-decoration:none;cursor:pointer;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}
 @keyframes flotte{50%{transform:translateY(-12px)}}
+.ile:hover img,.ile:focus-visible img{transform:scale(1.06)}.ile img{transition:transform .15s}
+.ile.off{cursor:default}.ile.off img{transform:none}
+.bulle{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);white-space:nowrap;font:10px "Press Start 2P",monospace;color:#1b1b1b;background:var(--gold);padding:7px 9px;box-shadow:3px 3px 0 #8a6d00;opacity:0;transition:opacity .15s;pointer-events:none}
+.ile:hover .bulle,.ile:focus-visible .bulle{opacity:1}.ile.off .bulle{opacity:0}
+@media(hover:none){.bulle{opacity:1;font-size:8px;padding:5px 6px}}
+@media(max-width:720px){.bulle{display:none}}
+.soleil{position:absolute;left:max(4vw,calc(50% - 600px));top:118px;width:40px;height:40px;background:#ffd23f;box-shadow:0 0 0 6px #ffe680,0 -22px 0 -14px #ffe680,0 22px 0 -14px #ffe680,22px 0 0 -14px #ffe680,-22px 0 0 -14px #ffe680;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #ffe680,0 -26px 0 -14px #ffe680,0 26px 0 -14px #ffe680,26px 0 0 -14px #ffe680,-26px 0 0 -14px #ffe680}}
+.oiseau{position:absolute;left:0;width:44px;height:24px;background:url(deco/oiseau.webp) 0 0/88px 24px no-repeat;image-rendering:pixelated;animation:vol linear infinite,battre steps(1) infinite}
+@keyframes vol{from{left:-60px;margin-top:0}25%{margin-top:-14px}50%{margin-top:6px}75%{margin-top:-8px}to{left:calc(100% + 60px);margin-top:0}}
+@keyframes battre{50%{background-position:-44px 0}}
+@media(max-width:720px){.soleil,.minerai{display:none}.oiseau:nth-of-type(n+3){display:none}}
+.deco{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.deco img{position:absolute;bottom:-14px;image-rendering:pixelated;height:auto}
+.fleurs{position:absolute;left:0;right:0;top:-30px;height:35px;background:url(deco/fleurs.webp) 0 0/200px 35px repeat-x;image-rendering:pixelated;pointer-events:none}
+.minerai{position:absolute;width:10px;height:10px;pointer-events:none}
+@media(max-width:900px){.deco .loin{display:none}}
+
 @media(prefers-reduced-motion:reduce){.ile{animation:none}}
 @media(max-width:1000px){.ile{top:64px;width:115px}}
 @media(max-width:720px){.ile{top:4px;right:10px;width:66px}}
@@ -44,8 +62,12 @@ nav .m a:hover{color:var(--gold)}
   <div class="cloud" style="top:96px;animation-duration:70s;animation-delay:-20s"></div>
   <div class="cloud" style="top:190px;animation-duration:95s;animation-delay:-60s;transform:scale(.7)"></div>
   <div class="cloud" style="top:70px;animation-duration:120s;animation-delay:-95s"></div>
-  <div class="ile"><img src="ile-ncezc.webp?v=3" alt="" width="264" height="301"></div>
+  <span class="soleil"></span>
+  <span class="oiseau" style="top:120px;animation-duration:26s,.36s;animation-delay:-4s,0s"></span>
+  <span class="oiseau" style="top:150px;animation-duration:26s,.36s;animation-delay:-5.2s,-.18s;transform:scale(.75)"></span>
+  <span class="oiseau" style="top:260px;animation-duration:38s,.42s;animation-delay:-22s,0s;transform:scale(.6)"></span>
 </div>
+<a class="ile" href="/ncezc/" aria-label="Découvrir la team esport NCEZC"><img src="ile-ncezc.webp?v=3" alt="Île flottante NCEZC avec son château" width="264" height="301"><span class="bulle">TEAM NCEZC ▶</span></a>
 <nav><a class="logo" href="/">JMB<span>.</span></a><div class="m"><a href="#mondes">&gt; Projets</a><a href="#joueur">&gt; Joueur</a></div></nav>
 
 <style>
@@ -121,7 +143,20 @@ footer{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:16px;text
 footer a{color:var(--gold)}
 </style>
 <section class="player" id="joueur"><div><b>JOUEUR 1</b><p>Remy. Je crée des sites, des bots et plein d'autres projets.</p></div></section>
-<div class="ground"><section class="snake" aria-label="Mini-jeu Snake">
+<div class="ground"><div class="fleurs" aria-hidden="true"></div>
+<div class="deco" aria-hidden="true">
+  <img src="deco/sapin.webp" alt="" style="left:1.5%;width:100px">
+  <img src="deco/chene.webp" alt="" style="left:7%;width:130px">
+  <img class="loin" src="deco/buisson.webp" alt="" style="left:16%;width:80px;bottom:-6px">
+  <img class="loin" src="deco/buisson.webp" alt="" style="right:22%;width:64px;bottom:-6px">
+  <img src="deco/bouleau.webp" alt="" style="right:7.5%;width:80px">
+  <img src="deco/sapin.webp" alt="" style="right:1.5%;width:110px">
+</div>
+<span class="minerai" aria-hidden="true" style="left:4%;top:55%;background:#5ee6e0;box-shadow:10px 0 #2bb3ad,0 10px #2bb3ad,10px 10px #5ee6e0"></span>
+<span class="minerai" aria-hidden="true" style="left:9%;top:82%;background:#ffd23f;box-shadow:10px 10px #e0a800,-10px 10px #ffd23f"></span>
+<span class="minerai" aria-hidden="true" style="right:6%;top:62%;background:#222;box-shadow:10px 0 #333,10px 10px #222,20px 0 #2a2a2a"></span>
+<span class="minerai" aria-hidden="true" style="right:12%;top:86%;background:#d9534f;box-shadow:10px 0 #b03a36,0 10px #b03a36"></span>
+<section class="snake" aria-label="Mini-jeu Snake">
   <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
   <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
   <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +.</p>
@@ -205,6 +240,15 @@ new ResizeObserver(()=>{if(!alive)size()}).observe(cv.parentElement);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive)over()});
 size();
 }
+</script>
+
+<script>
+(()=>{const a=document.querySelector('.ile');if(!a)return;const im=a.querySelector('img');const c=document.createElement('canvas');let ctx=null;
+const ready=()=>{try{c.width=im.naturalWidth;c.height=im.naturalHeight;ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0)}catch(e){ctx=null}};
+im.complete?ready():im.addEventListener('load',ready);
+const opaque=e=>{if(!ctx)return true;const r=im.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*c.width),y=Math.floor((e.clientY-r.top)/r.height*c.height);try{return ctx.getImageData(x,y,1,1).data[3]>40}catch(_){return true}};
+a.addEventListener('mousemove',e=>a.classList.toggle('off',!opaque(e)));a.addEventListener('mouseleave',()=>a.classList.remove('off'));
+a.addEventListener('click',e=>{if(e.clientX&&!opaque(e))e.preventDefault()});})();
 </script>
 </body>
 </html>

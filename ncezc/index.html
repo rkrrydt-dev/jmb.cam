@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NCEZC — Team Valorant</title>
+<meta name="description" content="NCEZC, la team Valorant : roster, tournois en cours, matchs gagnés et classement des membres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0d1836;--nuit2:#13224a;--bord:#ffd23f;--gold:#ffd23f;--ink:#1b3a63;--txt:#e8eefc;--mut:#9fb0d6;--v:#4cd471;--d:#ff5d5d;--val:#ff4655}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--txt);font:22px/1.3 VT323,ui-monospace,monospace;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;margin:0;line-height:1.5}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.etoiles{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(2px 2px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 22% 64%,#cfe0ff 50%,transparent 51%),radial-gradient(2px 2px at 35% 28%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 48% 82%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 61% 18%,#ffe9a8 50%,transparent 51%),radial-gradient(2px 2px at 74% 52%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 88% 9%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 93% 74%,#cfe0ff 50%,transparent 51%),radial-gradient(2px 2px at 14% 90%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 55% 44%,#fff 50%,transparent 51%),
+ linear-gradient(#0a1430,#13224a 70%,#1a2d5c)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:14px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:24px}
+.logo{font-family:"Press Start 2P";font-size:20px;color:#fff;text-shadow:3px 3px 0 var(--ink)}.logo span{color:var(--gold)}
+header{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center;padding:30px 0 40px}
+header h1{font-size:clamp(34px,6vw,64px);color:#fff;text-shadow:5px 5px 0 #000,0 0 30px rgba(255,210,63,.35);letter-spacing:.02em}
+.jeu{display:inline-flex;align-items:center;gap:10px;margin:14px 0 10px;background:var(--val);color:#fff;font:12px "Press Start 2P";padding:8px 12px;box-shadow:4px 4px 0 #8a1b24}
+header p{font-size:26px;color:var(--mut);max-width:30ch;margin:6px 0 0}
+.ile{width:100%;height:auto;animation:flotte 6s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,210,63,.25))}
+@keyframes flotte{50%{transform:translateY(-12px)}}
+@media(max-width:760px){header{grid-template-columns:1fr;text-align:center}header p{margin:6px auto 0}.ile{max-width:200px;margin:0 auto;display:block;grid-row:1}}
+.bloc{background:rgba(13,24,54,.88);border:3px solid var(--bord);box-shadow:8px 8px 0 #000;padding:22px;margin:0 0 34px}
+.bloc h2{font-size:clamp(14px,2vw,18px);color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.bloc h2 .num{display:grid;place-items:center;width:34px;height:34px;background:var(--gold);color:#1b1b1b;font-size:13px}
+.vide{border:2px dashed #3a4c80;padding:18px;color:var(--mut);text-align:center}
+.chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.chiffre{background:var(--nuit2);border:3px solid #2a3c70;padding:14px 16px}
+.chiffre b{display:block;font:22px "Press Start 2P";color:#fff;margin-top:6px}
+.chiffre small{color:var(--mut);font-size:20px}
+@media(max-width:760px){.chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tournois{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tournoi{background:var(--nuit2);border:3px solid #2a3c70;padding:16px}
+.tournoi h3{font-size:12px;color:#fff;margin-bottom:8px}
+.tag{display:inline-block;font:9px "Press Start 2P";padding:5px 7px;margin-bottom:10px}
+.t-cours{background:var(--v);color:#0b2a14}.t-venir{background:var(--gold);color:#1b1b1b}.t-fini{background:#55607d;color:#fff}
+.tournoi p{margin:3px 0;color:var(--mut)}.tournoi p b{color:var(--txt);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:21px}
+th{font:9px "Press Start 2P";color:var(--mut);text-align:left;padding:10px 8px;border-bottom:2px solid #2a3c70}
+td{padding:9px 8px;border-bottom:1px solid #22325f}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.res{display:inline-grid;place-items:center;width:30px;height:30px;font:11px "Press Start 2P"}
+.res.V{background:var(--v);color:#0b2a14}.res.D{background:var(--d);color:#2a0b0b}
+.tw{overflow-x:auto}
+.top1 td:first-child{color:var(--gold)}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.joueur{background:var(--nuit2);border:3px solid #2a3c70;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.joueur:hover{transform:translate(-2px,-2px);border-color:var(--gold)}
+.avatar{width:56px;height:56px;display:grid;place-items:center;font:20px "Press Start 2P";color:#fff;box-shadow:4px 4px 0 #000}
+.joueur h3{font-size:13px;color:#fff}
+.joueur .role{color:var(--gold)}
+.joueur .lignes{color:var(--mut);font-size:20px}
+.joueur .lignes span{color:var(--txt)}
+.mini{display:flex;gap:12px;flex-wrap:wrap;border-top:2px solid #22325f;padding-top:8px;font-size:19px;color:var(--mut)}
+.mini b{color:#fff;font-weight:400}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:10px 0 40px}
+.retour{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:var(--gold);color:#1b1b1b;text-decoration:none;font:11px "Press Start 2P";box-shadow:4px 4px 0 #8a6d00}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="etoiles" aria-hidden="true"></div>
+<div class="wrap">
+  <nav><a class="logo" href="/">JMB<span>.</span></a><a href="/">← retour à jmb.cam</a></nav>
+  <header>
+    <div>
+      <h1>NCEZC</h1>
+      <span class="jeu" id="jeu">VALORANT</span>
+      <p>La team. Nos tournois, nos victoires et les stats de chaque joueur.</p>
+    </div>
+    <img class="ile" src="../ile-ncezc.webp?v=3" alt="L'île flottante NCEZC avec son château" width="264" height="301">
+  </header>
+
+  <div class="chiffres" id="chiffres"></div>
+
+  <section class="bloc" aria-labelledby="t-tournois"><h2 id="t-tournois"><span class="num">1</span>Tournois en cours</h2><div id="tournois"></div></section>
+  <section class="bloc" aria-labelledby="t-matchs"><h2 id="t-matchs"><span class="num">2</span>Nos matchs</h2><div id="matchs"></div></section>
+  <section class="bloc" aria-labelledby="t-classement"><h2 id="t-classement"><span class="num">3</span>Classement des membres</h2><div id="classement"></div></section>
+  <section class="bloc" aria-labelledby="t-roster"><h2 id="t-roster"><span class="num">4</span>Le roster</h2><div class="roster" id="roster"></div></section>
+</div>
+<footer><a class="retour" href="/">◀ RETOUR À L'ACCUEIL</a><p>© 2026 NCEZC · JMB</p></footer>
+
+<script src="data.js?v=1"></script>
+<script>
+(()=>{
+const D=window.NCEZC||{joueurs:[],tournois:[],matchs:[]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fD=s=>s?s.split('-').reverse().join('/'):'';
+const $=id=>document.getElementById(id);
+const T=D.tournois||[],M=(D.matchs||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')),J=D.joueurs||[];
+if(D.jeu)$('jeu').textContent=D.jeu.toUpperCase();
+
+/* Chiffres clés */
+const v=M.filter(m=>m.resultat==='V').length,enCours=T.filter(t=>t.statut==='en cours').length;
+$('chiffres').innerHTML=[['Matchs joués',M.length],['Victoires',v],['% de victoires',M.length?Math.round(v/M.length*100)+' %':'—'],['Tournois en cours',enCours]]
+  .map(([l,n])=>`<div class="chiffre"><small>${l}</small><b>${n}</b></div>`).join('');
+
+/* Tournois : en cours d'abord, puis à venir, puis terminés */
+const ord={'en cours':0,'à venir':1,'terminé':2};
+const cls={'en cours':'t-cours','à venir':'t-venir','terminé':'t-fini'};
+$('tournois').innerHTML=T.length?`<div class="tournois">${T.slice().sort((a,b)=>(ord[a.statut]??3)-(ord[b.statut]??3)).map(t=>`<article class="tournoi"><span class="tag ${cls[t.statut]||'t-fini'}">${esc((t.statut||'').toUpperCase())}</span><h3>${esc(t.nom)}</h3>${t.debut?`<p>Du <b>${fD(t.debut)}</b>${t.fin?' au <b>'+fD(t.fin)+'</b>':''}</p>`:''}${t.format?`<p>${esc(t.format)}</p>`:''}${t.prochainMatch?`<p>Prochain match : <b>${esc(t.prochainMatch)}</b></p>`:''}${t.classement?`<p>Résultat : <b>${esc(t.classement)}</b></p>`:''}${t.lien?`<p><a href="${esc(t.lien)}" target="_blank" rel="noopener">Voir le tournoi ▶</a></p>`:''}</article>`).join('')}</div>`
+  :'<div class="vide">Aucun tournoi pour l\'instant. Les prochains arrivent bientôt.</div>';
+
+/* Matchs */
+$('matchs').innerHTML=M.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Adversaire</th><th>Tournoi</th><th>Carte</th><th class="n">Score</th><th class="n">Résultat</th></tr></thead><tbody>${M.map(m=>`<tr><td>${fD(m.date)}</td><td>${esc(m.adversaire)}</td><td>${esc(m.tournoi||'—')}</td><td>${esc(m.carte||'—')}</td><td class="n">${esc(m.score||'')}</td><td class="n"><span class="res ${m.resultat==='V'?'V':'D'}" title="${m.resultat==='V'?'Victoire':'Défaite'}">${m.resultat==='V'?'V':'D'}</span></td></tr>`).join('')}</tbody></table></div>`
+  :'<div class="vide">Aucun match enregistré pour l\'instant.</div>';
+
+/* Stats par joueur, calculées à partir des matchs */
+const st={};J.forEach(j=>st[j.pseudo]={m:0,k:0,d:0,a:0,acs:0,v:0});
+for(const m of M)for(const [p,s] of Object.entries(m.stats||{})){const x=st[p]=st[p]||{m:0,k:0,d:0,a:0,acs:0,v:0};x.m++;x.k+=+s.k||0;x.d+=+s.d||0;x.a+=+s.a||0;x.acs+=+s.acs||0;if(m.resultat==='V')x.v++}
+const kd=x=>x.d?(x.k/x.d).toFixed(2):(x.k?x.k.toFixed(2):'—');
+const acs=x=>x.m?Math.round(x.acs/x.m):0;
+const rows=Object.entries(st).filter(([,x])=>x.m).sort((a,b)=>acs(b[1])-acs(a[1])||(b[1].k-a[1].k));
+$('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</th><th>Joueur</th><th class="n">Matchs</th><th class="n">Kills</th><th class="n">Morts</th><th class="n">Assists</th><th class="n">K/D</th><th class="n">ACS moyen</th></tr></thead><tbody>${rows.map(([p,x],i)=>`<tr class="${i===0?'top1':''}"><td>${i===0?'👑':i+1}</td><td>${esc(p)}</td><td class="n">${x.m}</td><td class="n">${x.k}</td><td class="n">${x.d}</td><td class="n">${x.a}</td><td class="n">${kd(x)}</td><td class="n">${acs(x)}</td></tr>`).join('')}</tbody></table></div><p style="color:var(--mut);margin:10px 0 0">Classement par score de combat moyen (ACS).</p>`
+  :'<div class="vide">Le classement apparaîtra dès que les stats du premier match seront ajoutées.</div>';
+
+/* Roster */
+const couleurs=['#ff4655','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#ef7d32'];
+$('roster').innerHTML=J.map((j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur"><div class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</div><h3>${esc(j.pseudo)}</h3><div class="role">${esc(j.role||'Rôle à venir')}</div><div class="lignes">${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.rang?`Rang : <span>${esc(j.rang)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${x.m?`<div class="mini"><span>K/D <b>${kd(x)}</b></span><span>ACS <b>${acs(x)}</b></span><span>Matchs <b>${x.m}</b></span></div>`:''}</article>`}).join('');
+})();
+</script>
+</body>
+</html>
