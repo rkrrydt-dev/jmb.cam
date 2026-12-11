@@ -95,6 +95,7 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,min
 .ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,var(--grass) 0 16px,transparent 16px 32px)}
 .snake{max-width:720px;margin:0 auto;background:#2b1b0e;border:6px solid #fff;box-shadow:8px 8px 0 #3a2714;padding:14px}
 .sbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:24px}
+.spd{display:inline-flex;align-items:center;gap:6px}.spd button{width:36px;height:36px;border:0;background:var(--gold);color:#1b1b1b;font:20px "Press Start 2P",monospace;line-height:1;box-shadow:3px 3px 0 #8a6d00;cursor:pointer}.spd button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #8a6d00}.spd button:disabled{opacity:.4;cursor:default}#sv{min-width:44px;text-align:center}
 .sbar .px{font-size:14px;color:var(--gold);margin-right:auto}
 .cvw{position:relative}
 #cv{display:block;width:100%;height:auto;background:#3b2716;image-rendering:pixelated;touch-action:none;outline:none}
@@ -107,9 +108,9 @@ footer a{color:var(--gold)}
 </style>
 <section class="player" id="joueur"><div><b>JOUEUR 1</b><p>Remy. Je crée des sites, des bots et plein d'autres projets.</p></div></section>
 <div class="ground"><section class="snake" aria-label="Mini-jeu Snake">
-  <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span></div>
+  <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
   <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
-  <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue.</p>
+  <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +.</p>
 </section><footer>© 2026 JMB</footer></div>
 
 <script>
@@ -154,8 +155,13 @@ function draw(){
   const h=snake[0];ctx.fillStyle='#111';const ex=dir.x?(dir.x>0?10:3):3,ey=dir.y?(dir.y>0?10:3):3;
   if(dir.x){ctx.fillRect(h.x*CELL+ex,h.y*CELL+3,3,3);ctx.fillRect(h.x*CELL+ex,h.y*CELL+9,3,3)}else{ctx.fillRect(h.x*CELL+3,h.y*CELL+ey,3,3);ctx.fillRect(h.x*CELL+9,h.y*CELL+ey,3,3)}
 }
-function speed(){return auto?16:Math.max(60,120-score*3)}
-function step(){const n=auto?4:1;for(let i=0;i<n&&alive;i++)move()}
+const LV=[.5,1,1.5,2,3,5,10];let lv=1;try{const r=localStorage.getItem('jmb-snake-speed');if(r!==null&&LV[+r]!==undefined)lv=+r}catch(e){}
+const sv=document.getElementById('sv'),slow=document.getElementById('slow'),fast=document.getElementById('fast');
+function showSpd(){sv.textContent='x'+String(LV[lv]).replace('.',',');slow.disabled=lv===0;fast.disabled=lv===LV.length-1}
+function setLv(n){lv=Math.max(0,Math.min(LV.length-1,n));showSpd();try{localStorage.setItem('jmb-snake-speed',lv)}catch(e){}if(alive){clearInterval(timer);timer=setInterval(step,speed())}}
+slow.addEventListener('click',()=>setLv(lv-1));fast.addEventListener('click',()=>setLv(lv+1));showSpd();
+function speed(){return Math.max(8,(auto?120:Math.max(60,120-score*3))/LV[lv])}
+function step(){move()}
 function move(){
   let h;
   if(auto){h=autoNext();dir={x:h.x-snake[0].x,y:h.y-snake[0].y}}
