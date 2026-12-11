@@ -129,7 +129,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wra
 <section class="conf" id="modeles"><div class="wrap">
   <div class="lbl">Les doudounes · vue 360°</div>
   <h2>Choisis ta coupe et ton pôle.</h2>
-  <p class="sub">Glisse la doudoune en 3D avec ta souris ou ton doigt pour la faire tourner. Le logo de ton pôle apparaît sous celui du CIFA.</p>
+  <p class="sub">Glisse la doudoune avec ta souris ou ton doigt pour la voir de face, de côté et de dos. Le logo de ton pôle apparaît sous celui du CIFA.</p>
   <div class="cgrid">
     <div class="viewer"><div class="stage" id="stage" tabindex="0" aria-label="Doudoune en vue 360°. Flèches gauche et droite pour la faire tourner." role="img"></div>
       <div class="views"><button data-a="0" class="on">Face</button><button data-a="90">Côté</button><button data-a="180">Dos</button><button class="auto" id="auto">▶ Tourner</button></div></div>
@@ -177,8 +177,6 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wra
 <style>footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}</style>
 <footer><div class="wrap"><span><b style="color:var(--ink)">La Boutique des Bacs</b> · CIFA d’Auxerre</span><span>© 2026 La Boutique des Bacs · <a href="/">Site réalisé par Rémy · JMB</a></span></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="vest3d.js"></script>
 <script src="viewer-photo.js"></script>
 <script>
 {
@@ -234,7 +232,6 @@ function Viewer(el,opts){
   return {set,go:v=>{target=v;auto=false},setAuto:v=>{auto=v;target=null},get auto(){return auto}};
 }
 function make(el,o){
-  if(window.Vest3D){el.innerHTML='<div class="sh"></div>'+(o.hint?'<div class="hint">← glisse pour tourner →</div>':'');const v=window.Vest3D(el,o);if(v)return v}
   return window.VestPhoto?window.VestPhoto(el,o):Viewer(el,o);
 }
 const heroV=make(document.getElementById('heroStage'),{auto:true,speed:28,hint:false});
