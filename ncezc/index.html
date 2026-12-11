@@ -55,6 +55,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .joueur{background:var(--nuit2);border:3px solid #2a3c70;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
 .joueur:hover{transform:translate(-2px,-2px);border-color:var(--gold)}
+.lit{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0b1430;border:3px solid #2a3c70;display:block}
+.tete{width:32px;height:32px;object-fit:cover;object-position:50% 18%;vertical-align:middle;margin-right:8px;border:2px solid #000}
 .avatar{width:56px;height:56px;display:grid;place-items:center;font:20px "Press Start 2P";color:#fff;box-shadow:4px 4px 0 #000}
 .joueur h3{font-size:13px;color:#fff}
 .joueur .role{color:var(--gold)}
@@ -120,12 +122,12 @@ for(const m of M)for(const [p,s] of Object.entries(m.stats||{})){const x=st[p]=s
 const kd=x=>x.d?(x.k/x.d).toFixed(2):(x.k?x.k.toFixed(2):'—');
 const acs=x=>x.m?Math.round(x.acs/x.m):0;
 const rows=Object.entries(st).filter(([,x])=>x.m).sort((a,b)=>acs(b[1])-acs(a[1])||(b[1].k-a[1].k));
-$('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</th><th>Joueur</th><th class="n">Matchs</th><th class="n">Kills</th><th class="n">Morts</th><th class="n">Assists</th><th class="n">K/D</th><th class="n">ACS moyen</th></tr></thead><tbody>${rows.map(([p,x],i)=>`<tr class="${i===0?'top1':''}"><td>${i===0?'👑':i+1}</td><td>${esc(p)}</td><td class="n">${x.m}</td><td class="n">${x.k}</td><td class="n">${x.d}</td><td class="n">${x.a}</td><td class="n">${kd(x)}</td><td class="n">${acs(x)}</td></tr>`).join('')}</tbody></table></div><p style="color:var(--mut);margin:10px 0 0">Classement par score de combat moyen (ACS).</p>`
+$('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</th><th>Joueur</th><th class="n">Matchs</th><th class="n">Kills</th><th class="n">Morts</th><th class="n">Assists</th><th class="n">K/D</th><th class="n">ACS moyen</th></tr></thead><tbody>${rows.map(([p,x],i)=>{const j=J.find(q=>q.pseudo===p);return`<tr class="${i===0?'top1':''}"><td>${i===0?'👑':i+1}</td><td>${j&&j.image?`<img class="tete" src="${esc(j.image)}" alt="">`:''}${esc(p)}</td><td class="n">${x.m}</td><td class="n">${x.k}</td><td class="n">${x.d}</td><td class="n">${x.a}</td><td class="n">${kd(x)}</td><td class="n">${acs(x)}</td></tr>`}).join('')}</tbody></table></div><p style="color:var(--mut);margin:10px 0 0">Classement par score de combat moyen (ACS).</p>`
   :'<div class="vide">Le classement apparaîtra dès que les stats du premier match seront ajoutées.</div>';
 
 /* Roster */
 const couleurs=['#ff4655','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#ef7d32'];
-$('roster').innerHTML=J.map((j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur"><div class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</div><h3>${esc(j.pseudo)}</h3><div class="role">${esc(j.role||'Rôle à venir')}</div><div class="lignes">${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.rang?`Rang : <span>${esc(j.rang)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${x.m?`<div class="mini"><span>K/D <b>${kd(x)}</b></span><span>ACS <b>${acs(x)}</b></span><span>Matchs <b>${x.m}</b></span></div>`:''}</article>`}).join('');
+$('roster').innerHTML=J.map((j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3><div class="role">${esc(j.role||'Rôle à venir')}</div><div class="lignes">${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.rang?`Rang : <span>${esc(j.rang)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${x.m?`<div class="mini"><span>K/D <b>${kd(x)}</b></span><span>ACS <b>${acs(x)}</b></span><span>Matchs <b>${x.m}</b></span></div>`:''}</article>`}).join('');
 })();
 </script>
 </body>

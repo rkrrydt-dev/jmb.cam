@@ -2,6 +2,7 @@
    NCEZC — données de la team (à modifier ici, la page se met à jour seule)
    ---------------------------------------------------------------------
    • Joueurs   : remplis role, agent, rang et infos pour chaque membre.
+                 image : son portrait (dans le dossier joueurs/).
    • Tournois  : ajoute un bloc { ... } par tournoi.
    • Matchs    : ajoute un bloc { ... } par match joué.
                  resultat : "V" (victoire) ou "D" (défaite)
@@ -15,14 +16,14 @@ window.NCEZC = {
   jeu: "Valorant",
 
   joueurs: [
-    { pseudo: "JMB",     role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "Twisdoo", role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "Skici",   role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "LnTm39",  role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "Dadoule", role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "Kiinza",  role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "Maeriie", role: "", agent: "", rang: "", infos: "" },
-    { pseudo: "Oli",     role: "", agent: "", rang: "", infos: "" }
+    { pseudo: "JMB",     image: "joueurs/JMB.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "Twisdoo", image: "joueurs/Twisdoo.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "Skici",   image: "joueurs/Skici.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "LnTm39",  image: "joueurs/LnTm39.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "Dadoule", image: "joueurs/Dadoule.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "Kiinza",  image: "joueurs/Kiinza.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "Maeriie", image: "joueurs/Maeriie.webp", role: "", agent: "", rang: "", infos: "" },
+    { pseudo: "Oli",     image: "joueurs/Oli.webp", role: "", agent: "", rang: "", infos: "" }
   ],
 
   tournois: [
