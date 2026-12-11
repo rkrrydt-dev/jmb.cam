@@ -2,7 +2,8 @@
    NCEZC — données de la team (à modifier ici, la page se met à jour seule)
    ---------------------------------------------------------------------
    Stats relevées sur tracker.gg le 11/12/2026 (saison V26 : Acte 6, compétitif).
-   • joueurs  : rang, meilleur rang (peak), rôle, agent principal, stats de la
+   • joueurs  : joue: false = membre de la team qui ne joue pas (section à part).
+                rang, meilleur rang (peak), rôle, agent principal, stats de la
                 saison (saison), score de combat moyen en Premier (acsPremier),
                 image (portrait dans le dossier joueurs/), tracker (lien).
    • equipe   : l'équipe Premier.
@@ -22,7 +23,7 @@ window.NCEZC = {
   },
 
   joueurs: [
-    { pseudo: "JMB", image: "joueurs/JMB.webp" },
+    { pseudo: "JMB", image: "joueurs/JMB.webp", joue: false },
     { pseudo: "Twisdoo", riot: "Twisdoo#MATE", image: "joueurs/Twisdoo.webp",
       rang: "Ascendant 1", peak: "Ascendant 2", role: "Duelliste", agent: "Reyna",
       saison: { matchs: 23, v: 13, d: 10, kd: 1.37, acs: 273.6, hs: "18.9 %", kast: "73.5 %", win: "56.5 %" },
@@ -43,14 +44,14 @@ window.NCEZC = {
       saison: { matchs: 53, v: 31, d: 22, kd: 0.79, acs: 171.4, hs: "22.8 %", kast: "68.0 %", win: "58.5 %" },
       acsPremier: 148.7,
       tracker: "https://tracker.gg/valorant/profile/riot/Dadoule%233727/overview" },
-    { pseudo: "Kiinza", image: "joueurs/Kiinza.webp" },
-    { pseudo: "Maeriie", image: "joueurs/Maeriie.webp" },
+    { pseudo: "Kiinza", image: "joueurs/Kiinza.webp", joue: false },
+    { pseudo: "Maeriie", image: "joueurs/Maeriie.webp", joue: false },
     { pseudo: "Oli", riot: "oli22#666", image: "joueurs/Oli.webp",
       rang: "Platinum 1", peak: "Platinum 2", role: "Contrôleur", agent: "Clove",
       saison: { matchs: 43, v: 22, d: 21, kd: 0.87, acs: 192.6, hs: "15.4 %", kast: "73.1 %", win: "51.2 %" },
       acsPremier: 179.9,
       tracker: "https://tracker.gg/valorant/profile/riot/oli22%23666/overview" },
-    { pseudo: "Atlaas06", riot: "Ncec Atlaas06#1809",
+    { pseudo: "Atlaas06", image: "joueurs/Atlaas06.webp", riot: "Ncec Atlaas06#1809",
       rang: "Silver 1", peak: "Silver 2", role: "Duelliste", agent: "Neon",
       saison: { matchs: 133, v: 58, d: 73, kd: 0.61, acs: 145.1, hs: "15.1 %", kast: "61.6 %", win: "43.6 %" },
       acsPremier: 126.1,

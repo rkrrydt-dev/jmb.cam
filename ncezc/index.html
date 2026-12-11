@@ -92,11 +92,12 @@ footer{position:relative;z-index:1;text-align:left;color:var(--mut);max-width:11
   <section class="bloc" aria-labelledby="t-tournois"><h2 id="t-tournois"><span class="num">1</span>Tournois en cours</h2><div id="tournois"></div></section>
   <section class="bloc" aria-labelledby="t-matchs"><h2 id="t-matchs"><span class="num">2</span>Nos matchs</h2><div id="matchs"></div></section>
   <section class="bloc" aria-labelledby="t-classement"><h2 id="t-classement"><span class="num">3</span>Classement des membres</h2><div id="classement"></div></section>
-  <section class="bloc" aria-labelledby="t-roster"><h2 id="t-roster"><span class="num">4</span>Le roster</h2><div class="roster" id="roster"></div></section>
+  <section class="bloc" aria-labelledby="t-roster"><h2 id="t-roster"><span class="num">4</span>Les joueurs</h2><div class="roster" id="roster"></div></section>
+  <section class="bloc" aria-labelledby="t-membres" id="b-membres"><h2 id="t-membres"><span class="num">5</span>Le reste de NCEZC</h2><div class="roster" id="membres"></div></section>
 </div>
 <footer><p>© 2026 NCEZC · JMB</p></footer>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 (()=>{
 const D=window.NCEZC||{joueurs:[],tournois:[],matchs:[]};
@@ -115,7 +116,7 @@ $('chiffres').innerHTML=[['Matchs joués',M.length],['Victoires',v],['% de victo
 /* Tournois : en cours d'abord, puis à venir, puis terminés */
 const ord={'en cours':0,'à venir':1,'terminé':2};
 const cls={'en cours':'t-cours','à venir':'t-venir','terminé':'t-fini'};
-$('tournois').innerHTML=T.length?`<div class="tournois">${T.slice().sort((a,b)=>(ord[a.statut]??3)-(ord[b.statut]??3)).map(t=>`<article class="tournoi"><span class="tag ${cls[t.statut]||'t-fini'}">${esc((t.statut||'').toUpperCase())}</span><h3>${esc(t.nom)}</h3>${t.debut?`<p>Du <b>${fD(t.debut)}</b>${t.fin?' au <b>'+fD(t.fin)+'</b>':''}</p>`:''}${t.format?`<p>${esc(t.format)}</p>`:''}${t.prochainMatch?`<p>Prochain match : <b>${esc(t.prochainMatch)}</b></p>`:''}${t.classement?`<p>Résultat : <b>${esc(t.classement)}</b></p>`:''}${t.lien?`<p><a href="${esc(t.lien)}" target="_blank" rel="noopener">Voir le tournoi ▶</a></p>`:''}</article>`).join('')}</div>`
+$('tournois').innerHTML=T.length?`<div class="tournois">${T.slice().sort((a,b)=>(ord[a.statut]??3)-(ord[b.statut]??3)).map(t=>`<article class="tournoi"><span class="tag ${cls[t.statut]||'t-fini'}">${esc((t.statut||'').toUpperCase())}</span><h3>${esc(t.nom)}</h3>${t.debut?`<p>Du <b>${fD(t.debut)}</b>${t.fin?' au <b>'+fD(t.fin)+'</b>':''}</p>`:''}${t.format?`<p>${esc(t.format)}</p>`:''}${t.prochainMatch?`<p>Prochain match : <b>${esc(t.prochainMatch)}</b></p>`:''}${t.classement?`<p>Résultat : <b>${esc(t.classement)}</b></p>`:''}</article>`).join('')}</div>`
   :'<div class="vide">Aucun tournoi pour l\'instant. Les prochains arrivent bientôt.</div>';
 
 /* Matchs */
@@ -133,7 +134,9 @@ $('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</
 
 /* Roster */
 const couleurs=['#ff4655','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#ef7d32'];
-$('roster').innerHTML=J.map((j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3>${j.role?`<div class="role">${esc(j.role)}</div>`:''}<div class="lignes">${j.rang?`Rang : <span>${esc(j.rang)}</span>${j.peak&&j.peak!==j.rang?` <small>(max ${esc(j.peak)})</small>`:''}<br>`:''}${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${j.saison?`<div class="mini"><span>K/D <b>${j.saison.kd.toFixed(2)}</b></span><span>ACS <b>${Math.round(j.saison.acs)}</b></span><span>Victoires <b>${esc(j.saison.win)}</b></span><span>HS <b>${esc(j.saison.hs)}</b></span><span>Matchs <b>${j.saison.matchs}</b></span></div>`:''}${j.tracker?`<a class="trk" href="${esc(j.tracker)}" target="_blank" rel="noopener">${esc(j.riot||'Profil')} · tracker.gg ▶</a>`:''}</article>`}).join('');
+const carte=(j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3>${j.role?`<div class="role">${esc(j.role)}</div>`:''}<div class="lignes">${j.rang?`Rang : <span>${esc(j.rang)}</span>${j.peak&&j.peak!==j.rang?` <small>(max ${esc(j.peak)})</small>`:''}<br>`:''}${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${j.saison?`<div class="mini"><span>K/D <b>${j.saison.kd.toFixed(2)}</b></span><span>ACS <b>${Math.round(j.saison.acs)}</b></span><span>Victoires <b>${esc(j.saison.win)}</b></span><span>HS <b>${esc(j.saison.hs)}</b></span><span>Matchs <b>${j.saison.matchs}</b></span></div>`:''}${j.tracker?`<a class="trk" href="${esc(j.tracker)}" target="_blank" rel="noopener">${esc(j.riot||'Profil')} · tracker.gg ▶</a>`:''}</article>`};
+$('roster').innerHTML=J.filter(j=>j.joue!==false).map(carte).join('');
+const Mb=J.filter(j=>j.joue===false);if(Mb.length)$('membres').innerHTML=Mb.map(carte).join('');else $('b-membres').remove();
 })();
 </script>
 </body>
