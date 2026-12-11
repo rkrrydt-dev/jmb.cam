@@ -107,7 +107,7 @@ footer a{color:var(--gold)}
 </style>
 <section class="player" id="joueur"><div><b>JOUEUR 1</b><p>Remy. Je crée des sites, des bots et plein d'autres projets.</p></div></section>
 <div class="ground"><section class="snake" aria-label="Mini-jeu Snake">
-  <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><span id="hi">RECORD 0</span></div>
+  <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span></div>
   <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
   <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue.</p>
 </section><footer>© 2026 JMB</footer></div>
@@ -128,36 +128,51 @@ for(const a of document.querySelectorAll('.hit')){
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),play=document.getElementById('play'),sc=document.getElementById('sc'),hiEl=document.getElementById('hi');
 const CELL=16,ROWS=14;let COLS=36;
-let snake,dir,queue,food,score,timer=null,alive=false,best=0;
+let snake,dir,queue,food,score,timer=null,alive=false,best=0,auto=false,cyc=[],ord=[];
 try{best=+localStorage.getItem('jmb-snake')||0}catch(e){}
 hiEl.textContent='RECORD '+best;
-function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(44,Math.floor(w/CELL)));const dpr=Math.min(2,window.devicePixelRatio||1);
+function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(44,Math.floor(w/CELL)));build();const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=COLS*CELL*dpr;cv.height=ROWS*CELL*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;draw()}
-function rnd(){let p;do{p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}while(snake&&snake.some(s=>s.x===p.x&&s.y===p.y));return p}
-function reset(){const y=Math.floor(ROWS/2);snake=[{x:6,y},{x:5,y},{x:4,y}];dir={x:1,y:0};queue=[];food=rnd();score=0;sc.textContent='SCORE 0'}
+/* circuit qui passe par toutes les cases : le pilote automatique le suit et ne peut pas perdre */
+function build(){cyc=[];for(let x=0;x<COLS;x++)cyc.push({x,y:0});
+  for(let y=1;y<ROWS;y++){if(y%2)for(let x=COLS-1;x>=1;x--)cyc.push({x,y});else for(let x=1;x<COLS;x++)cyc.push({x,y})}
+  for(let y=ROWS-1;y>=1;y--)cyc.push({x:0,y});ord=new Array(COLS*ROWS);cyc.forEach((c,i)=>ord[c.y*COLS+c.x]=i)}
+function autoNext(){const N=COLS*ROWS,o=c=>ord[c.y*COLS+c.x],d=(a,b)=>(b-a+N)%N,h=snake[0],hi=o(h);
+  let best=cyc[(hi+1)%N];
+  if(snake.length<N*.5&&food){const dT=d(hi,o(snake[snake.length-1])),dF=d(hi,o(food));let bd=1;
+    for(const v of [[1,0],[-1,0],[0,1],[0,-1]]){const n={x:h.x+v[0],y:h.y+v[1]};if(n.x<0||n.y<0||n.x>=COLS||n.y>=ROWS)continue;
+      const dn=d(hi,o(n));if(dn>bd&&dn<=dF&&dn<dT-4){bd=dn;best=n}}}
+  return best}
+function rnd(){if(snake&&snake.length>=COLS*ROWS)return null;let p;do{p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}while(snake&&snake.some(s=>s.x===p.x&&s.y===p.y));return p}
+function reset(){const y=Math.floor(ROWS/2);snake=auto?[cyc[2],cyc[1],cyc[0]].map(c=>({...c})):[{x:6,y},{x:5,y},{x:4,y}];dir={x:1,y:0};queue=[];food=rnd();score=0;sc.textContent='SCORE 0'}
 function block(x,y,c,d){ctx.fillStyle=c;ctx.fillRect(x*CELL,y*CELL,CELL,CELL);ctx.fillStyle=d;ctx.fillRect(x*CELL,y*CELL+CELL-4,CELL,4);ctx.fillRect(x*CELL+CELL-4,y*CELL,4,CELL)}
 function draw(){
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){ctx.fillStyle=(x+y)%2?'#3b2716':'#422c19';ctx.fillRect(x*CELL,y*CELL,CELL,CELL)}
   if(!snake)return;
-  const f=food;ctx.fillStyle='#e53935';ctx.fillRect(f.x*CELL+2,f.y*CELL+4,CELL-4,CELL-6);ctx.fillStyle='#ff8a80';ctx.fillRect(f.x*CELL+4,f.y*CELL+6,4,4);ctx.fillStyle='#4caf3d';ctx.fillRect(f.x*CELL+7,f.y*CELL,4,5);
+  if(food){const f=food;ctx.fillStyle='#e53935';ctx.fillRect(f.x*CELL+2,f.y*CELL+4,CELL-4,CELL-6);ctx.fillStyle='#ff8a80';ctx.fillRect(f.x*CELL+4,f.y*CELL+6,4,4);ctx.fillStyle='#4caf3d';ctx.fillRect(f.x*CELL+7,f.y*CELL,4,5)}
   snake.forEach((s,i)=>block(s.x,s.y,i?'#4caf3d':'#7ed957','#2e7d22'));
   const h=snake[0];ctx.fillStyle='#111';const ex=dir.x?(dir.x>0?10:3):3,ey=dir.y?(dir.y>0?10:3):3;
   if(dir.x){ctx.fillRect(h.x*CELL+ex,h.y*CELL+3,3,3);ctx.fillRect(h.x*CELL+ex,h.y*CELL+9,3,3)}else{ctx.fillRect(h.x*CELL+3,h.y*CELL+ey,3,3);ctx.fillRect(h.x*CELL+9,h.y*CELL+ey,3,3)}
 }
-function speed(){return Math.max(60,120-score*3)}
-function step(){
-  if(queue.length){const n=queue.shift();if(n.x!==-dir.x||n.y!==-dir.y)dir=n}
-  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y))return over();
+function speed(){return auto?16:Math.max(60,120-score*3)}
+function step(){const n=auto?4:1;for(let i=0;i<n&&alive;i++)move()}
+function move(){
+  let h;
+  if(auto){h=autoNext();dir={x:h.x-snake[0].x,y:h.y-snake[0].y}}
+  else{if(queue.length){const n=queue.shift();if(n.x!==-dir.x||n.y!==-dir.y)dir=n}h={x:snake[0].x+dir.x,y:snake[0].y+dir.y}}
+  const tl=snake[snake.length-1],eats=food&&h.x===food.x&&h.y===food.y;
+  if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y&&(eats||s!==tl)))return over();
   snake.unshift(h);
-  if(h.x===food.x&&h.y===food.y){score++;sc.textContent='SCORE '+score;food=rnd();clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
+  if(eats){score++;sc.textContent='SCORE '+score;food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
   draw();
 }
+function win(){alive=false;clearInterval(timer);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P", monospace';ctx.textAlign='center';ctx.fillText('GAGNÉ !',COLS*CELL/2,ROWS*CELL/2-40);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
 function over(){alive=false;clearInterval(timer);
-  if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
-  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false}
+  if(!auto&&score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
 function start(){size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
-play.addEventListener('click',start);
+play.addEventListener('click',()=>{auto=false;start()});
+document.getElementById('ap').addEventListener('click',()=>{auto=true;start()});
 const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],z:[0,-1],q:[-1,0]};
 document.addEventListener('keydown',e=>{if(!alive)return;const k=K[e.key]||K[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(queue.length<3)queue.push({x:k[0],y:k[1]})});
 let t0=null;
