@@ -26,11 +26,11 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 <style>
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .cloud{position:absolute;opacity:.9;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:drift linear infinite}
-.ile{position:absolute;right:max(3vw,calc(50% - 640px));top:84px;width:clamp(130px,13vw,185px);height:auto;animation:flotte 6s ease-in-out infinite;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.25))}
+.ile{position:absolute;z-index:1;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}.cascade{position:absolute;z-index:1;left:55.2%;width:12.5%;top:89%;height:52%;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);background:repeating-linear-gradient(180deg,#1b78c4 0 9px,#2c8fdc 9px 15px,#7cc6f3 15px 17px,#1b78c4 17px 26px);background-size:100% 26px;-webkit-mask:linear-gradient(#000 40%,transparent 95%);mask:linear-gradient(#000 40%,transparent 95%);animation:coule .7s linear infinite}.cascade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22%,rgba(255,255,255,.55) 22% 30%,transparent 30% 58%,rgba(255,255,255,.35) 58% 64%,transparent 64%),repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,255,255,.5) 14px 18px,transparent 18px 32px);background-size:100% 100%,100% 32px;animation:coule2 .45s linear infinite;mix-blend-mode:screen;opacity:.8}.brume{position:absolute;z-index:1;left:46%;width:32%;top:124%;height:18%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(220,240,255,.35) 60%,rgba(255,255,255,0));animation:brume 2.4s ease-in-out infinite}@keyframes coule{to{background-position:0 26px}}@keyframes coule2{to{background-position:0 0,0 32px}}@keyframes brume{50%{transform:scale(1.25);opacity:.55}}
 @keyframes flotte{50%{transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){.ile{animation:none}}
-@media(max-width:1000px){.ile{top:64px;width:120px}}
-@media(max-width:720px){.ile{top:4px;right:8px;width:70px}}
+@media(prefers-reduced-motion:reduce){.ile,.cascade,.cascade::before,.brume{animation:none}}
+@media(max-width:1000px){.ile{top:64px;width:115px}}
+@media(max-width:720px){.ile{top:4px;right:10px;width:66px}}
 @media(max-width:600px){.cloud{opacity:.55}.cloud:nth-child(2){display:none}}
 @keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
 nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px)}
@@ -44,7 +44,7 @@ nav .m a:hover{color:var(--gold)}
   <div class="cloud" style="top:96px;animation-duration:70s;animation-delay:-20s"></div>
   <div class="cloud" style="top:190px;animation-duration:95s;animation-delay:-60s;transform:scale(.7)"></div>
   <div class="cloud" style="top:70px;animation-duration:120s;animation-delay:-95s"></div>
-  <img class="ile" src="ile-ncezc.webp" alt="" width="262" height="312">
+  <div class="ile"><img src="ile-ncezc.webp?v=2" alt="" width="262" height="312"><span class="cascade"></span><span class="brume"></span></div>
 </div>
 <nav><a class="logo" href="/">JMB<span>.</span></a><div class="m"><a href="#mondes">&gt; Projets</a><a href="#joueur">&gt; Joueur</a></div></nav>
 
