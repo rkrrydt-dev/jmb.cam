@@ -128,12 +128,14 @@ const note=r=>r.filter((k,n)=>Q[st.ordre[n]].a.includes(k)).length;
 
 function accueil(){
   entete();st=lire();if(st&&st.semaine!==semaine())st=null;
+  if(st&&!st.fini){st.fini=true;st.abandon=true;st.score=note(st.rep);garder(st)}
+  window.onbeforeunload=null;
   const fini=st&&st.fini,encours=st&&!st.fini;
   prog(fini?N:encours?st.rep.length:0);$('chip').textContent=N+' questions';
   app.innerHTML=`<section class="card intro">
     <h2>${fini?'Méga questionnaire terminé':encours?'Méga questionnaire en cours':'Le méga questionnaire'}</h2>
-    <p>${fini?`Tu as fait <b>${st.score}/${N}</b> cette semaine. Tu pourras le refaire lundi à minuit.`:encours?`Tu as répondu à ${st.rep.length} questions sur ${N}. Reprends là où tu t'es arrêté.`:`Les <b>${N} questions</b> du ${MOTO?'code moto':'code'}, toutes d'un coup, dans le désordre. La correction complète arrive à la fin.`}</p>
-    ${!st?`<div class="warn"><b>Une seule tentative par semaine.</b> Dès que tu commences, ça compte. Tu peux quitter et reprendre plus tard, ta progression est gardée.</div>`:''}
+    <p>${fini?`Tu as fait <b>${st.score}/${N}</b> cette semaine${st.abandon?` (arrêté à la question ${st.rep.length+1} : les questions sans réponse comptent comme des fautes)`:''}. Tu pourras le refaire lundi à minuit.`:encours?`Tu as répondu à ${st.rep.length} questions sur ${N}. Reprends là où tu t'es arrêté.`:`Les <b>${N} questions</b> du ${MOTO?'code moto':'code'}, toutes d'un coup, dans le désordre. La correction complète arrive à la fin.`}</p>
+    ${!st?`<div class="warn"><b>Une seule tentative par semaine, et tout d'un coup.</b> Pas de pause : si tu quittes ou recharges la page avant la fin, le questionnaire s'arrête et les questions sans réponse comptent comme des fautes.</div>`:''}
     <div class="stats">
       <div><b id="cd">${duree(reste())}</b><span>avant la prochaine tentative</span></div>
       <div><b>${fini?st.score+'/'+N:encours?st.rep.length+'/'+N:'–'}</b><span>${fini?'ton score de la semaine':'questions répondues'}</span></div>
@@ -142,7 +144,7 @@ function accueil(){
     <div class="btns">${fini?`<button class="btn" id="corr">Voir la correction</button>`:`<button class="btn" id="go">${encours?'Reprendre →':'Commencer le méga questionnaire'}</button>`}</div>
   </section>`;
   if(fini)$('corr').onclick=()=>resultat('ko');
-  else $('go').onclick=()=>{if(!st){if(!confirm('Tu ne pourras le faire qu\'une fois cette semaine. On commence ?'))return;const o=Q.map((_,n)=>n);for(let a=o.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[o[a],o[b]]=[o[b],o[a]]}st={semaine:semaine(),ordre:o,rep:[],fini:false};garder(st)}i=st.rep.length;question()};
+  else $('go').onclick=()=>{if(!st){if(!confirm('Tu ne pourras le faire qu\'une fois cette semaine, et sans pause. On commence ?'))return;const o=Q.map((_,n)=>n);for(let a=o.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[o[a],o[b]]=[o[b],o[a]]}st={semaine:semaine(),ordre:o,rep:[],fini:false};garder(st)}i=0;window.onbeforeunload=e=>{e.preventDefault();e.returnValue=''};question()};
 }
 
 function question(){
@@ -151,11 +153,10 @@ function question(){
     <div class="q${sg?'':' nosign'}">${sg?`<div class="sign" aria-hidden="true">${sg}</div>`:''}
       <div><div class="theme">${esc(q.t)}</div><p class="qt">${esc(q.q)}</p></div></div>
     <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
-    <div class="nav"><button class="btn" id="ok" disabled style="opacity:.5">${i===N-1?'Terminer':'Valider →'}</button><button class="btn sec" id="pause">Faire une pause</button></div>
+    <div class="nav"><button class="btn" id="ok" disabled style="opacity:.5">${i===N-1?'Terminer':'Valider →'}</button></div>
   </section>`;
   for(const b of app.querySelectorAll('.opt'))b.onclick=()=>{sel=+b.dataset.k;for(const x of app.querySelectorAll('.opt'))x.classList.toggle('on',x===b);$('ok').disabled=false;$('ok').style.opacity=1};
-  $('ok').onclick=()=>{if(sel===null)return;st.rep[i]=sel;if(i===N-1){st.fini=true;st.score=note(st.rep)}garder(st);if(st.fini)resultat('ko');else{i++;question();scrollTo({top:0})}};
-  $('pause').onclick=accueil;
+  $('ok').onclick=()=>{if(sel===null)return;st.rep[i]=sel;if(i===N-1){st.fini=true;st.score=note(st.rep)}garder(st);if(st.fini){window.onbeforeunload=null;resultat('ko')}else{i++;question();scrollTo({top:0})}};
 }
 
 function resultat(filtre){
@@ -164,7 +165,7 @@ function resultat(filtre){
   const items=st.ordre.map((n,j)=>({q:Q[n],r:st.rep[j],j})).filter(x=>filtre==='tout'||!x.q.a.includes(x.r));
   app.innerHTML=`<section class="card res">
     <div class="big">${sc}/${N}</div><h2 style="font-size:28px;margin-top:6px">${mot}</h2>
-    <p>${pc} % de bonnes réponses · ${N-sc} faute${N-sc>1?'s':''} · prochaine tentative dans <b id="cd">${duree(reste())}</b></p>
+    <p>${st.abandon?'Arrêté avant la fin · ':''}${pc} % de bonnes réponses · ${N-sc} faute${N-sc>1?'s':''} · prochaine tentative dans <b id="cd">${duree(reste())}</b></p>
     <div class="btns" style="justify-content:center"><button class="btn sec" id="ret">Retour</button><a class="btn" href="${MOTO?'/cours-moto/':'/cours/'}">Revoir les cours</a></div>
   </section>
   <div class="filt"><button data-f="ko" class="${filtre==='ko'?'on':''}">Mes fautes (${N-sc})</button><button data-f="tout" class="${filtre==='tout'?'on':''}">Toutes les questions (${N})</button></div>
