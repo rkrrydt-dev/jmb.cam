@@ -44,7 +44,7 @@ window.NCEZC = {
       saison: { matchs: 53, v: 31, d: 22, kd: 0.79, acs: 171.4, hs: "22.8 %", kast: "68.0 %", win: "58.5 %" },
       acsPremier: 148.7,
       tracker: "https://tracker.gg/valorant/profile/riot/Dadoule%233727/overview" },
-    { pseudo: "Kiinza", image: "joueurs/Kiinza.webp?v=2", joue: false },
+    { pseudo: "Kiinza", image: "joueurs/Kiinza.webp?v=3", joue: false },
     { pseudo: "Maeriie", image: "joueurs/Maeriie.webp", joue: false },
     { pseudo: "Oli", riot: "oli22#666", image: "joueurs/Oli.webp",
       rang: "Platinum 1", peak: "Platinum 2", role: "Contrôleur", agent: "Clove",
