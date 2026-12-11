@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Méga questionnaire — Aide au code</title>
+<meta name="description" content="Le méga questionnaire du code de la route : toutes les questions d'un coup, une seule tentative par semaine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0d1520);--card:light-dark(#fff,#16212f);--ink:light-dark(#111a26,#e9eef5);--mut:light-dark(#566275,#9aa8ba);--blue:#0b4ea2;--red:#d7141a;--ok:#0f8a4b;--line:light-dark(#d5dbe4,#2a3748);--tint:light-dark(#e8f0fb,#14294a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 22px}
+.top .in{max-width:860px;margin:auto}
+.back{color:#fff;opacity:.85;font-size:15px;text-decoration:none}
+.top .row{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:4px 0 0;opacity:.88;font-size:16px}
+.chip{font-family:"Barlow Condensed";font-size:20px;background:#fff;color:var(--blue);border-radius:10px;padding:6px 14px;white-space:nowrap}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin:16px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+main{max-width:860px;margin:auto;padding:clamp(22px,4vw,40px) max(5vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,34px)}
+.intro h2{font-size:clamp(30px,5vw,42px)}
+.intro p{color:var(--mut);margin:10px 0 0;max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stats b{display:block;font-family:"Barlow Condensed";font-size:32px;line-height:1.1;color:var(--blue)}
+.stats span{color:var(--mut);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;font-size:18px;margin-top:24px;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.q{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.q.nosign{grid-template-columns:minmax(0,1fr)}
+.sign{width:150px;height:150px;display:grid;place-items:center}
+.sign svg{width:100%;height:100%}
+.theme{font-size:14px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.qt{font-size:21px;font-weight:600;margin:4px 0 0}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);transition:border-color .15s,background .15s}
+.opt b{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:light-dark(#e6ecf4,#243245);font-family:"Barlow Condensed";font-size:19px}
+.opt:not(:disabled):hover{border-color:#7a9cc9}
+.opt:disabled{cursor:default}
+.opt.bon{border-color:var(--ok);background:light-dark(#e3f5ea,#0f2a1c)}
+.opt.bon b{background:var(--ok);color:#fff}
+.opt.faux{border-color:var(--red);background:light-dark(#fde7e8,#3a1618)}
+.opt.faux b{background:var(--red);color:#fff}
+.expl{margin-top:18px;border-left:4px solid var(--ok);padding:10px 14px;background:light-dark(#f3f7f3,#132119);border-radius:0 10px 10px 0}
+.expl.ko{border-color:var(--red);background:light-dark(#fdf3f3,#2a1414)}
+.expl strong{display:block;font-size:18px}
+.res{text-align:center}
+.res .big{font-size:clamp(64px,12vw,96px);color:var(--blue)}
+.res p{color:var(--mut);margin:6px 0 0}
+.recap{display:grid;gap:10px;margin-top:22px}
+.recap div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:5px solid var(--ok)}
+.recap div.ko{border-left-color:var(--red)}
+.recap small{display:block;color:var(--mut)}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr);gap:12px}.sign{width:100%;height:130px}.qt{font-size:19px}}
+.choixs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.choix{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.choix:hover{border-color:var(--blue);transform:translateY(-3px)}
+.choix img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.choix span{display:flex;flex-direction:column;gap:4px;padding:18px 22px 22px}
+.choix b{font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.choix small{color:var(--mut);font-size:16px}
+.choix em{font-style:normal;font-weight:600;color:var(--red);margin-top:6px}
+.opt.on{border-color:var(--blue);background:var(--tint)}
+.opt.on b{background:var(--blue);color:#fff}
+.warn{margin-top:18px;border-left:4px solid #e3a008;background:light-dark(#fff8e6,#2e2610);padding:10px 14px;border-radius:0 10px 10px 0}
+.nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.nav .btn{margin-top:20px}
+.filt{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.filt button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:6px 14px}
+.filt button.on{border-color:var(--blue);background:var(--tint)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer .in{max-width:860px;margin:auto;padding:22px max(5vw,16px)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" id="back" href="/aide-code/">← Aide au code</a>
+  <div class="row">
+    <div><h1 id="titre">Méga questionnaire</h1><p id="sous"></p></div>
+    <div class="chip" id="chip">Toutes les questions</div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<footer><div class="in">Aide au code de la route · un projet <a href="/">JMB.</a></div></footer>
+<script src="/b-data.js?v=1"></script>
+<script src="/moto-data.js?v=1"></script>
+<script>
+{
+const MOTO=new URLSearchParams(location.search).get('permis')==='moto';
+const PERMIS=MOTO?'moto':'b';
+const S=Object.assign({},window.B_S,window.MOTO_S||{});
+const Q=MOTO?window.MOTO_Q:window.B_Q,N=Q.length,L='ABCD';
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('back').href=MOTO?'/aide-code/permis-moto/':'/aide-code/permis-b/';
+$('back').textContent=MOTO?'← Permis moto':'← Permis B';
+document.title='Méga questionnaire — '+(MOTO?'permis moto':'permis B');
+$('chip').textContent=N+' questions';
+
+// La semaine va du lundi 00h au dimanche 23h59, heure de Paris.
+const fJour=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
+const fHeure=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function semaine(){const d=new Date(fJour.format(new Date())+'T12:00:00Z'),dow=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-dow);return d.toISOString().slice(0,10)}
+function reste(){const d=new Date(fJour.format(new Date())+'T12:00:00Z'),dow=(d.getUTCDay()+6)%7,[h,m,s]=fHeure.format(new Date()).split(':').map(Number);return(7-dow)*86400-(h*3600+m*60+s)}
+function duree(t){const j=Math.floor(t/86400);t%=86400;const x=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':');return(j?j+' j ':'')+x}
+const joli=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+function finSemaine(w){const d=new Date(w+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+6);return d.toISOString().slice(0,10)}
+
+const K='jmb-mega-'+PERMIS;
+const lire=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+const garder=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+let st,i,sel=null;
+function signe(q){return q.s?(q.s==='lim'?S.lim(q.n):S[q.s]):''}
+function entete(){$('sous').textContent=(MOTO?'Permis moto':'Permis B')+' · semaine du '+joli(semaine())+' au '+joli(finSemaine(semaine()))+' · nouvelle tentative dans '+duree(reste())}
+const prog=n=>$('prog').style.width=(n/N*100)+'%';
+const note=r=>r.filter((k,n)=>Q[st.ordre[n]].a.includes(k)).length;
+
+function accueil(){
+  entete();st=lire();if(st&&st.semaine!==semaine())st=null;
+  const fini=st&&st.fini,encours=st&&!st.fini;
+  prog(fini?N:encours?st.rep.length:0);$('chip').textContent=N+' questions';
+  app.innerHTML=`<section class="card intro">
+    <h2>${fini?'Méga questionnaire terminé':encours?'Méga questionnaire en cours':'Le méga questionnaire'}</h2>
+    <p>${fini?`Tu as fait <b>${st.score}/${N}</b> cette semaine. Tu pourras le refaire lundi à minuit.`:encours?`Tu as répondu à ${st.rep.length} questions sur ${N}. Reprends là où tu t'es arrêté.`:`Les <b>${N} questions</b> du ${MOTO?'code moto':'code'}, toutes d'un coup, dans le désordre. La correction complète arrive à la fin.`}</p>
+    ${!st?`<div class="warn"><b>Une seule tentative par semaine.</b> Dès que tu commences, ça compte. Tu peux quitter et reprendre plus tard, ta progression est gardée.</div>`:''}
+    <div class="stats">
+      <div><b id="cd">${duree(reste())}</b><span>avant la prochaine tentative</span></div>
+      <div><b>${fini?st.score+'/'+N:encours?st.rep.length+'/'+N:'–'}</b><span>${fini?'ton score de la semaine':'questions répondues'}</span></div>
+      <div><b>${fini?Math.round(st.score/N*100)+' %':'35/40'}</b><span>${fini?'de bonnes réponses':'à l\'examen pour réussir'}</span></div>
+    </div>
+    <div class="btns">${fini?`<button class="btn" id="corr">Voir la correction</button>`:`<button class="btn" id="go">${encours?'Reprendre →':'Commencer le méga questionnaire'}</button>`}</div>
+  </section>`;
+  if(fini)$('corr').onclick=()=>resultat('ko');
+  else $('go').onclick=()=>{if(!st){if(!confirm('Tu ne pourras le faire qu\'une fois cette semaine. On commence ?'))return;const o=Q.map((_,n)=>n);for(let a=o.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[o[a],o[b]]=[o[b],o[a]]}st={semaine:semaine(),ordre:o,rep:[],fini:false};garder(st)}i=st.rep.length;question()};
+}
+
+function question(){
+  const q=Q[st.ordre[i]],sg=signe(q);sel=null;prog(i);$('chip').textContent=`Question ${i+1}/${N}`;
+  app.innerHTML=`<section class="card">
+    <div class="q${sg?'':' nosign'}">${sg?`<div class="sign" aria-hidden="true">${sg}</div>`:''}
+      <div><div class="theme">${esc(q.t)}</div><p class="qt">${esc(q.q)}</p></div></div>
+    <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="nav"><button class="btn" id="ok" disabled style="opacity:.5">${i===N-1?'Terminer':'Valider →'}</button><button class="btn sec" id="pause">Faire une pause</button></div>
+  </section>`;
+  for(const b of app.querySelectorAll('.opt'))b.onclick=()=>{sel=+b.dataset.k;for(const x of app.querySelectorAll('.opt'))x.classList.toggle('on',x===b);$('ok').disabled=false;$('ok').style.opacity=1};
+  $('ok').onclick=()=>{if(sel===null)return;st.rep[i]=sel;if(i===N-1){st.fini=true;st.score=note(st.rep)}garder(st);if(st.fini)resultat('ko');else{i++;question();scrollTo({top:0})}};
+  $('pause').onclick=accueil;
+}
+
+function resultat(filtre){
+  const sc=st.score,pc=Math.round(sc/N*100);prog(N);$('chip').textContent=sc+'/'+N;
+  const mot=pc>=95?'Incroyable, tu connais tout !':pc>=87.5?'Niveau examen, bravo !':pc>=70?'Bien joué, encore un effort !':'Révise les cours et retente la semaine prochaine !';
+  const items=st.ordre.map((n,j)=>({q:Q[n],r:st.rep[j],j})).filter(x=>filtre==='tout'||!x.q.a.includes(x.r));
+  app.innerHTML=`<section class="card res">
+    <div class="big">${sc}/${N}</div><h2 style="font-size:28px;margin-top:6px">${mot}</h2>
+    <p>${pc} % de bonnes réponses · ${N-sc} faute${N-sc>1?'s':''} · prochaine tentative dans <b id="cd">${duree(reste())}</b></p>
+    <div class="btns" style="justify-content:center"><button class="btn sec" id="ret">Retour</button><a class="btn" href="${MOTO?'/cours-moto/':'/cours/'}">Revoir les cours</a></div>
+  </section>
+  <div class="filt"><button data-f="ko" class="${filtre==='ko'?'on':''}">Mes fautes (${N-sc})</button><button data-f="tout" class="${filtre==='tout'?'on':''}">Toutes les questions (${N})</button></div>
+  <section class="recap">${items.length?items.map(({q,r,j})=>{const ok=q.a.includes(r);return`<div class="${ok?'':'ko'}"><small>${j+1}. ${esc(q.t)}</small><b>${esc(q.q)}</b><br>${ok?'✔':'✘ Ta réponse : '+esc(q.o[r]??'—')+'<br>✔'} ${esc(q.a.map(a=>q.o[a]).join(' / '))}<small>${esc(q.e)}</small></div>`}).join(''):'<div>Aucune faute, sans faute total !</div>'}</section>`;
+  $('ret').onclick=accueil;
+  for(const b of app.querySelectorAll('.filt button'))b.onclick=()=>resultat(b.dataset.f);
+}
+
+setInterval(()=>{entete();const c=$('cd');if(c)c.textContent=duree(reste());if(st&&st.semaine!==semaine()&&app.querySelector('.intro'))accueil()},1000);
+accueil();
+}
+</script>
+</body>
+</html>
