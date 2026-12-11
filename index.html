@@ -88,16 +88,29 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,min
 .player div{background:rgba(27,58,99,.88);border:6px solid #fff;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .player b{font-family:"Press Start 2P";font-weight:400;font-size:14px;color:var(--gold)}
 .player p{margin:0;flex:1 1 300px}
-.ground{position:relative;z-index:1;margin-top:auto;height:150px;background:
+.ground{position:relative;z-index:1;margin-top:auto;padding:64px max(5vw,16px) 70px;background:
  linear-gradient(var(--grass) 0 26px,#3d9132 26px 34px,transparent 34px),
  repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.12) 30px 32px),
  repeating-linear-gradient(0deg,var(--dirt) 0 28px,#5d3f24 28px 32px)}
 .ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,var(--grass) 0 16px,transparent 16px 32px)}
+.snake{max-width:720px;margin:0 auto;background:#2b1b0e;border:6px solid #fff;box-shadow:8px 8px 0 #3a2714;padding:14px}
+.sbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:24px}
+.sbar .px{font-size:14px;color:var(--gold);margin-right:auto}
+.cvw{position:relative}
+#cv{display:block;width:100%;height:auto;background:#3b2716;image-rendering:pixelated;touch-action:none;outline:none}
+#cv:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+#play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:52px;padding:0 22px;border:0;background:var(--gold);color:#1b1b1b;font-family:"Press Start 2P";font-size:13px;box-shadow:4px 4px 0 #8a6d00;cursor:pointer}
+#play[hidden]{display:none}
+.shelp{margin:8px 0 0;font-size:20px;color:#e3cfb0}
 footer{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:16px;text-align:left;font-size:22px;color:#f0e0c8}
 footer a{color:var(--gold)}
 </style>
 <section class="player" id="joueur"><div><b>JOUEUR 1</b><p>Remy. Je crée des sites, des bots et plein d'autres projets.</p></div></section>
-<div class="ground"><footer>© 2026 JMB</footer></div>
+<div class="ground"><section class="snake" aria-label="Mini-jeu Snake">
+  <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><span id="hi">RECORD 0</span></div>
+  <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
+  <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue.</p>
+</section><footer>© 2026 JMB</footer></div>
 
 <script>
 {
@@ -110,6 +123,51 @@ for(const a of document.querySelectorAll('.hit')){
   a.addEventListener('mouseleave',()=>a.classList.remove('on','off'));
   a.addEventListener('click',ev=>{if(ev.clientX||ev.clientY){if(!solid(ev))ev.preventDefault()}});
 }
+}
+
+{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),play=document.getElementById('play'),sc=document.getElementById('sc'),hiEl=document.getElementById('hi');
+const CELL=16,ROWS=14;let COLS=36;
+let snake,dir,queue,food,score,timer=null,alive=false,best=0;
+try{best=+localStorage.getItem('jmb-snake')||0}catch(e){}
+hiEl.textContent='RECORD '+best;
+function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(44,Math.floor(w/CELL)));const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=COLS*CELL*dpr;cv.height=ROWS*CELL*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;draw()}
+function rnd(){let p;do{p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}while(snake&&snake.some(s=>s.x===p.x&&s.y===p.y));return p}
+function reset(){const y=Math.floor(ROWS/2);snake=[{x:6,y},{x:5,y},{x:4,y}];dir={x:1,y:0};queue=[];food=rnd();score=0;sc.textContent='SCORE 0'}
+function block(x,y,c,d){ctx.fillStyle=c;ctx.fillRect(x*CELL,y*CELL,CELL,CELL);ctx.fillStyle=d;ctx.fillRect(x*CELL,y*CELL+CELL-4,CELL,4);ctx.fillRect(x*CELL+CELL-4,y*CELL,4,CELL)}
+function draw(){
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){ctx.fillStyle=(x+y)%2?'#3b2716':'#422c19';ctx.fillRect(x*CELL,y*CELL,CELL,CELL)}
+  if(!snake)return;
+  const f=food;ctx.fillStyle='#e53935';ctx.fillRect(f.x*CELL+2,f.y*CELL+4,CELL-4,CELL-6);ctx.fillStyle='#ff8a80';ctx.fillRect(f.x*CELL+4,f.y*CELL+6,4,4);ctx.fillStyle='#4caf3d';ctx.fillRect(f.x*CELL+7,f.y*CELL,4,5);
+  snake.forEach((s,i)=>block(s.x,s.y,i?'#4caf3d':'#7ed957','#2e7d22'));
+  const h=snake[0];ctx.fillStyle='#111';const ex=dir.x?(dir.x>0?10:3):3,ey=dir.y?(dir.y>0?10:3):3;
+  if(dir.x){ctx.fillRect(h.x*CELL+ex,h.y*CELL+3,3,3);ctx.fillRect(h.x*CELL+ex,h.y*CELL+9,3,3)}else{ctx.fillRect(h.x*CELL+3,h.y*CELL+ey,3,3);ctx.fillRect(h.x*CELL+9,h.y*CELL+ey,3,3)}
+}
+function speed(){return Math.max(60,120-score*3)}
+function step(){
+  if(queue.length){const n=queue.shift();if(n.x!==-dir.x||n.y!==-dir.y)dir=n}
+  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y))return over();
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){score++;sc.textContent='SCORE '+score;food=rnd();clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
+  draw();
+}
+function over(){alive=false;clearInterval(timer);
+  if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false}
+function start(){size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
+play.addEventListener('click',start);
+const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],z:[0,-1],q:[-1,0]};
+document.addEventListener('keydown',e=>{if(!alive)return;const k=K[e.key]||K[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(queue.length<3)queue.push({x:k[0],y:k[1]})});
+let t0=null;
+cv.addEventListener('pointerdown',e=>{t0={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointermove',e=>{if(!t0||!alive)return;const dx=e.clientX-t0.x,dy=e.clientY-t0.y;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+  const n=Math.abs(dx)>Math.abs(dy)?{x:Math.sign(dx),y:0}:{x:0,y:Math.sign(dy)};if(queue.length<3)queue.push(n);t0={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointerup',()=>{t0=null});
+new ResizeObserver(()=>{if(!alive)size()}).observe(cv.parentElement);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive)over()});
+size();
 }
 </script>
 </body>
