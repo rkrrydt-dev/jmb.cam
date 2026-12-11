@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JMB Compta — la comptabilité de A à Z pour micro-entrepreneurs et TPE</title>
+<meta name="description" content="Factures, livre des recettes, déclarations URSSAF, partie double, TVA, bilan, clôture et FEC. En ligne ou hors ligne, vos données restent sur votre ordinateur.">
+<style>
+:root{--ink:#0f1b33;--mut:#5b6b85;--line:#e2e7f0;--pri:#2457e6;--pri2:#eaf0ff;--bg:#f6f8fc;--ok:#0b8a4c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--pri)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--pri);color:#fff}
+.links{display:flex;gap:18px;align-items:center;font-size:15px}
+.links a{color:var(--mut);text-decoration:none}.links a:hover{color:var(--ink)}
+.back{font-weight:600}
+@media(max-width:760px){.links .opt{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #cfd7e6;color:var(--ink);background:#fff;font-size:15.5px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:#1c47c4}
+.btn:hover{border-color:#9fb0d0}
+header{background:linear-gradient(180deg,#f2f6ff,#fff);padding:clamp(48px,8vw,90px) 0 40px}
+header .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:var(--pri2);color:var(--pri);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:14px 0 16px;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#34425e;margin:0 0 26px;max-width:36ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:13.5px;color:var(--mut);margin-top:14px}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(15,27,51,.18);width:100%;height:auto;display:block}
+@media(max-width:900px){header .wrap{grid-template-columns:1fr}}
+section{padding:clamp(48px,7vw,84px) 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.015em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);margin:0 0 34px;max-width:62ch;font-size:17px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+.mode h3{margin:0 0 4px;font-size:21px}.mode .who{color:var(--mut);margin:0 0 14px}
+.mode ul{margin:0;padding-left:0;list-style:none}.mode li{padding:6px 0 6px 28px;position:relative;border-top:1px solid #f0f2f7}
+.mode li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.f{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.f i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--pri2);color:var(--pri);font-weight:800;margin-bottom:10px}
+.f h3{margin:0 0 6px;font-size:17px}.f p{margin:0;color:#3d4a66;font-size:15px}
+@media(max-width:900px){.modes,.feat{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+.gal figure{margin:0}.gal figcaption{color:var(--mut);font-size:14px;margin-top:8px}
+@media(max-width:900px){.gal{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:#3d4a66;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{border-radius:14px;padding:22px;border:1px solid var(--line);background:#fff}
+.box h3{margin:0 0 10px}.box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
+.box.no{background:#fffaf2;border-color:#f3dfb8}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:#3d4a66;margin:10px 0 0;max-width:75ch}
+.final{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(28px,5vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.final h2{color:#fff;margin:0}.final p{color:#b9c5de;margin:6px 0 0}
+.final .btn{border-color:#fff}
+footer{padding:30px 0 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/compta/"><b>J</b>JMB Compta</a><div class="links"><a class="opt" href="#fonctions">Fonctions</a><a class="opt" href="#horsligne">Hors ligne</a><a class="opt" href="#faq">Questions</a><a class="back" href="/">← jmb.cam</a></div></div></nav>
+
+<header><div class="wrap">
+  <div>
+    <span class="eyebrow">Micro-entrepreneurs &amp; TPE · règles 2026</span>
+    <h1>La comptabilité de A à Z, sans y passer vos soirées.</h1>
+    <p class="lead">Factures, livre des recettes, déclarations URSSAF, partie double, TVA, bilan, clôture et fichier FEC. Chaque écran explique ce qu'il faut faire et pourquoi.</p>
+    <div class="cta"><a class="btn pri" href="app.html">Ouvrir l'application</a><a class="btn" href="app.html" download="JMB-Compta.html">⇩ Télécharger (hors ligne)</a></div>
+    <p class="note">Gratuit pour essayer, avec des dossiers de démonstration. Aucune inscription : vos données restent sur votre ordinateur.</p>
+  </div>
+  <img class="shot" src="img/tableau-de-bord.webp" width="1200" height="759" alt="Tableau de bord de JMB Compta : chiffre d'affaires, cotisations, seuils et prochaine déclaration URSSAF">
+</div></header>
+
+<section id="modes"><div class="wrap">
+  <h2>Deux modes, un seul logiciel</h2>
+  <p class="sub">Choisissez votre régime à la création du dossier. L'interface s'adapte et n'affiche que ce qui vous concerne.</p>
+  <div class="modes">
+    <div class="mode"><h3>Micro-entreprise</h3><p class="who">Auto-entrepreneurs : commerçants, artisans, libéraux</p><ul>
+      <li>Livre des recettes rempli automatiquement à chaque paiement</li>
+      <li>Registre des achats</li>
+      <li>Déclaration URSSAF mensuelle ou trimestrielle : CA à déclarer et cotisations 2026</li>
+      <li>Contribution à la formation, versement libératoire, taux ACRE</li>
+      <li>Alertes sur les plafonds micro et les seuils de franchise de TVA</li>
+      <li>Montants à reporter sur la déclaration de revenus</li></ul></div>
+    <div class="mode"><h3>TPE au régime réel</h3><p class="who">Comptabilité d'engagement en partie double</p><ul>
+      <li>Plan comptable général, journaux, saisie avec assistants</li>
+      <li>Grand livre, balance, lettrage clients et fournisseurs</li>
+      <li>TVA collectée et déductible, écriture de liquidation</li>
+      <li>Bilan et compte de résultat</li>
+      <li>Validation définitive des écritures (numéro + empreinte chaînée)</li>
+      <li>Clôture d'exercice, à-nouveaux et export FEC</li></ul></div>
+  </div>
+</div></section>
+
+<section class="alt" id="fonctions"><div class="wrap">
+  <h2>Tout ce qu'il faut, rien de superflu</h2>
+  <p class="sub">Les règles françaises sont intégrées : vous n'avez pas à les connaître par cœur.</p>
+  <div class="feat">
+    <div class="f"><i>F</i><h3>Factures conformes</h3><p>Numérotation continue, mentions obligatoires, mention 293 B en franchise, avoirs, PDF en un clic. Les nouvelles mentions de la facturation électronique sont déjà prévues.</p></div>
+    <div class="f"><i>%</i><h3>URSSAF préparée</h3><p>Le CA encaissé par catégorie, les cotisations au bon taux et la date limite de chaque période.</p></div>
+    <div class="f"><i>⚖</i><h3>Partie double guidée</h3><p>Assistants pour les opérations courantes, contrôle d'équilibre en direct, intitulés des comptes affichés.</p></div>
+    <div class="f"><i>🔒</i><h3>Écritures inaltérables</h3><p>Une écriture validée ne se modifie plus. Chaque validation est chaînée par une empreinte SHA-256 et contrôlée.</p></div>
+    <div class="f"><i>⇩</i><h3>FEC réglementaire</h3><p>Fichier des écritures comptables au format de l'article A47 A-1 du LPF, nommé SIRENFECAAAAMMJJ.txt.</p></div>
+    <div class="f"><i>?</i><h3>Expliqué partout</h3><p>Un encadré « Comprendre » sur chaque écran, un guide complet et les sources officielles.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Clair à l'écran comme sur papier</h2>
+  <p class="sub">États de synthèse lisibles, factures prêtes à envoyer.</p>
+  <div class="gal">
+    <figure><img class="shot" src="img/bilan.webp" width="1200" height="759" alt="Bilan et compte de résultat d'une TPE dans JMB Compta" loading="lazy"><figcaption>Bilan et compte de résultat, contrôlés automatiquement.</figcaption></figure>
+    <figure><img class="shot" src="img/facture.webp" width="800" height="729" alt="Exemple de facture générée par JMB Compta" loading="lazy"><figcaption>Une facture générée, avec toutes les mentions.</figcaption></figure>
+  </div>
+  <figure style="margin:20px 0 0"><img class="shot" src="img/urssaf.webp" width="1200" height="759" alt="Déclarations URSSAF trimestrielles préparées dans JMB Compta" loading="lazy"><figcaption style="color:var(--mut);font-size:14px;margin-top:8px">Déclarations URSSAF : CA, cotisations, contribution à la formation, échéances.</figcaption></figure>
+</div></section>
+
+<section class="alt" id="horsligne"><div class="wrap">
+  <h2>En ligne ou hors ligne, vos données restent chez vous</h2>
+  <p class="sub">JMB Compta ne possède aucun serveur de données : tout est enregistré dans votre navigateur, sur votre ordinateur.</p>
+  <div class="steps">
+    <div class="step"><h3>Téléchargez le fichier</h3><p>Un seul fichier « JMB-Compta.html ». Rangez-le dans un dossier de votre ordinateur.</p></div>
+    <div class="step"><h3>Ouvrez-le</h3><p>Double-cliquez : il s'ouvre dans votre navigateur et fonctionne sans internet.</p></div>
+    <div class="step"><h3>Sauvegardez chaque semaine</h3><p>Le bouton « Sauvegarde » télécharge votre dossier complet. Il se réimporte sur n'importe quel ordinateur.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px">Utilisez toujours la même version (en ligne <em>ou</em> fichier) : chacune garde ses propres données. Pour passer de l'une à l'autre, exportez puis importez une sauvegarde.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Ce que fait JMB Compta, et ce qu'il ne fait pas</h2>
+  <p class="sub">Pour être honnête avec vous dès le départ.</p>
+  <div class="two">
+    <div class="box"><h3>Il fait</h3><ul><li>Calculer les montants de chaque déclaration (URSSAF, TVA, impôt).</li><li>Tenir les registres et la comptabilité exigés par la loi.</li><li>Produire factures, états de synthèse, exports CSV et FEC.</li><li>Garder la trace de chaque action (piste d'audit).</li></ul></div>
+    <div class="box no"><h3>Il ne fait pas</h3><ul><li>Télétransmettre : vous reportez les montants sur autoentrepreneur.urssaf.fr ou impots.gouv.fr, ou passez par un partenaire EDI pour la liasse fiscale.</li><li>Émettre des factures électroniques via une plateforme agréée (obligatoire pour les TPE à partir du 1er septembre 2027).</li><li>La paie et la synchronisation bancaire.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Les taux et seuils sont-ils à jour ?</summary><p>Ils correspondent aux règles en vigueur en décembre 2026 : cotisations micro 12,3 % (ventes), 21,2 % (services BIC), 25,6 % (BNC), 23,2 % (CIPAV) ; plafonds micro 203 100 € et 83 600 € ; franchise de TVA 85 000 € et 37 500 €. Le guide intégré cite les sources officielles. Vérifiez-les chaque année.</p></details>
+  <details><summary>Mes données sont-elles envoyées quelque part ?</summary><p>Non. Rien ne quitte votre ordinateur, sauf les fichiers que vous téléchargez vous-même (sauvegarde, CSV, FEC, PDF).</p></details>
+  <details><summary>Que se passe-t-il si je vide mon navigateur ?</summary><p>Les données de ce navigateur sont effacées. C'est pourquoi l'application vous rappelle de télécharger une sauvegarde chaque semaine : il suffit ensuite de l'importer.</p></details>
+  <details><summary>Puis-je corriger une erreur ?</summary><p>Tant qu'une facture est en brouillon ou qu'une écriture n'est pas validée, oui. Après, la loi impose de corriger par un avoir (factures) ou une contre-passation (écritures) : l'application le fait pour vous.</p></details>
+  <details><summary>Est-ce que ça remplace un expert-comptable ?</summary><p>Pour un micro-entrepreneur, JMB Compta couvre les obligations courantes. Pour une société au réel, il tient la comptabilité au quotidien ; la liasse fiscale et les choix de fin d'année gagnent à être validés par un professionnel.</p></details>
+</div></section>
+
+<section><div class="wrap">
+  <div class="final"><div><h2>Essayez avec un dossier de démonstration</h2><p>Une micro-entreprise ou une SARL fictive, déjà remplie. Explorez sans rien risquer.</p></div><div class="cta"><a class="btn pri" href="app.html">Ouvrir l'application</a><a class="btn" href="app.html" download="JMB-Compta.html">⇩ Télécharger</a></div></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 JMB · JMB Compta 1.0 · Outil d'aide à la tenue comptable, il ne remplace pas le conseil d'un expert-comptable. · <a href="/">jmb.cam</a></div></footer>
+</body>
+</html>

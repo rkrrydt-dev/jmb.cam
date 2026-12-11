@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JMB Compta</title>
+<meta name="description" content="Logiciel de comptabilité pour micro-entrepreneurs et TPE : factures, livre des recettes, URSSAF, partie double, TVA, bilan, clôture et FEC. Vos données restent sur votre ordinateur.">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#0f1b33;--mut:#5b6b85;--line:#e2e7f0;--pri:#2457e6;--pri2:#eaf0ff;--ok:#0b8a4c;--okb:#e5f5ec;--warn:#a86200;--warnb:#fff3de;--bad:#c62828;--badb:#fdeaea;--side:#0f1b33}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--pri)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#c9d3e6;padding:18px 12px 24px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 14px;border-bottom:1px solid #22314f;margin-bottom:8px}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--pri);color:#fff;font-size:15px}
+.brand div{line-height:1.2}.brand strong{color:#fff;font-size:15px}.brand small{display:block;color:#8494b5;font-size:11px}
+.dossier{margin:8px 6px 4px;padding:10px;border-radius:10px;background:#18264a;font-size:12px}
+.dossier strong{display:block;color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:#c9d3e6;text-decoration:none;font-size:13.5px}
+nav a:hover{background:#1b2a4d;color:#fff}
+nav a.on{background:#2a3d6b;color:#fff}
+nav a i{font-style:normal;width:18px;text-align:center;opacity:.85}
+nav .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:#7385a8;margin:14px 10px 4px}
+.side-foot{margin:18px 6px 0;font-size:11.5px;color:#7d8db0}
+.side-foot a{color:#b8c6ff}
+main{padding:26px clamp(16px,3vw,36px) 70px;max-width:1240px;width:100%}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.top p{margin:2px 0 0;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px}
+.card h3{font-size:14px;margin:16px 0 8px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .lab{color:var(--mut);font-size:12px}.kpi .val{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}.kpi .sub{font-size:12px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd7e6;background:#fff;color:var(--ink);padding:7px 13px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#9fb0d0}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:#1c47c4}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{color:var(--bad);border-color:#f0c4c4}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tblw{overflow:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;background:#f8f9fc}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tfoot td{font-weight:700;background:#f8f9fc}
+.tbl tr.sub td{background:#fbfcfe;color:var(--mut)}
+.tbl tr.grp td{background:#f1f4fa;font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+details.help{background:var(--pri2);border:1px solid #cfdafc;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+details.help summary{cursor:pointer;font-weight:600;color:#1b45c0;list-style:none}
+details.help summary::before{content:"ⓘ  "}
+details.help[open] summary{margin-bottom:6px}
+details.help p,details.help li{color:#26355a}
+details.help ul{margin:6px 0;padding-left:20px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--okb);color:var(--ok)}.b-warn{background:var(--warnb);color:var(--warn)}.b-bad{background:var(--badb);color:var(--bad)}.b-mut{background:#eef1f6;color:var(--mut)}.b-pri{background:var(--pri2);color:var(--pri)}
+.alert{border-radius:10px;padding:10px 14px;margin-bottom:12px;border:1px solid}
+.alert.warn{background:var(--warnb);border-color:#f3d39b;color:#6b4100}.alert.bad{background:var(--badb);border-color:#f3c0c0;color:#7a1515}.alert.ok{background:var(--okb);border-color:#b6e2c8;color:#0b5a33}.alert.info{background:var(--pri2);border-color:#cfdafc;color:#1d3170}
+.bar{height:9px;background:#e9edf5;border-radius:6px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.bar i.w{background:#e09a1f}.bar i.b{background:var(--bad)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart span{display:block;width:100%;background:linear-gradient(#4b78ee,#2457e6);border-radius:5px 5px 2px 2px;min-height:2px}
+.chart small{font-size:10.5px;color:var(--mut)}
+label.f{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cfd7e6;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfd0ff;border-color:var(--pri)}
+input[type=checkbox],input[type=radio]{width:auto}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.fg .wide{grid-column:1/-1}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut)}.r{text-align:right}.bold{font-weight:700}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,27,51,.5);display:flex;align-items:flex-start;justify-content:center;padding:36px 14px;overflow:auto;z-index:50}
+.modal{background:#fff;border-radius:14px;max-width:900px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 14px;font-size:18px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.lines td{padding:4px}.lines input,.lines select{padding:6px 8px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0f1b33;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw}
+#toast.on{opacity:1}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps span{flex:1;height:5px;border-radius:4px;background:#e3e8f2}.steps span.on{background:var(--pri)}
+.choice{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.choice label{display:block;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.choice label:has(input:checked){border-color:var(--pri);background:var(--pri2)}
+.choice b{display:block}.choice small{color:var(--mut)}
+.guide h2{font-size:17px;margin:22px 0 8px}.guide h3{font-size:14.5px;margin:16px 0 6px}
+.guide p,.guide li{max-width:78ch}
+.ex{background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.lock{color:var(--ok);font-size:12px}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--mut);word-break:break-all}
+#print-area{display:none}
+.inv{font-size:12.5px;color:#111;max-width:800px;margin:0 auto}
+.inv h1{font-size:24px;margin:0;letter-spacing:.02em}
+.inv .hd{display:flex;justify-content:space-between;gap:20px;margin-bottom:26px}
+.inv .box{border:1px solid #ccc;border-radius:6px;padding:10px 12px;min-width:250px}
+.inv table{width:100%;border-collapse:collapse;margin:14px 0}
+.inv th{background:#f0f0f0;text-align:left;padding:7px;border-bottom:1px solid #bbb;font-size:11px;text-transform:uppercase}
+.inv td{padding:7px;border-bottom:1px solid #e5e5e5}
+.inv .n{text-align:right;white-space:nowrap}
+.inv .tot{margin-left:auto;width:300px}.inv .tot td{border:none;padding:4px 7px}.inv .tot tr.g td{font-weight:700;font-size:14px;border-top:2px solid #111}
+.inv .legal{margin-top:26px;font-size:10.5px;color:#444;border-top:1px solid #ddd;padding-top:10px}
+.report h1{font-size:18px}
+#menuBtn{display:none}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{min-width:0}.alert{overflow-wrap:anywhere}aside{position:sticky;top:0;height:auto;z-index:20;padding:10px 12px}.brand{border:none;margin:0;padding:4px}#menuBtn{display:block;position:absolute;right:12px;top:12px;background:#24345a;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:600}aside:not(.open) #nav,aside:not(.open) .dossier,aside:not(.open) .side-foot{display:none}aside.open{max-height:100vh;overflow:auto}.g2,.g3,.g4{grid-template-columns:1fr}main{padding-top:18px}}
+@media print{
+  body{background:#fff}
+  aside,.acts,.noprint,details.help,#toast{display:none!important}
+  .app{display:block}main{padding:0;max-width:none}.card{border:none;padding:0;margin-bottom:14px}
+  body.printing .app{display:none}body.printing #print-area{display:block}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><b>J</b><div><strong>JMB Compta</strong><small>Comptabilité de A à Z</small></div></div><button id="menuBtn" onclick="this.closest('aside').classList.toggle('open')">Menu</button>
+    <div class="dossier" id="dossier"></div>
+    <nav id="nav"></nav>
+    <div class="side-foot" id="sidefoot"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="print-area"></div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ============================================================
+   JMB Compta 1.0 — fichier unique, fonctionne hors ligne.
+   Données : localStorage du navigateur (+ export / import JSON).
+   Montants stockés en centimes (entiers) pour des calculs exacts.
+   ============================================================ */
+const VERSION='1.0.0';
+const KEY='jmb-compta-v1';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const isoD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>isoD(new Date());
+const fD=s=>s?s.split('-').reverse().join('/'):'';
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return isoD(d)};
+const lastDay=(y,m)=>isoD(new Date(y,m,0)); // m = 1..12
+const toC=v=>{if(typeof v==='number')return Math.round(v*100);const s=String(v??'').replace(/[\s  €]/g,'').replace(',','.');if(!s)return 0;const n=Number(s);return isFinite(n)?Math.round(n*100):NaN};
+const eur=c=>((c||0)/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const nf=c=>((c||0)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const inC=c=>c?(c/100).toFixed(2).replace('.',','):'';
+const pctOf=(c,r)=>Math.round(c*r/100);
+const tx=r=>String(r).replace('.',',')+' %';
+
+/* ---------- Réglementation (vérifiée décembre 2026, sources dans le guide) ---------- */
+const MICRO={
+  vente:{lib:'Ventes de marchandises, denrées, hébergement (BIC)',court:'Ventes (BIC)',taux:12.3,vl:1,abat:71},
+  bic:{lib:'Prestations de services commerciales ou artisanales (BIC)',court:'Services BIC',taux:21.2,vl:1.7,abat:50},
+  bnc:{lib:'Prestations de services libérales (BNC, Sécurité sociale des indépendants)',court:'Services BNC',taux:25.6,vl:2.2,abat:34},
+  cipav:{lib:'Professions libérales réglementées relevant de la CIPAV',court:'BNC CIPAV',taux:23.2,vl:2.2,abat:34}
+};
+const SEUIL={micro:{total:20310000,serv:8360000},tva:{total:8500000,totalMaj:9350000,serv:3750000,servMaj:4125000}};
+const TVA_TAUX=[20,10,5.5,2.1,0];
+const JOURNAUX={AC:'Achats',VE:'Ventes',BQ:'Banque',CA:'Caisse',OD:'Opérations diverses',AN:'À-nouveaux'};
+const MODES=['Virement','Carte bancaire','Chèque','Espèces','Prélèvement','Autre'];
+const PCG=[
+['101','Capital'],['108','Compte de l\'exploitant'],['110','Report à nouveau (solde créditeur)'],['119','Report à nouveau (solde débiteur)'],['120','Résultat de l\'exercice (bénéfice)'],['129','Résultat de l\'exercice (perte)'],['164','Emprunts auprès des établissements de crédit'],['168','Autres emprunts et dettes assimilées'],
+['201','Frais d\'établissement'],['205','Logiciels, brevets, licences'],['2154','Matériel industriel'],['2182','Matériel de transport'],['2183','Matériel de bureau et informatique'],['2184','Mobilier'],['275','Dépôts et cautionnements versés'],['2805','Amortissements des logiciels'],['28154','Amortissements du matériel industriel'],['28182','Amortissements du matériel de transport'],['28183','Amortissements du matériel de bureau et informatique'],['28184','Amortissements du mobilier'],
+['310','Stocks de matières premières'],['370','Stocks de marchandises'],
+['401','Fournisseurs'],['404','Fournisseurs d\'immobilisations'],['408','Fournisseurs – factures non parvenues'],['411','Clients'],['416','Clients douteux ou litigieux'],['418','Clients – produits non encore facturés'],['421','Personnel – rémunérations dues'],['431','Sécurité sociale'],['437','Autres organismes sociaux'],['444','État – impôt sur les bénéfices'],['44551','TVA à décaisser'],['44562','TVA déductible sur immobilisations'],['44566','TVA déductible sur autres biens et services'],['44567','Crédit de TVA à reporter'],['44571','TVA collectée'],['455','Associés – comptes courants'],['467','Autres comptes débiteurs ou créditeurs'],['471','Compte d\'attente'],['486','Charges constatées d\'avance'],['487','Produits constatés d\'avance'],
+['512','Banque'],['530','Caisse'],['580','Virements internes'],
+['601','Achats stockés – matières premières'],['6061','Fournitures non stockables (eau, énergie)'],['6063','Fournitures d\'entretien et petit équipement'],['6064','Fournitures administratives'],['6068','Autres matières et fournitures'],['607','Achats de marchandises'],['6037','Variation des stocks de marchandises'],['611','Sous-traitance générale'],['6132','Locations immobilières'],['6135','Locations mobilières'],['614','Charges locatives et de copropriété'],['615','Entretien et réparations'],['616','Primes d\'assurance'],['618','Documentation, formation, divers'],['6226','Honoraires'],['623','Publicité, publications, relations publiques'],['6241','Transports sur achats'],['6251','Voyages et déplacements'],['6256','Missions'],['6257','Réceptions'],['626','Frais postaux et de télécommunications'],['627','Services bancaires et assimilés'],['628','Divers (cotisations professionnelles)'],['635','Autres impôts, taxes (CFE…)'],['641','Rémunérations du personnel'],['645','Charges de sécurité sociale et de prévoyance'],['646','Cotisations sociales personnelles de l\'exploitant'],['651','Redevances pour logiciels et licences'],['658','Charges diverses de gestion courante'],['661','Charges d\'intérêts'],['671','Charges exceptionnelles sur opérations de gestion'],['681','Dotations aux amortissements et provisions'],['695','Impôts sur les bénéfices'],
+['701','Ventes de produits finis'],['706','Prestations de services'],['707','Ventes de marchandises'],['708','Produits des activités annexes'],['709','Rabais, remises et ristournes accordés'],['740','Subventions d\'exploitation'],['758','Produits divers de gestion courante'],['761','Produits de participations et financiers'],['768','Autres produits financiers'],['771','Produits exceptionnels sur opérations de gestion'],['781','Reprises sur amortissements et provisions']
+];
+const PCGM=Object.fromEntries(PCG);
+
+/* ---------- SHA-256 (pour le chaînage des écritures validées) ---------- */
+function sha256(str){
+  const K=[],H0=[];let p=2,c=0;
+  const prime=n=>{for(let f=2;f*f<=n;f++)if(n%f===0)return false;return true};
+  while(c<64){if(prime(p)){if(c<8)H0[c]=(Math.pow(p,.5)*4294967296)|0;K[c++]=(Math.pow(p,1/3)*4294967296)|0}p++}
+  const b=new TextEncoder().encode(str),l=b.length;
+  const m=new Uint8Array(((l+9+63)>>6)<<6);m.set(b);m[l]=0x80;
+  const dv=new DataView(m.buffer),bits=l*8;
+  dv.setUint32(m.length-4,bits>>>0);dv.setUint32(m.length-8,Math.floor(bits/4294967296));
+  const w=new Array(64);let h=H0.slice();
+  const ro=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let i=0;i<m.length;i+=64){
+    for(let j=0;j<16;j++)w[j]=dv.getUint32(i+j*4)|0;
+    for(let j=16;j<64;j++){const a=w[j-15],q=w[j-2];w[j]=(w[j-16]+(ro(a,7)^ro(a,18)^(a>>>3))+w[j-7]+(ro(q,17)^ro(q,19)^(q>>>10)))|0}
+    let [A,B,C,D,E,F,G,Hh]=h;
+    for(let j=0;j<64;j++){const t1=(Hh+(ro(E,6)^ro(E,11)^ro(E,25))+((E&F)^(~E&G))+K[j]+w[j])|0;const t2=((ro(A,2)^ro(A,13)^ro(A,22))+((A&B)^(A&C)^(B&C)))|0;Hh=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0}
+    h=[h[0]+A,h[1]+B,h[2]+C,h[3]+D,h[4]+E,h[5]+F,h[6]+G,h[7]+Hh].map(x=>x|0);
+  }
+  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+
+/* ---------- État ---------- */
+function blank(){
+  const y=new Date().getFullYear();
+  return{v:1,app:'jmb-compta',created:today(),
+    company:{nom:'',forme:'EI',siren:'',adresse:'',cp:'',ville:'',email:'',tel:'',tvaIntra:'',rcs:''},
+    regime:'micro',
+    micro:{activite:'bic',cfp:'commercant',vl:false,periodicite:'trim',acre:{vente:'',bic:'',bnc:'',cipav:''},acreFin:''},
+    tva:{franchise:true,debits:false},
+    exercice:{debut:y+'-01-01',fin:y+'-12-31'},
+    facture:{conditions:'Paiement à 30 jours à réception de facture.',delai:30,iban:''},
+    tiers:[],factures:[],recettes:[],achats:[],declarations:[],
+    comptes:{},ecritures:[],clotures:[],
+    seq:{fac:{},av:{},ecr:0,C:0,F:0,let:0},
+    lastHash:'0'.repeat(64),audit:[],lastExport:''};
+}
+let S=null;
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.app==='jmb-compta')return o}}catch(e){}return null}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('⚠ Enregistrement impossible : exportez une sauvegarde.');return false}}
+function log(a){S.audit.push({t:new Date().toISOString(),a});if(S.audit.length>3000)S.audit.splice(0,S.audit.length-3000)}
+function commit(a){if(a)log(a);persist();render()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+
+/* ---------- Utilitaires métier ---------- */
+const isMicro=()=>S.regime==='micro';
+const exo=()=>S.exercice;
+const inEx=(d,ex=exo())=>d>=ex.debut&&d<=ex.fin;
+const closedUntil=()=>S.clotures.length?S.clotures[S.clotures.length-1].fin:'';
+const tiersById=id=>S.tiers.find(t=>t.id===id);
+const tiersAux=t=>t?t.code:'';
+function acctLib(c){if(S.comptes[c])return S.comptes[c];if(PCGM[c])return PCGM[c];for(let i=c.length-1;i>=3;i--){const p=c.slice(0,i);if(S.comptes[p])return S.comptes[p];if(PCGM[p])return PCGM[p]}return 'Compte '+c}
+function allAccounts(){const m={...PCGM,...S.comptes};for(const e of S.ecritures)for(const l of e.lignes)if(!m[l.c])m[l.c]=acctLib(l.c);return Object.keys(m).sort().map(c=>[c,m[c]])}
+function invTotals(f){
+  const sign=f.type==='avoir'?-1:1;let ht=0;const parT={};
+  for(const l of f.lignes){const h=Math.round((Number(l.q)||0)*(l.pu||0));ht+=h;const t=S.tva.franchise?0:(Number(l.tva)||0);parT[t]=(parT[t]||0)+h}
+  let tvaT=0;const det=[];for(const t of Object.keys(parT).map(Number).sort((a,b)=>b-a)){const v=pctOf(parT[t],t);tvaT+=v;det.push({t,base:parT[t],tva:v})}
+  return{ht:ht*sign,tva:tvaT*sign,ttc:(ht+tvaT)*sign,det:det.map(d=>({t:d.t,base:d.base*sign,tva:d.tva*sign}))};
+}
+const paid=f=>(f.paiements||[]).reduce((s,p)=>s+p.m,0);
+function invStatus(f){if(f.statut==='brouillon')return['Brouillon','b-mut'];const t=invTotals(f).ttc,p=paid(f);if(f.type==='avoir')return Math.abs(p)>=Math.abs(t)?['Remboursé','b-ok']:['Avoir émis','b-pri'];if(p>=t)return['Payée','b-ok'];if(p>0)return['Partiel','b-warn'];if(f.echeance&&f.echeance<today())return['En retard','b-bad'];return['À encaisser','b-pri']}
+function catLib(k){return MICRO[k]?MICRO[k].court:k}
+function cfpTaux(k){return k==='vente'?0.1:k==='bic'?(S.micro.cfp==='artisan'?0.3:0.1):0.2}
+function tauxCotis(k,d){const a=S.micro.acre&&S.micro.acre[k];if(a!==''&&a!=null&&S.micro.acreFin&&d&&d<=S.micro.acreFin){const n=Number(String(a).replace(',','.'));if(isFinite(n))return n}return MICRO[k].taux}
+
+/* ---------- Écritures ---------- */
+function eqOK(e){let d=0,c=0;for(const l of e.lignes){d+=l.d;c+=l.cr}return d===c&&d>0}
+function totE(e){return e.lignes.reduce((s,l)=>s+l.d,0)}
+function addEcr(e){e.id=e.id||uid();e.valid=null;e.created=new Date().toISOString();S.ecritures.push(e);return e}
+function soldes(filter){const m={};for(const e of S.ecritures){if(filter&&!filter(e))continue;for(const l of e.lignes){const k=l.c;(m[k]=m[k]||{d:0,c:0});m[k].d+=l.d;m[k].c+=l.cr}}return m}
+function canon(e){return JSON.stringify([e.valid.n,e.j,e.date,e.piece||'',e.lib||'',e.lignes.map(l=>[l.c,l.aux||'',l.l||'',l.d,l.cr])])}
+function validerJusqua(d){
+  const list=S.ecritures.filter(e=>!e.valid&&e.date<=d).sort((a,b)=>a.date.localeCompare(b.date)||a.created.localeCompare(b.created));
+  const bad=list.filter(e=>!eqOK(e));if(bad.length)return{err:bad.length+' écriture(s) déséquilibrée(s) : corrigez-les avant de valider.'};
+  const vd=today();
+  for(const e of list){S.seq.ecr++;e.valid={n:S.seq.ecr,date:vd};e.valid.hash=sha256(S.lastHash+canon(e));e.valid.prev=S.lastHash;S.lastHash=e.valid.hash}
+  return{n:list.length};
+}
+function verifChaine(){
+  const v=S.ecritures.filter(e=>e.valid).sort((a,b)=>a.valid.n-b.valid.n);let prev='0'.repeat(64);const errs=[];
+  v.forEach((e,i)=>{if(e.valid.n!==i+1)errs.push('Rupture de numérotation à l\'écriture n° '+e.valid.n);if(e.valid.prev!==prev||sha256(prev+canon(e))!==e.valid.hash)errs.push('Écriture n° '+e.valid.n+' modifiée après validation');prev=e.valid.hash});
+  if(v.length&&prev!==S.lastHash)errs.push('Dernière empreinte incohérente');
+  return{n:v.length,errs};
+}
+
+/* ---------- Factures → comptabilité ---------- */
+function nextNum(type,date){const y=date.slice(0,4);const k=type==='avoir'?'av':'fac';S.seq[k][y]=(S.seq[k][y]||0)+1;return(type==='avoir'?'A':'F')+y+'-'+pad(S.seq[k][y],4)}
+function emettre(f){
+  if(!f.lignes.length)return'Ajoutez au moins une ligne.';
+  if(!f.clientId)return'Choisissez un client.';
+  if(closedUntil()&&f.date<=closedUntil())return'La date tombe dans un exercice clôturé.';
+  f.num=nextNum(f.type,f.date);f.statut='emise';f.emiseLe=new Date().toISOString();
+  if(!isMicro()){
+    const T=invTotals(f),cl=tiersById(f.clientId);const s=f.type==='avoir'?-1:1;const L=[];
+    const cpt=f.compte||(f.nature==='biens'?'707':'706');
+    const dc=(c,v,extra)=>Object.assign({c,l:'',d:v>0?v:0,cr:v<0?-v:0},extra||{});
+    L.push(dc('411',T.ttc,{aux:cl.id,l:(f.type==='avoir'?'Avoir ':'Facture ')+f.num}));
+    for(const d of T.det){L.push(dc(cpt,-d.base,{l:f.num+' HT'+(S.tva.franchise?'':' '+tx(d.t))}));if(d.tva)L.push(dc('44571',-d.tva,{tx:d.t,base:Math.abs(d.base),l:'TVA collectée '+tx(d.t)}))}
+    const e=addEcr({j:'VE',date:f.date,piece:f.num,lib:(f.type==='avoir'?'Avoir ':'Facture ')+f.num+' – '+cl.nom,lignes:mergeLines(L),src:{t:'fac',id:f.id}});f.ecr=e.id;void s;
+  }
+  log((f.type==='avoir'?'Avoir ':'Facture ')+f.num+' émis(e) – '+eur(invTotals(f).ttc));
+  return null;
+}
+function mergeLines(L){const out=[];for(const l of L){if(!l.d&&!l.cr)continue;out.push(l)}return out}
+function payer(f,p){
+  f.paiements=f.paiements||[];p.id=uid();f.paiements.push(p);const cl=tiersById(f.clientId);
+  if(isMicro()){
+    const T=invTotals(f);const ht=T.ttc?Math.round(p.m*T.ht/T.ttc):p.m;
+    S.recettes.push({id:uid(),date:p.date,fac:f.num,client:cl?cl.nom:'',nature:f.lignes.map(l=>l.desc).filter(Boolean).join(', ').slice(0,120),m:p.m,ht,mode:p.mode,cat:f.cat||S.micro.activite,src:f.id});
+  }else{
+    const bq=p.mode==='Espèces'?'530':'512';const j=p.mode==='Espèces'?'CA':'BQ';
+    const lines=p.m>0?[{c:bq,l:'',d:p.m,cr:0},{c:'411',aux:f.clientId,l:'Règlement '+f.num,d:0,cr:p.m}]:[{c:'411',aux:f.clientId,l:'Remboursement '+f.num,d:-p.m,cr:0},{c:bq,l:'',d:0,cr:-p.m}];
+    addEcr({j,date:p.date,piece:f.num,lib:(p.m>0?'Règlement ':'Remboursement ')+f.num+' – '+(cl?cl.nom:''),lignes:lines,src:{t:'pay',id:f.id}});
+    autoLettrer(f);
+  }
+  log('Règlement '+eur(p.m)+' sur '+f.num);
+}
+function autoLettrer(f){
+  const lines=[];for(const e of S.ecritures)for(const l of e.lignes)if(l.c==='411'&&l.aux===f.clientId&&!l.let&&e.piece===f.num)lines.push({e,l});
+  const s=lines.reduce((a,x)=>a+x.l.d-x.l.cr,0);if(lines.length>1&&s===0){const L=nextLet();for(const x of lines){x.l.let=L;x.l.dlet=today()}}
+}
+function nextLet(){const n=S.seq.let++;const ch=x=>String.fromCharCode(65+x);const a=Math.floor(n/676);return(a?ch(a-1):'')+ch(Math.floor(n/26)%26)+ch(n%26)}
+
+/* ---------- Navigation ---------- */
+function navItems(){const m=isMicro();return[
+  ['g','Pilotage'],['dash','Tableau de bord','◧'],['factures','Factures & avoirs','▤'],['tiers','Clients & fournisseurs','◎'],
+  ...(m?[['g','Micro-entreprise'],['recettes','Livre des recettes','↘'],['achats','Registre des achats','↗'],['urssaf','Déclaration URSSAF','%'],['impot','Impôt sur le revenu','€']]
+  :[['g','Comptabilité'],['saisie','Saisie des écritures','✎'],['journaux','Journaux','☰'],['gl','Grand livre','▥'],['balance','Balance','⚖'],['lettrage','Lettrage','⇄'],['g','Déclarations & clôture'],['tva','TVA','%'],['etats','Bilan & résultat','▦'],['cloture','Validation & clôture','🔒'],['fec','Export FEC','⇩']]),
+  ['g','Dossier'],['sauvegarde','Sauvegarde','⛁'],['parametres','Paramètres','⚙'],['journal','Piste d\'audit','◷'],['guide','Guide & aide','?']]}
+let PAGE='dash';
+function go(p){location.hash='#'+p}
+window.addEventListener('hashchange',()=>{const a=document.querySelector('aside');if(a)a.classList.remove('open');PAGE=(location.hash.slice(1)||'dash');render();window.scrollTo(0,0)});
+
+function render(){
+  if(!S){$('#main').innerHTML='';$('#nav').innerHTML='';$('#dossier').innerHTML='';onboarding();return}
+  const items=navItems();if(!items.some(x=>x[0]===PAGE))PAGE='dash';
+  $('#nav').innerHTML=items.map(x=>x[0]==='g'?`<div class="grp">${x[1]}</div>`:`<a href="#${x[0]}" class="${x[0]===PAGE?'on':''}"><i>${x[2]}</i>${x[1]}</a>`).join('');
+  $('#dossier').innerHTML=`<strong>${esc(S.company.nom||'Mon entreprise')}</strong>${isMicro()?'Micro-entreprise':'Régime réel · partie double'} · ${S.tva.franchise?'franchise TVA':'assujetti TVA'}<br>Exercice ${fD(exo().debut)} → ${fD(exo().fin)}`;
+  $('#sidefoot').innerHTML=`JMB Compta ${VERSION}<br>Données enregistrées dans ce navigateur.<br><a href="#sauvegarde">Faire une sauvegarde</a>`;
+  const fn=PAGES[PAGE]||PAGES.dash;$('#main').innerHTML=fn();
+  if(AFTER[PAGE])AFTER[PAGE]();
+}
+const AFTER={};
+function head(t,sub,acts){return`<div class="top"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts||''}</div></div>`}
+function help(title,html,open){return`<details class="help"${open?' open':''}><summary>${title}</summary>${html}</details>`}
+function backupNag(){const d=S.lastExport;const old=!d||(Date.now()-new Date(d).getTime())>7*864e5;return old&&(S.factures.length+S.recettes.length+S.ecritures.length)>0?`<div class="alert warn noprint">Vos données sont seulement dans ce navigateur. ${d?'Dernière sauvegarde le '+fD(d.slice(0,10))+'.':'Aucune sauvegarde pour l\'instant.'} <a href="#" onclick="exportJSON();return false">Télécharger une sauvegarde</a></div>`:''}
+
+/* ---------- Modale ---------- */
+function modal(html){$('#modal').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeM()"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#modal input,#modal select');if(f)f.focus()}
+function closeM(){$('#modal').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML)closeM()});
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+const PAGES={};
+
+/* ---------- Tableau de bord ---------- */
+PAGES.dash=function(){
+  const y=exo().debut.slice(0,4);let h=head('Tableau de bord',esc(S.company.nom||'')+' · exercice '+fD(exo().debut)+' – '+fD(exo().fin),`<button class="btn pri" onclick="editFacture()">+ Nouvelle facture</button>`)+backupNag();
+  const imp=S.factures.filter(f=>f.statut==='emise'&&f.type!=='avoir'&&paid(f)<invTotals(f).ttc);
+  const impT=imp.reduce((s,f)=>s+invTotals(f).ttc-paid(f),0);const late=imp.filter(f=>f.echeance&&f.echeance<today());
+  let months=Array(12).fill(0);
+  if(isMicro()){
+    const ca=caMicro(exo().debut,exo().fin);S.recettes.filter(r=>inEx(r.date)).forEach(r=>months[+r.date.slice(5,7)-1]+=r.ht);
+    const serv=ca.bic+ca.bnc+ca.cipav;const co=cotis(ca,exo().fin);
+    const dep=S.achats.filter(a=>inEx(a.date)).reduce((s,a)=>s+a.m,0);
+    const nx=prochaineEcheance();
+    h+=`<div class="grid g4"><div class="kpi"><div class="lab">Chiffre d'affaires encaissé ${y}</div><div class="val">${eur(ca.tot)}</div><div class="sub">hors taxes</div></div>
+    <div class="kpi"><div class="lab">Cotisations estimées ${y}</div><div class="val">${eur(co.tot)}</div><div class="sub">URSSAF${S.micro.vl?' + impôt libératoire':''}</div></div>
+    <div class="kpi"><div class="lab">Reste après cotisations</div><div class="val">${eur(ca.tot-co.tot-dep)}</div><div class="sub">après achats (${eur(dep)})</div></div>
+    <div class="kpi"><div class="lab">Factures à encaisser</div><div class="val">${eur(impT)}</div><div class="sub">${imp.length} facture(s)${late.length?`, <b class="neg">${late.length} en retard</b>`:''}</div></div></div>`;
+    h+=`<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Seuils ${y}</h2>${seuilsHTML(ca.tot,serv)}</div>
+    <div class="card"><h2>Prochaine déclaration URSSAF</h2>${nx?`<p style="margin:0 0 6px">Période <b>${nx.lib}</b> · à déclarer avant le <b>${fD(nx.lim)}</b></p><p class="mut" style="margin:0 0 10px">CA de la période : ${eur(nx.ca.tot)} · à payer : <b>${eur(nx.co.tot)}</b></p><a class="btn" href="#urssaf">Voir le détail</a>`:'<p class="mut">Aucune période en attente.</p>'}</div></div>`;
+  }else{
+    const sd=soldes(e=>inEx(e.date));const s=(p,sens)=>Object.keys(sd).filter(k=>k.startsWith(p)).reduce((a,k)=>a+(sens==='C'?sd[k].c-sd[k].d:sd[k].d-sd[k].c),0);
+    const ca=s('70','C'),prod=s('7','C'),ch=s('6','D'),tre=s('512','D')+s('530','D'),cli=s('411','D'),tvaD=s('4457','C')-s('4456','D');
+    S.ecritures.filter(e=>inEx(e.date)).forEach(e=>e.lignes.forEach(l=>{if(l.c.startsWith('70'))months[+e.date.slice(5,7)-1]+=l.cr-l.d}));
+    const nv=S.ecritures.filter(e=>!e.valid).length;const deseq=S.ecritures.filter(e=>!eqOK(e)).length;
+    h+=`<div class="grid g4"><div class="kpi"><div class="lab">Chiffre d'affaires ${y}</div><div class="val">${eur(ca)}</div><div class="sub">comptes 70</div></div>
+    <div class="kpi"><div class="lab">Résultat provisoire</div><div class="val ${prod-ch>=0?'pos':'neg'}">${eur(prod-ch)}</div><div class="sub">produits ${eur(prod)} − charges ${eur(ch)}</div></div>
+    <div class="kpi"><div class="lab">Trésorerie</div><div class="val">${eur(tre)}</div><div class="sub">banque + caisse</div></div>
+    <div class="kpi"><div class="lab">Clients à encaisser</div><div class="val">${eur(cli)}</div><div class="sub">${late.length?`<b class="neg">${late.length} facture(s) en retard</b>`:'compte 411'}</div></div></div>
+    <div class="grid g2" style="margin-top:16px"><div class="card"><h2>À faire</h2>
+    ${deseq?`<div class="alert bad">${deseq} écriture(s) déséquilibrée(s). <a href="#saisie">Corriger</a></div>`:''}
+    ${nv?`<div class="alert info">${nv} écriture(s) en brouillon (non validées). <a href="#cloture">Valider</a></div>`:'<div class="alert ok">Toutes les écritures sont validées.</div>'}
+    ${!S.tva.franchise?`<p style="margin:0">TVA nette de l'exercice (non liquidée) : <b>${eur(tvaD)}</b> · <a href="#tva">Préparer la déclaration</a></p>`:''}
+    </div><div class="card"><h2>Seuils</h2>${S.tva.franchise?seuilsHTML(ca,0,true):'<p class="mut">Entreprise assujettie à la TVA : pas de seuil de franchise à surveiller.</p>'}</div></div>`;
+  }
+  const mx=Math.max(...months,1);const mn=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+  h+=`<div class="card"><h2>Chiffre d'affaires par mois (${y})</h2><div class="chart">${months.map((v,i)=>`<div title="${mn[i]} : ${eur(v)}"><span style="height:${Math.max(0,v)/mx*100}%"></span><small>${mn[i]}</small></div>`).join('')}</div></div>`;
+  h+=`<div class="card"><h2>Dernières factures</h2>${factTable(S.factures.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6))}</div>`;
+  return h;
+};
+function seuilsHTML(tot,serv,tvaOnly){
+  const b=(lab,v,max,maj)=>{const p=Math.min(100,v/max*100);const cl=v>(maj||max)?'b':v>max*.85?'w':'';return`<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span>${lab}</span><span class="mut">${eur(v)} / ${eur(max)}</span></div><div class="bar"><i class="${cl}" style="width:${p}%"></i></div>${v>(maj||max)?`<small class="neg">Seuil${maj?' majoré':''} dépassé</small>`:v>max?'<small class="neg">Seuil de base dépassé</small>':''}</div>`};
+  let h='';
+  if(!tvaOnly){h+=b('Plafond micro (total)',tot,SEUIL.micro.total);if(serv)h+=b('Plafond micro (services)',serv,SEUIL.micro.serv)}
+  if(S.tva.franchise){const act=isMicro()?S.micro.activite:'';const servOnly=isMicro()&&act!=='vente'&&!(tot-serv);h+=servOnly?b('Franchise TVA (services)',serv,SEUIL.tva.serv,SEUIL.tva.servMaj):b('Franchise TVA (ventes / total)',tot,SEUIL.tva.total,SEUIL.tva.totalMaj)+(serv?b('Franchise TVA (services)',serv,SEUIL.tva.serv,SEUIL.tva.servMaj):'')}
+  if(S.tva.franchise&&(tot>SEUIL.tva.totalMaj||serv>SEUIL.tva.servMaj))h+=`<div class="alert bad">Seuil majoré de franchise dépassé : la TVA est due dès le jour du dépassement. Passez en « assujetti TVA » dans les Paramètres.</div>`;
+  return h+'<small class="mut">Plafonds 2026-2028 du régime micro et seuils de franchise en base de TVA. <a href="#guide">En savoir plus</a></small>';
+}
+
+/* ---------- Factures ---------- */
+function factTable(list){
+  if(!list.length)return'<div class="empty">Aucune facture pour l\'instant.</div>';
+  return`<div class="tblw"><table class="tbl"><thead><tr><th>Numéro</th><th>Date</th><th>Client</th><th class="n">Total TTC</th><th class="n">Réglé</th><th>Statut</th><th></th></tr></thead><tbody>${list.map(f=>{const T=invTotals(f),st=invStatus(f),c=tiersById(f.clientId);return`<tr><td class="bold">${f.num?esc(f.num):'<span class="mut">—</span>'}</td><td>${fD(f.date)}</td><td>${esc(c?c.nom:'')}</td><td class="n">${eur(T.ttc)}</td><td class="n">${eur(paid(f))}</td><td><span class="badge ${st[1]}">${st[0]}</span></td><td class="r" style="white-space:nowrap">${f.statut==='brouillon'?`<button class="btn sm" onclick="editFacture('${f.id}')">Modifier</button>`:`<button class="btn sm" onclick="printFacture('${f.id}')">PDF / Imprimer</button>${(f.type==='avoir'?Math.abs(paid(f))<Math.abs(T.ttc):paid(f)<T.ttc)?` <button class="btn sm" onclick="payModal('${f.id}')">${f.type==='avoir'?'Rembourser':'Encaisser'}</button>`:''}${f.type!=='avoir'?` <button class="btn sm" onclick="avoir('${f.id}')">Avoir</button>`:''}`}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+PAGES.factures=function(){
+  const list=S.factures.slice().sort((a,b)=>(b.num||'~').localeCompare(a.num||'~')||(b.date||'').localeCompare(a.date||''));
+  return head('Factures & avoirs','Numérotation continue, mentions obligatoires, export PDF.',`<button class="btn pri" onclick="editFacture()">+ Nouvelle facture</button>`)+
+  help('Comprendre la facturation',`<ul><li>Une facture en <b>brouillon</b> reste modifiable. Quand vous l'<b>émettez</b>, elle reçoit un numéro définitif (F2026-0001, F2026-0002…) sans trou ni doublon, et ne peut plus être modifiée.</li><li>Pour corriger ou annuler une facture émise, on fait un <b>avoir</b> (facture négative qui fait référence à l'originale).</li><li>Quand le client paie, cliquez sur <b>Encaisser</b> : ${isMicro()?'la recette s\'ajoute automatiquement au livre des recettes, à la date du paiement.':'l\'écriture de banque est passée et le compte client est lettré automatiquement.'}</li><li>Le bouton <b>PDF / Imprimer</b> ouvre l'impression : choisissez « Enregistrer au format PDF » pour envoyer la facture.</li><li>Facturation électronique : les TPE et micro-entreprises doivent pouvoir <b>recevoir</b> des factures électroniques depuis le 1er septembre 2026 et devront les <b>émettre</b> via une plateforme agréée à partir du 1er septembre 2027. Les 4 nouvelles mentions (SIREN du client, adresse de livraison, nature de l'opération, option TVA sur les débits) sont déjà prévues ici.</li></ul>`)+
+  `<div class="card">${factTable(list)}</div>`;
+};
+let DRAFT=null;
+function editFacture(id,type,ref){
+  if(!S.tiers.some(t=>t.type==='client')){toast('Ajoutez d\'abord un client.');editTiers(null,'client',()=>editFacture(id,type,ref));return}
+  const f=id?JSON.parse(JSON.stringify(S.factures.find(x=>x.id===id))):{id:uid(),type:type||'facture',statut:'brouillon',date:today(),echeance:addDays(today(),S.facture.delai||30),clientId:'',nature:isMicro()?(S.micro.activite==='vente'?'biens':'services'):'services',cat:S.micro.activite,lignes:[{desc:'',q:1,pu:0,tva:20}],conditions:S.facture.conditions,notes:'',livraison:'',ref:ref||''};
+  DRAFT=f;
+  const cl=S.tiers.filter(t=>t.type==='client');
+  modal(`<h2>${f.type==='avoir'?'Avoir':'Facture'} ${f.num||'(brouillon)'}</h2>
+  ${f.ref?`<div class="alert info">Avoir sur la facture ${esc(f.ref)}</div>`:''}
+  <div class="fg"><div><label class="f">Client</label><select id="fc"><option value="">— choisir —</option>${cl.map(c=>`<option value="${c.id}" ${c.id===f.clientId?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></div>
+  <div><label class="f">Date de facture</label><input type="date" id="fd" value="${f.date}"></div>
+  <div><label class="f">Échéance</label><input type="date" id="fe" value="${f.echeance||''}"></div>
+  <div><label class="f">Nature de l'opération</label><select id="fn">${[['services','Prestation de services'],['biens','Livraison de biens'],['mixte','Mixte']].map(o=>`<option value="${o[0]}" ${o[0]===f.nature?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+  ${isMicro()?`<div><label class="f">Catégorie URSSAF</label><select id="fk">${Object.keys(MICRO).map(k=>`<option value="${k}" ${k===f.cat?'selected':''}>${MICRO[k].court}</option>`).join('')}</select></div>`:`<div><label class="f">Compte de produit</label><select id="fk">${[['706','706 Prestations de services'],['707','707 Ventes de marchandises'],['701','701 Ventes de produits finis'],['708','708 Activités annexes']].map(o=>`<option value="${o[0]}" ${o[0]===(f.compte||(f.nature==='biens'?'707':'706'))?'selected':''}>${o[1]}</option>`).join('')}</select></div>`}
+  <div class="wide"><label class="f">Adresse de livraison (si différente de celle du client)</label><input id="fl" value="${esc(f.livraison)}"></div></div>
+  <h3>Lignes</h3><div class="tblw"><table class="tbl lines"><thead><tr><th style="width:46%">Désignation</th><th class="n">Qté</th><th class="n">Prix unit. HT</th>${S.tva.franchise?'':'<th class="n">TVA</th>'}<th class="n">Total HT</th><th></th></tr></thead><tbody id="fls"></tbody></table></div>
+  <button class="btn sm" onclick="DRAFT.lignes.push({desc:'',q:1,pu:0,tva:20});drawLines()">+ Ajouter une ligne</button>
+  <div id="ftot" style="margin-top:12px"></div>
+  <div class="fg" style="margin-top:12px"><div class="wide"><label class="f">Conditions de paiement</label><input id="fcd" value="${esc(f.conditions)}"></div><div class="wide"><label class="f">Note (facultatif)</label><input id="fno" value="${esc(f.notes)}"></div></div>
+  <div class="foot">${id?`<button class="btn bad" onclick="delFacture('${f.id}')">Supprimer le brouillon</button>`:''}<button class="btn" onclick="closeM()">Annuler</button><button class="btn" onclick="saveFacture(false)">Enregistrer le brouillon</button><button class="btn pri" onclick="saveFacture(true)">Émettre ${f.type==='avoir'?'l\'avoir':'la facture'}</button></div>`);
+  drawLines();
+}
+function drawLines(){
+  const f=DRAFT;$('#fls').innerHTML=f.lignes.map((l,i)=>`<tr><td><input data-i="${i}" data-k="desc" value="${esc(l.desc)}" placeholder="Description"></td><td><input data-i="${i}" data-k="q" value="${String(l.q).replace('.',',')}" style="width:70px;text-align:right"></td><td><input data-i="${i}" data-k="pu" value="${inC(l.pu)}" style="width:110px;text-align:right" placeholder="0,00"></td>${S.tva.franchise?'':`<td><select data-i="${i}" data-k="tva">${TVA_TAUX.map(t=>`<option value="${t}" ${Number(l.tva)===t?'selected':''}>${tx(t)}</option>`).join('')}</select></td>`}<td class="n" id="lt${i}">${nf(Math.round((Number(l.q)||0)*(l.pu||0)))}</td><td><button class="btn sm" title="Supprimer" onclick="DRAFT.lignes.splice(${i},1);drawLines()">✕</button></td></tr>`).join('');
+  $$('#fls [data-k]').forEach(el=>el.addEventListener('input',()=>{const l=f.lignes[el.dataset.i],k=el.dataset.k;if(k==='desc')l.desc=el.value;else if(k==='q')l.q=Number(el.value.replace(',','.'))||0;else if(k==='pu'){const c=toC(el.value);l.pu=isNaN(c)?0:c}else l.tva=Number(el.value);$('#lt'+el.dataset.i).textContent=nf(Math.round((Number(l.q)||0)*(l.pu||0)));drawTot()}));
+  drawTot();
+}
+function drawTot(){const T=invTotals(DRAFT);$('#ftot').innerHTML=`<table class="tbl" style="max-width:340px;margin-left:auto"><tr><td>Total HT</td><td class="n">${eur(T.ht)}</td></tr>${S.tva.franchise?'':T.det.map(d=>`<tr><td>TVA ${tx(d.t)}</td><td class="n">${eur(d.tva)}</td></tr>`).join('')}<tr><td class="bold">Total ${S.tva.franchise?'à payer':'TTC'}</td><td class="n bold">${eur(T.ttc)}</td></tr></table>${S.tva.franchise?'<small class="mut">Franchise en base : la mention « TVA non applicable, art. 293 B du CGI » sera imprimée.</small>':''}`}
+function saveFacture(emit){
+  const f=DRAFT;f.clientId=val('fc');f.date=val('fd');f.echeance=val('fe');f.nature=val('fn');f.livraison=val('fl');f.conditions=val('fcd');f.notes=val('fno');
+  if(isMicro())f.cat=val('fk');else f.compte=val('fk');
+  f.lignes=f.lignes.filter(l=>l.desc||l.pu);
+  if(!f.date)return toast('Indiquez la date.');
+  if(emit){if(!confirm('Émettre ce document ? Il recevra un numéro définitif et ne pourra plus être modifié (seul un avoir pourra le corriger).'))return;const e=emettre(f);if(e)return toast(e)}
+  const i=S.factures.findIndex(x=>x.id===f.id);if(i>=0)S.factures[i]=f;else S.factures.push(f);
+  closeM();commit(emit?null:'Brouillon enregistré');if(emit){toast((f.type==='avoir'?'Avoir ':'Facture ')+f.num+' émis(e).');}
+}
+function delFacture(id){if(!confirm('Supprimer ce brouillon ?'))return;S.factures=S.factures.filter(f=>f.id!==id);closeM();commit('Brouillon supprimé')}
+function avoir(id){const o=S.factures.find(f=>f.id===id);editFacture(null,'avoir',o.num);DRAFT.clientId=o.clientId;DRAFT.nature=o.nature;DRAFT.cat=o.cat;DRAFT.compte=o.compte;DRAFT.lignes=JSON.parse(JSON.stringify(o.lignes));DRAFT.conditions='Avoir sur la facture '+o.num+'.';$('#fc').value=o.clientId;$('#fn').value=o.nature;if($('#fk'))$('#fk').value=isMicro()?o.cat:(o.compte||'706');$('#fcd').value=DRAFT.conditions;drawLines()}
+function payModal(id){
+  const f=S.factures.find(x=>x.id===id);const T=invTotals(f);const reste=T.ttc-paid(f);
+  modal(`<h2>${f.type==='avoir'?'Remboursement':'Encaissement'} – ${esc(f.num)}</h2><p class="mut">Reste dû : <b>${eur(reste)}</b></p>
+  <div class="fg"><div><label class="f">Date ${f.type==='avoir'?'du remboursement':'d\'encaissement'}</label><input type="date" id="pd" value="${today()}"></div><div><label class="f">Montant</label><input id="pm" value="${inC(Math.abs(reste))}"></div><div><label class="f">Mode de règlement</label><select id="pmo">${MODES.map(m=>`<option>${m}</option>`).join('')}</select></div></div>
+  ${isMicro()?'<p class="mut" style="margin-top:12px">La recette sera inscrite au livre des recettes à cette date (c\'est la date d\'encaissement qui compte pour l\'URSSAF).</p>':''}
+  <div class="foot"><button class="btn" onclick="closeM()">Annuler</button><button class="btn pri" onclick="doPay('${id}')">Enregistrer</button></div>`);
+}
+function doPay(id){const f=S.factures.find(x=>x.id===id);let m=toC(val('pm'));const d=val('pd');if(!m||isNaN(m)||m<0)return toast('Montant invalide.');if(!d)return toast('Date manquante.');if(closedUntil()&&d<=closedUntil())return toast('Cette date tombe dans une période clôturée.');if(isMicro()&&periodeDeclaree(d))return toast('La période URSSAF de cette date est déjà déclarée.');if(f.type==='avoir')m=-m;payer(f,{date:d,m,mode:val('pmo')});closeM();commit();toast('Règlement enregistré.')}
+function printFacture(id){
+  const f=S.factures.find(x=>x.id===id),c=tiersById(f.clientId)||{},C=S.company,T=invTotals(f);const av=f.type==='avoir';
+  const html=`<div class="inv"><div class="hd"><div><h1>${av?'AVOIR':'FACTURE'}</h1><div style="margin-top:6px">N° <b>${esc(f.num)}</b><br>Date : ${fD(f.date)}${f.echeance&&!av?'<br>Échéance : '+fD(f.echeance):''}${f.ref?'<br>Facture d\'origine : '+esc(f.ref):''}</div></div>
+  <div style="text-align:right"><b style="font-size:15px">${esc(C.nom)}${C.forme&&C.forme!=='Autre'&&!new RegExp('\\b'+C.forme+'\\b').test(C.nom)?' – '+esc(C.forme):''}</b><br>${esc(C.adresse)}<br>${esc(C.cp)} ${esc(C.ville)}<br>SIREN ${esc(C.siren)}${C.rcs?'<br>'+esc(C.rcs):''}${C.tvaIntra&&!S.tva.franchise?'<br>TVA : '+esc(C.tvaIntra):''}${C.email?'<br>'+esc(C.email):''}${C.tel?'<br>'+esc(C.tel):''}</div></div>
+  <div class="row" style="justify-content:flex-end;align-items:stretch"><div class="box"><b>${esc(c.nom)}</b><br>${esc(c.adresse||'')}<br>${esc(c.cp||'')} ${esc(c.ville||'')}${c.siren?'<br>SIREN '+esc(c.siren):''}${c.tvaIntra?'<br>TVA '+esc(c.tvaIntra):''}</div>${f.livraison?`<div class="box"><b>Adresse de livraison</b><br>${esc(f.livraison)}</div>`:''}</div>
+  <p style="margin-top:16px">Nature de l'opération : ${f.nature==='biens'?'livraison de biens':f.nature==='mixte'?'opération mixte (biens et services)':'prestation de services'}${!S.tva.franchise&&S.tva.debits?' · Option pour le paiement de la TVA d\'après les débits':''}</p>
+  <table><thead><tr><th>Désignation</th><th class="n">Qté</th><th class="n">Prix unit. HT</th>${S.tva.franchise?'':'<th class="n">TVA</th>'}<th class="n">Total HT</th></tr></thead><tbody>${f.lignes.map(l=>`<tr><td>${esc(l.desc)}</td><td class="n">${String(l.q).replace('.',',')}</td><td class="n">${eur(l.pu)}</td>${S.tva.franchise?'':`<td class="n">${tx(l.tva)}</td>`}<td class="n">${eur(Math.round(l.q*l.pu)*(av?-1:1))}</td></tr>`).join('')}</tbody></table>
+  <table class="tot"><tr><td>Total HT</td><td class="n">${eur(T.ht)}</td></tr>${S.tva.franchise?'':T.det.map(d=>`<tr><td>TVA ${tx(d.t)} sur ${eur(d.base)}</td><td class="n">${eur(d.tva)}</td></tr>`).join('')}<tr class="g"><td>${av?'Total de l\'avoir':'Net à payer'}${S.tva.franchise?'':' TTC'}</td><td class="n">${eur(T.ttc)}</td></tr>${paid(f)&&!av?`<tr><td>Déjà réglé</td><td class="n">${eur(paid(f))}</td></tr><tr><td><b>Reste dû</b></td><td class="n"><b>${eur(T.ttc-paid(f))}</b></td></tr>`:''}</table>
+  ${S.tva.franchise?'<p><b>TVA non applicable, art. 293 B du CGI</b></p>':''}
+  ${f.notes?`<p>${esc(f.notes)}</p>`:''}
+  <div class="legal">${esc(f.conditions)}${S.facture.iban?' · IBAN : '+esc(S.facture.iban):''}<br>Pas d'escompte pour paiement anticipé. En cas de retard de paiement, des pénalités sont exigibles au taux de trois fois le taux d'intérêt légal, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (clients professionnels, art. L441-10 et D441-5 du Code de commerce).</div></div>`;
+  $('#print-area').innerHTML=html;document.body.classList.add('printing');const old=document.title;document.title=(av?'Avoir ':'Facture ')+f.num;
+  setTimeout(()=>{window.print();document.title=old},50);
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing')});
+
+/* ---------- Tiers ---------- */
+PAGES.tiers=function(){
+  const tb=(type)=>{const l=S.tiers.filter(t=>t.type===type).sort((a,b)=>a.nom.localeCompare(b.nom));return l.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Code</th><th>Nom</th><th>SIREN</th><th>Ville</th><th>E-mail</th>${isMicro()?'':'<th class="n">Solde</th>'}<th></th></tr></thead><tbody>${l.map(t=>`<tr><td class="mono">${esc(t.code)}</td><td class="bold">${esc(t.nom)}</td><td>${esc(t.siren||'')}</td><td>${esc(t.ville||'')}</td><td>${esc(t.email||'')}</td>${isMicro()?'':`<td class="n">${eur(soldeTiers(t))}</td>`}<td class="r"><button class="btn sm" onclick="editTiers('${t.id}')">Modifier</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucun pour l\'instant.</div>'};
+  return head('Clients & fournisseurs','Fiches réutilisées sur les factures et en comptabilité (comptes auxiliaires).',`<button class="btn" onclick="editTiers(null,'fournisseur')">+ Fournisseur</button><button class="btn pri" onclick="editTiers(null,'client')">+ Client</button>`)+
+  help('À quoi servent ces fiches ?',`<p>Chaque client reçoit un code (C0001…) et chaque fournisseur un code (F0001…). En comptabilité au réel, ce code sert de <b>compte auxiliaire</b> : le compte 411 « Clients » est détaillé par client, ce qui permet de savoir qui vous doit quoi. Depuis la réforme de la facturation électronique, le <b>SIREN du client professionnel</b> doit figurer sur les factures : renseignez-le.</p>`)+
+  `<div class="card"><h2>Clients</h2>${tb('client')}</div><div class="card"><h2>Fournisseurs</h2>${tb('fournisseur')}</div>`;
+};
+function soldeTiers(t){let s=0;const c=t.type==='client'?'411':'401';for(const e of S.ecritures)for(const l of e.lignes)if(l.c===c&&l.aux===t.id)s+=l.d-l.cr;return t.type==='client'?s:-s}
+let TIERS_CB=null;
+function editTiers(id,type,cb){
+  TIERS_CB=cb||null;const t=id?S.tiers.find(x=>x.id===id):{type:type||'client'};
+  modal(`<h2>${id?'Modifier':'Nouveau'} ${t.type==='client'?'client':'fournisseur'}</h2><div class="fg">
+  <div class="wide"><label class="f">Nom ou raison sociale *</label><input id="tn" value="${esc(t.nom)}"></div>
+  <div class="wide"><label class="f">Adresse</label><input id="ta" value="${esc(t.adresse)}"></div>
+  <div><label class="f">Code postal</label><input id="tcp" value="${esc(t.cp)}"></div><div><label class="f">Ville</label><input id="tv" value="${esc(t.ville)}"></div>
+  <div><label class="f">SIREN (professionnel)</label><input id="ts" value="${esc(t.siren)}" inputmode="numeric"></div><div><label class="f">N° TVA intracom.</label><input id="tt" value="${esc(t.tvaIntra)}"></div>
+  <div><label class="f">E-mail</label><input id="te" value="${esc(t.email)}" type="email"></div></div>
+  <div class="foot"><button class="btn" onclick="closeM()">Annuler</button><button class="btn pri" onclick="saveTiers('${id||''}','${t.type}')">Enregistrer</button></div>`);
+}
+function saveTiers(id,type){
+  const nom=val('tn');if(!nom)return toast('Le nom est obligatoire.');const siren=val('ts').replace(/\s/g,'');if(siren&&!/^\d{9}$/.test(siren))return toast('Le SIREN doit compter 9 chiffres.');
+  let t=id?S.tiers.find(x=>x.id===id):null;if(!t){const k=type==='client'?'C':'F';S.seq[k]++;t={id:uid(),type,code:k+pad(S.seq[k],4)};S.tiers.push(t)}
+  Object.assign(t,{nom,adresse:val('ta'),cp:val('tcp'),ville:val('tv'),siren,tvaIntra:val('tt'),email:val('te')});
+  closeM();commit((id?'Fiche modifiée : ':'Fiche créée : ')+nom);if(TIERS_CB){const cb=TIERS_CB;TIERS_CB=null;cb()}
+}
+
+/* ---------- MICRO : livre des recettes ---------- */
+function caMicro(from,to){const r={vente:0,bic:0,bnc:0,cipav:0,tot:0};for(const x of S.recettes)if(x.date>=from&&x.date<=to){r[x.cat]=(r[x.cat]||0)+x.ht;r.tot+=x.ht}return r}
+function periodes(year){const y=+year,P=[];if(S.micro.periodicite==='mois'){const mn=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];for(let m=1;m<=12;m++)P.push({id:y+'-M'+pad(m),lib:mn[m-1]+' '+y,from:y+'-'+pad(m)+'-01',to:lastDay(y,m),lim:lastDay(m===12?y+1:y,m===12?1:m+1)})}else{const lim=[y+'-04-30',y+'-07-31',y+'-10-31',(y+1)+'-01-31'];for(let q=1;q<=4;q++)P.push({id:y+'-T'+q,lib:q+(q===1?'er':'e')+' trimestre '+y,from:y+'-'+pad(q*3-2)+'-01',to:lastDay(y,q*3),lim:lim[q-1]})}return P}
+function periodeDeclaree(d){return S.declarations.some(x=>d>=x.from&&d<=x.to)}
+function cotis(ca,d){const lines=[];let tot=0,cot=0,cfp=0,vl=0;for(const k of Object.keys(MICRO)){if(!ca[k])continue;const t=tauxCotis(k,d),c=pctOf(ca[k],t),f=pctOf(ca[k],cfpTaux(k)),v=S.micro.vl?pctOf(ca[k],MICRO[k].vl):0;lines.push({k,ca:ca[k],t,c,ft:cfpTaux(k),f,vt:MICRO[k].vl,v});cot+=c;cfp+=f;vl+=v;tot+=c+f+v}return{lines,tot,cot,cfp,vl}}
+function prochaineEcheance(){const y=exo().debut.slice(0,4);const P=[...periodes(+y-1),...periodes(y)];const t=today();for(const p of P){if(p.to<t&&!periodeDeclaree(p.from)&&p.from>=(S.created.slice(0,4)+'-01-01')){const ca=caMicro(p.from,p.to);return{...p,ca,co:cotis(ca,p.to)}}}const cur=P.find(p=>p.from<=t&&p.to>=t);if(cur){const ca=caMicro(cur.from,cur.to);return{...cur,ca,co:cotis(ca,cur.to)}}return null}
+PAGES.recettes=function(){
+  const yr=FILTRE.annee||exo().debut.slice(0,4);const list=S.recettes.filter(r=>r.date.startsWith(yr)).sort((a,b)=>a.date.localeCompare(b.date));
+  const tot=list.reduce((s,r)=>s+r.m,0),totH=list.reduce((s,r)=>s+r.ht,0);
+  return head('Livre des recettes','Registre chronologique des sommes encaissées — obligatoire pour tous les micro-entrepreneurs.',`${yearSel(yr)}<button class="btn" onclick="csvRecettes('${yr}')">Export CSV</button><button class="btn" onclick="window.print()">Imprimer</button><button class="btn pri" onclick="editRecette()">+ Recette</button>`)+
+  help('Comment tenir le livre des recettes',`<ul><li>On inscrit chaque somme <b>le jour où elle est encaissée</b> (et non le jour de la facture), dans l'ordre chronologique.</li><li>Chaque ligne indique : la date d'encaissement, la référence de la facture, le client, la nature de la vente ou de la prestation, le montant et le mode de règlement.</li><li>Les encaissements de factures émises ici s'ajoutent tout seuls. Ajoutez à la main les autres recettes (ventes au comptant, plateformes…).</li><li>Une fois la période <b>déclarée à l'URSSAF</b>, ses lignes sont verrouillées : le livre ne peut plus être modifié en arrière.</li></ul>`)+
+  `<div class="card report">${list.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Date d'encaissement</th><th>Facture</th><th>Client</th><th>Nature</th><th>Catégorie</th><th>Mode</th><th class="n">Montant encaissé</th><th class="n">Dont HT</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td>${fD(r.date)}</td><td class="mono">${esc(r.fac||'')}</td><td>${esc(r.client)}</td><td>${esc(r.nature)}</td><td>${catLib(r.cat)}</td><td>${esc(r.mode)}</td><td class="n">${eur(r.m)}</td><td class="n">${eur(r.ht)}</td><td class="r">${periodeDeclaree(r.date)?'<span class="lock" title="Période déclarée">🔒</span>':(r.src?'<span class="mut" title="Liée à une facture">auto</span>':`<button class="btn sm" onclick="editRecette('${r.id}')">Modifier</button>`)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="6">Total ${yr}</td><td class="n">${eur(tot)}</td><td class="n">${eur(totH)}</td><td></td></tr></tfoot></table></div>`:'<div class="empty">Aucune recette en '+yr+'.</div>'}</div>`;
+};
+const FILTRE={};
+function yearSel(y){const ys=new Set([exo().debut.slice(0,4),String(new Date().getFullYear())]);S.recettes.forEach(r=>ys.add(r.date.slice(0,4)));S.achats.forEach(r=>ys.add(r.date.slice(0,4)));return`<select style="width:auto" onchange="FILTRE.annee=this.value;render()">${[...ys].sort().reverse().map(x=>`<option ${x===y?'selected':''}>${x}</option>`).join('')}</select>`}
+function editRecette(id){
+  const r=id?S.recettes.find(x=>x.id===id):{date:today(),cat:S.micro.activite,mode:'Virement'};
+  modal(`<h2>${id?'Modifier la':'Nouvelle'} recette</h2><div class="fg"><div><label class="f">Date d'encaissement</label><input type="date" id="rd" value="${r.date}"></div><div><label class="f">Réf. facture</label><input id="rf" value="${esc(r.fac)}"></div><div><label class="f">Client</label><input id="rc" value="${esc(r.client)}"></div><div class="wide"><label class="f">Nature</label><input id="rn" value="${esc(r.nature)}"></div><div><label class="f">Montant encaissé</label><input id="rm" value="${inC(r.m)}"></div>${S.tva.franchise?'':`<div><label class="f">Dont HT</label><input id="rh" value="${inC(r.ht)}"></div>`}<div><label class="f">Mode</label><select id="rmo">${MODES.map(m=>`<option ${m===r.mode?'selected':''}>${m}</option>`).join('')}</select></div><div><label class="f">Catégorie</label><select id="rk">${Object.keys(MICRO).map(k=>`<option value="${k}" ${k===r.cat?'selected':''}>${MICRO[k].court}</option>`).join('')}</select></div></div>
+  <div class="foot">${id?`<button class="btn bad" onclick="delRecette('${id}')">Supprimer</button>`:''}<button class="btn" onclick="closeM()">Annuler</button><button class="btn pri" onclick="saveRecette('${id||''}')">Enregistrer</button></div>`);
+}
+function saveRecette(id){const d=val('rd'),m=toC(val('rm'));if(!d||isNaN(m)||!m)return toast('Date et montant obligatoires.');if(periodeDeclaree(d))return toast('Cette période est déjà déclarée à l\'URSSAF.');const ht=S.tva.franchise?m:toC(val('rh'));if(isNaN(ht))return toast('Montant HT invalide.');let r=id?S.recettes.find(x=>x.id===id):null;if(!r){r={id:uid()};S.recettes.push(r)}Object.assign(r,{date:d,fac:val('rf'),client:val('rc'),nature:val('rn'),m,ht,mode:val('rmo'),cat:val('rk')});closeM();commit((id?'Recette modifiée ':'Recette ajoutée ')+eur(m))}
+function delRecette(id){if(!confirm('Supprimer cette recette ?'))return;const r=S.recettes.find(x=>x.id===id);S.recettes=S.recettes.filter(x=>x.id!==id);closeM();commit('Recette supprimée '+eur(r.m)+' du '+fD(r.date))}
+
+/* ---------- MICRO : registre des achats ---------- */
+PAGES.achats=function(){
+  const yr=FILTRE.annee||exo().debut.slice(0,4);const list=S.achats.filter(r=>r.date.startsWith(yr)).sort((a,b)=>a.date.localeCompare(b.date));const tot=list.reduce((s,r)=>s+r.m,0);
+  return head('Registre des achats','Obligatoire si vous vendez des marchandises, des denrées ou de l\'hébergement ; conseillé pour tous.',`${yearSel(yr)}<button class="btn" onclick="csvAchats('${yr}')">Export CSV</button><button class="btn" onclick="window.print()">Imprimer</button><button class="btn pri" onclick="editAchat()">+ Achat</button>`)+
+  help('Ce qu\'il faut savoir',`<ul><li>Le registre récapitule, année par année et dans l'ordre chronologique, les achats payés : date, fournisseur, nature, montant, mode de paiement et référence de la pièce (facture, ticket).</li><li>En micro-entreprise, les achats <b>ne se déduisent pas</b> du chiffre d'affaires pour les cotisations : l'URSSAF calcule sur le CA encaissé. Le registre sert de justificatif et vous aide à suivre votre rentabilité.</li><li>Gardez les factures d'achat : elles doivent pouvoir être présentées en cas de contrôle.</li></ul>`)+
+  `<div class="card">${list.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Date</th><th>Fournisseur</th><th>Nature</th><th>Pièce</th><th>Mode</th><th class="n">Montant</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td>${fD(r.date)}</td><td>${esc(r.four)}</td><td>${esc(r.nature)}</td><td class="mono">${esc(r.piece)}</td><td>${esc(r.mode)}</td><td class="n">${eur(r.m)}</td><td class="r">${periodeDeclaree(r.date)?'<span class="lock">🔒</span>':`<button class="btn sm" onclick="editAchat('${r.id}')">Modifier</button>`}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5">Total ${yr}</td><td class="n">${eur(tot)}</td><td></td></tr></tfoot></table></div>`:'<div class="empty">Aucun achat en '+yr+'.</div>'}</div>`;
+};
+function editAchat(id){const r=id?S.achats.find(x=>x.id===id):{date:today(),mode:'Carte bancaire'};const fo=S.tiers.filter(t=>t.type==='fournisseur');
+  modal(`<h2>${id?'Modifier l\'':'Nouvel '}achat</h2><div class="fg"><div><label class="f">Date</label><input type="date" id="ad" value="${r.date}"></div><div><label class="f">Fournisseur</label><input id="af" list="fol" value="${esc(r.four)}"><datalist id="fol">${fo.map(f=>`<option value="${esc(f.nom)}">`).join('')}</datalist></div><div class="wide"><label class="f">Nature de l'achat</label><input id="an" value="${esc(r.nature)}"></div><div><label class="f">Référence de la pièce</label><input id="ap" value="${esc(r.piece)}"></div><div><label class="f">Montant payé</label><input id="am" value="${inC(r.m)}"></div><div><label class="f">Mode de paiement</label><select id="amo">${MODES.map(m=>`<option ${m===r.mode?'selected':''}>${m}</option>`).join('')}</select></div></div>
+  <div class="foot">${id?`<button class="btn bad" onclick="delAchat('${id}')">Supprimer</button>`:''}<button class="btn" onclick="closeM()">Annuler</button><button class="btn pri" onclick="saveAchat('${id||''}')">Enregistrer</button></div>`)}
+function saveAchat(id){const d=val('ad'),m=toC(val('am'));if(!d||isNaN(m)||!m)return toast('Date et montant obligatoires.');if(periodeDeclaree(d))return toast('Période déjà déclarée : registre verrouillé.');let r=id?S.achats.find(x=>x.id===id):null;if(!r){r={id:uid()};S.achats.push(r)}Object.assign(r,{date:d,four:val('af'),nature:val('an'),piece:val('ap'),m,mode:val('amo')});closeM();commit((id?'Achat modifié ':'Achat ajouté ')+eur(m))}
+function delAchat(id){if(!confirm('Supprimer cet achat ?'))return;S.achats=S.achats.filter(x=>x.id!==id);closeM();commit('Achat supprimé')}
+
+/* ---------- MICRO : URSSAF ---------- */
+PAGES.urssaf=function(){
+  const yr=FILTRE.annee||exo().debut.slice(0,4);const P=periodes(yr);
+  let h=head('Déclaration URSSAF','Chiffre d\'affaires à déclarer et cotisations à payer, période par période.',yearSel(yr))+
+  help('Comment déclarer',`<ol><li>À la fin de chaque ${S.micro.periodicite==='mois'?'mois':'trimestre'}, ouvrez la période ci-dessous.</li><li>Connectez-vous sur <b>autoentrepreneur.urssaf.fr</b> et reportez le <b>chiffre d'affaires encaissé hors taxes</b> dans la ou les cases de votre activité (ventes, prestations BIC, prestations BNC). Déclarez même si le CA est de 0 €.</li><li>Le site calcule et prélève les cotisations : comparez avec le montant estimé ici.</li><li>Cliquez sur <b>Marquer comme déclarée</b> : la période est verrouillée dans le livre des recettes.</li></ol><p>Taux 2026 : ventes 12,3 % · services BIC 21,2 % · BNC 25,6 % · CIPAV 23,2 %, plus la contribution à la formation professionnelle (0,1 % commerçants, 0,3 % artisans, 0,2 % libéraux)${S.micro.vl?' et le versement libératoire de l\'impôt (1 %, 1,7 % ou 2,2 %)':''}. Ce logiciel <b>prépare</b> la déclaration ; la télédéclaration se fait sur le site de l'URSSAF.</p>`);
+  h+=`<div class="card"><div class="tblw"><table class="tbl"><thead><tr><th>Période</th><th>À déclarer avant le</th><th class="n">CA encaissé HT</th><th class="n">Cotisations</th><th class="n">CFP</th>${S.micro.vl?'<th class="n">Impôt libératoire</th>':''}<th class="n">Total à payer</th><th>État</th><th></th></tr></thead><tbody>`;
+  let T={ca:0,c:0,f:0,v:0,t:0};
+  for(const p of P){const ca=caMicro(p.from,p.to),co=cotis(ca,p.to),dec=S.declarations.find(d=>d.id===p.id);T.ca+=ca.tot;T.c+=co.cot;T.f+=co.cfp;T.v+=co.vl;T.t+=co.tot;
+    const st=dec?'<span class="badge b-ok">Déclarée le '+fD(dec.date)+'</span>':p.to<today()?(p.lim<today()?'<span class="badge b-bad">En retard</span>':'<span class="badge b-warn">À déclarer</span>'):p.from<=today()?'<span class="badge b-pri">En cours</span>':'<span class="badge b-mut">À venir</span>';
+    h+=`<tr><td class="bold">${p.lib}</td><td>${fD(p.lim)}</td><td class="n">${eur(ca.tot)}</td><td class="n">${eur(co.cot)}</td><td class="n">${eur(co.cfp)}</td>${S.micro.vl?`<td class="n">${eur(co.vl)}</td>`:''}<td class="n bold">${eur(co.tot)}</td><td>${st}</td><td class="r"><button class="btn sm" onclick="detailDecl('${p.id}')">Détail</button></td></tr>`}
+  h+=`</tbody><tfoot><tr><td colspan="2">Total ${yr}</td><td class="n">${eur(T.ca)}</td><td class="n">${eur(T.c)}</td><td class="n">${eur(T.f)}</td>${S.micro.vl?`<td class="n">${eur(T.v)}</td>`:''}<td class="n">${eur(T.t)}</td><td colspan="2"></td></tr></tfoot></table></div></div>`;
+  return h;
+};
+function detailDecl(pid){
+  const yr=pid.slice(0,4);const p=periodes(yr).find(x=>x.id===pid);const ca=caMicro(p.from,p.to),co=cotis(ca,p.to),dec=S.declarations.find(d=>d.id===pid);
+  modal(`<h2>Déclaration – ${p.lib}</h2><p class="mut">Du ${fD(p.from)} au ${fD(p.to)} · date limite ${fD(p.lim)}</p>
+  ${co.lines.length?`<table class="tbl"><thead><tr><th>Case à remplir sur autoentrepreneur.urssaf.fr</th><th class="n">CA à déclarer</th><th class="n">Taux</th><th class="n">Cotisations</th><th class="n">CFP</th>${S.micro.vl?'<th class="n">VL</th>':''}</tr></thead><tbody>${co.lines.map(l=>`<tr><td>${MICRO[l.k].lib}</td><td class="n bold">${eur(Math.round(l.ca/100)*100)}</td><td class="n">${tx(l.t)}</td><td class="n">${eur(l.c)}</td><td class="n">${eur(l.f)} <small class="mut">(${tx(l.ft)})</small></td>${S.micro.vl?`<td class="n">${eur(l.v)} <small class="mut">(${tx(l.vt)})</small></td>`:''}</tr>`).join('')}</tbody><tfoot><tr><td colspan="3">Total estimé</td><td class="n" colspan="${S.micro.vl?3:2}">${eur(co.tot)}</td></tr></tfoot></table><p class="mut">Le CA se déclare en euros entiers (arrondi affiché en gras). Montant exact : ${eur(ca.tot)}.</p>`:'<div class="alert info">Aucun chiffre d\'affaires sur cette période : déclarez 0 € (la déclaration reste obligatoire).</div>'}
+  <div class="foot"><button class="btn" onclick="closeM()">Fermer</button>${dec?`<button class="btn" onclick="undecl('${pid}')">Annuler le marquage</button>`:`<button class="btn pri" onclick="decl('${pid}')" ${p.to>=today()?'disabled title="La période n\'est pas terminée"':''}>Marquer comme déclarée</button>`}</div>`);
+}
+function decl(pid){const p=periodes(pid.slice(0,4)).find(x=>x.id===pid);const ca=caMicro(p.from,p.to),co=cotis(ca,p.to);S.declarations.push({id:pid,from:p.from,to:p.to,date:today(),ca:ca.tot,tot:co.tot});closeM();commit('Période '+p.lib+' déclarée – CA '+eur(ca.tot))}
+function undecl(pid){if(!confirm('Retirer le marquage « déclarée » ? Les lignes redeviendront modifiables. À faire seulement si la déclaration n\'a pas été envoyée.'))return;S.declarations=S.declarations.filter(d=>d.id!==pid);closeM();commit('Marquage de déclaration retiré : '+pid)}
+
+/* ---------- MICRO : impôt ---------- */
+PAGES.impot=function(){
+  const yr=FILTRE.annee||exo().debut.slice(0,4);const ca=caMicro(yr+'-01-01',yr+'-12-31');
+  let rows='',totNet=0;for(const k of Object.keys(MICRO)){if(!ca[k])continue;const ab=Math.max(pctOf(ca[k],MICRO[k].abat),Math.min(ca[k],30500));const net=ca[k]-ab;totNet+=net;rows+=`<tr><td>${MICRO[k].lib}</td><td class="n bold">${eur(ca[k])}</td><td class="n">${MICRO[k].abat} %</td><td class="n">${eur(ab)}</td><td class="n">${eur(net)}</td></tr>`}
+  return head('Impôt sur le revenu','Montants à reporter sur votre déclaration de revenus (formulaire 2042-C-PRO).',yearSel(yr))+
+  help('Comment ça marche',`<ul><li>${S.micro.vl?'Vous avez opté pour le <b>versement libératoire</b> : l\'impôt est déjà payé avec vos cotisations. Vous devez quand même reporter votre chiffre d\'affaires dans la rubrique « versement libératoire » de la 2042-C-PRO (il sert au calcul du revenu fiscal de référence).':'Sans versement libératoire, vous reportez votre <b>chiffre d\'affaires annuel brut</b> (encaissé) sur la 2042-C-PRO, dans la rubrique micro-BIC ou micro-BNC. L\'administration applique elle-même l\'abattement forfaitaire.'}</li><li>Abattements : 71 % (ventes), 50 % (services BIC), 34 % (BNC), avec un minimum de 305 €. Le revenu net estimé ci-dessous s'ajoute à vos autres revenus du foyer.</li><li>Le montant exact de l'impôt dépend de votre foyer fiscal : utilisez le simulateur officiel sur impots.gouv.fr.</li></ul>`,true)+
+  `<div class="card">${rows?`<table class="tbl"><thead><tr><th>Activité</th><th class="n">CA ${yr} à déclarer</th><th class="n">Abattement</th><th class="n">Montant</th><th class="n">Revenu net estimé</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Revenu professionnel net estimé</td><td class="n">${eur(totNet)}</td></tr></tfoot></table>`:'<div class="empty">Aucun chiffre d\'affaires en '+yr+'.</div>'}</div>`;
+};
+
+/* ---------- RÉEL : saisie ---------- */
+PAGES.saisie=function(){
+  const f=FILTRE;const j=f.j||'',q=(f.q||'').toLowerCase(),st=f.st||'';
+  let list=S.ecritures.filter(e=>(!j||e.j===j)&&(!st||(st==='v'?e.valid:!e.valid))&&(!q||(e.lib+' '+e.piece+' '+e.lignes.map(l=>l.c+' '+(l.l||'')).join(' ')).toLowerCase().includes(q)));
+  list.sort((a,b)=>b.date.localeCompare(a.date)||b.created.localeCompare(a.created));const shown=list.slice(0,200);
+  return head('Saisie des écritures','Comptabilité en partie double : chaque écriture doit être équilibrée (total débit = total crédit).',`<button class="btn pri" onclick="editEcr()">+ Nouvelle écriture</button>`)+
+  help('La partie double en 1 minute',`<p>Chaque opération touche au moins <b>deux comptes</b> : l'argent « vient de » quelque part (crédit) et « va vers » quelque part (débit). Exemple, un achat de fournitures de 120 € TTC payé par carte :</p><div class="ex mono">Débit  6064  Fournitures administratives   100,00<br>Débit  44566 TVA déductible                  20,00<br>Crédit 512   Banque                         120,00</div><p>Utilisez les <b>assistants</b> dans la fenêtre de saisie (facture d'achat, encaissement, frais bancaires…) : ils remplissent les lignes pour vous. Une écriture en brouillon reste modifiable ; une fois <b>validée</b> (menu Validation & clôture) elle devient définitive et ne se corrige que par une contre-passation.</p>`)+
+  `<div class="card noprint"><div class="row"><select style="width:auto" onchange="FILTRE.j=this.value;render()"><option value="">Tous les journaux</option>${Object.entries(JOURNAUX).map(([k,v])=>`<option value="${k}" ${k===j?'selected':''}>${k} – ${v}</option>`).join('')}</select><select style="width:auto" onchange="FILTRE.st=this.value;render()"><option value="">Toutes</option><option value="b" ${st==='b'?'selected':''}>Brouillons</option><option value="v" ${st==='v'?'selected':''}>Validées</option></select><input style="max-width:260px" placeholder="Rechercher (libellé, pièce, compte)" value="${esc(f.q||'')}" onchange="FILTRE.q=this.value;render()"></div></div>
+  <div class="card">${shown.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Date</th><th>Jnl</th><th>Pièce</th><th>Libellé</th><th>Comptes</th><th class="n">Montant</th><th>État</th><th></th></tr></thead><tbody>${shown.map(e=>`<tr><td>${fD(e.date)}</td><td class="mono">${e.j}</td><td class="mono">${esc(e.piece)}</td><td>${esc(e.lib)}</td><td class="mono">${[...new Set(e.lignes.map(l=>l.c))].join(' · ')}</td><td class="n">${eur(totE(e))}</td><td>${e.valid?`<span class="badge b-ok">N° ${e.valid.n}</span>`:eqOK(e)?'<span class="badge b-mut">Brouillon</span>':'<span class="badge b-bad">Déséquilibrée</span>'}</td><td class="r" style="white-space:nowrap">${e.valid?`<button class="btn sm" onclick="viewEcr('${e.id}')">Voir</button> <button class="btn sm" onclick="contrepasser('${e.id}')">Contre-passer</button>`:`<button class="btn sm" onclick="editEcr('${e.id}')">Modifier</button>`}</td></tr>`).join('')}</tbody></table></div>${list.length>200?`<p class="mut">200 premières écritures sur ${list.length}. Affinez la recherche.</p>`:''}`:'<div class="empty">Aucune écriture. Cliquez sur « Nouvelle écriture » ou émettez une facture.</div>'}</div>`;
+};
+let EDR=null;
+function acctOptions(){return`<datalist id="accl">${allAccounts().map(([c,l])=>`<option value="${c}">${esc(l)}</option>`).join('')}</datalist>`}
+function editEcr(id,preset){
+  const e=id?JSON.parse(JSON.stringify(S.ecritures.find(x=>x.id===id))):Object.assign({j:'OD',date:today(),piece:'',lib:'',lignes:[{c:'',l:'',d:0,cr:0},{c:'',l:'',d:0,cr:0}]},preset||{});
+  EDR=e;const tiers=S.tiers;
+  modal(`<h2>${id?'Modifier l\'écriture':'Nouvelle écriture'}</h2>
+  ${!id?`<div class="alert info noprint"><b>Assistant :</b> <select style="width:auto;margin-left:6px" onchange="assistant(this.value);this.value=''"><option value="">choisir une opération courante…</option><option value="achat">Facture d'achat (fournisseur)</option><option value="vente">Facture de vente saisie à la main</option><option value="enc">Encaissement d'un client</option><option value="pay">Paiement d'un fournisseur</option><option value="depcb">Dépense payée directement (carte)</option><option value="frais">Frais bancaires</option><option value="apport">Apport de l'exploitant</option><option value="prelev">Prélèvement de l'exploitant</option><option value="cotis">Cotisations sociales de l'exploitant</option><option value="immo">Achat d'une immobilisation</option><option value="tvapay">Paiement de la TVA</option></select></div>`:''}
+  <div class="fg"><div><label class="f">Journal</label><select id="ej">${Object.entries(JOURNAUX).map(([k,v])=>`<option value="${k}" ${k===e.j?'selected':''}>${k} – ${v}</option>`).join('')}</select></div><div><label class="f">Date</label><input type="date" id="edt" value="${e.date}"></div><div><label class="f">N° de pièce</label><input id="ep" value="${esc(e.piece)}" placeholder="ex. FA-0012"></div><div class="wide"><label class="f">Libellé</label><input id="el" value="${esc(e.lib)}"></div></div>
+  <h3>Lignes</h3><div class="tblw"><table class="tbl lines"><thead><tr><th>Compte</th><th>Tiers</th><th>Libellé ligne</th><th class="n">Débit</th><th class="n">Crédit</th><th></th></tr></thead><tbody id="els"></tbody></table></div>${acctOptions()}
+  <select id="tierssrc" hidden>${tiers.map(t=>`<option value="${t.id}">${esc(t.code+' '+t.nom)}</option>`).join('')}</select>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn sm" onclick="EDR.lignes.push({c:'',l:'',d:0,cr:0});drawEL()">+ Ligne</button><div id="eeq"></div></div>
+  <div class="foot">${id?`<button class="btn bad" onclick="delEcr('${id}')">Supprimer</button>`:''}<button class="btn" onclick="closeM()">Annuler</button><button class="btn pri" onclick="saveEcr()">Enregistrer</button></div>`);
+  drawEL();
+}
+function drawEL(){
+  const tOpts=(aux,c)=>{const ty=c.startsWith('411')?'client':c.startsWith('40')?'fournisseur':'';if(!ty)return'<span class="mut">—</span>';return`<select data-k="aux">${'<option value="">—</option>'+S.tiers.filter(t=>t.type===ty).map(t=>`<option value="${t.id}" ${t.id===aux?'selected':''}>${esc(t.code+' '+t.nom)}</option>`).join('')}</select>`};
+  $('#els').innerHTML=EDR.lignes.map((l,i)=>`<tr data-i="${i}"><td style="min-width:150px"><input data-k="c" list="accl" value="${esc(l.c)}" placeholder="N° compte" title="${esc(l.c?acctLib(l.c):'')}"><small class="mut">${l.c?esc(acctLib(l.c)):''}</small></td><td>${tOpts(l.aux,l.c)}</td><td><input data-k="l" value="${esc(l.l)}"></td><td><input data-k="d" value="${inC(l.d)}" style="width:110px;text-align:right"></td><td><input data-k="cr" value="${inC(l.cr)}" style="width:110px;text-align:right"></td><td><button class="btn sm" onclick="EDR.lignes.splice(${i},1);drawEL()">✕</button></td></tr>`).join('');
+  $$('#els [data-k]').forEach(el=>{const ev=el.dataset.k==='c'?'change':'input';el.addEventListener(ev,()=>{const l=EDR.lignes[el.closest('tr').dataset.i],k=el.dataset.k;if(k==='c'){l.c=el.value.replace(/\s/g,'');if(!/^4(11|0)/.test(l.c))delete l.aux;drawEL();return}if(k==='aux'){l.aux=el.value;return}if(k==='l'){l.l=el.value;return}const v=toC(el.value);l[k]=isNaN(v)?0:v;drawEq()})});
+  drawEq();
+}
+function drawEq(){let d=0,c=0;EDR.lignes.forEach(l=>{d+=l.d;c+=l.cr});$('#eeq').innerHTML=`Débit <b>${eur(d)}</b> · Crédit <b>${eur(c)}</b> · ${d===c&&d>0?'<span class="badge b-ok">Équilibrée</span>':`<span class="badge b-bad">Écart ${eur(d-c)}</span>`}`}
+function assistant(k){
+  const fo=S.tiers.filter(t=>t.type==='fournisseur'),cl=S.tiers.filter(t=>t.type==='client');
+  const tsel=(l,id)=>l.length?`<select id="${id}">${l.map(t=>`<option value="${t.id}">${esc(t.nom)}</option>`).join('')}</select>`:'<p class="neg">Créez d\'abord la fiche dans Clients & fournisseurs.</p>';
+  const tvaSel=`<select id="at">${TVA_TAUX.map(t=>`<option value="${t}">${tx(t)}</option>`).join('')}</select>`;
+  const F={
+    achat:['Facture d\'achat',`<div><label class="f">Fournisseur</label>${tsel(fo,'atr')}</div><div><label class="f">Compte de charge</label><input id="ac" list="accl" value="6064"></div><div><label class="f">Montant HT</label><input id="am"></div><div><label class="f">TVA</label>${tvaSel}</div>`],
+    vente:['Facture de vente',`<div><label class="f">Client</label>${tsel(cl,'atr')}</div><div><label class="f">Compte de produit</label><input id="ac" list="accl" value="706"></div><div><label class="f">Montant HT</label><input id="am"></div><div><label class="f">TVA</label>${tvaSel}</div>`],
+    enc:['Encaissement client',`<div><label class="f">Client</label>${tsel(cl,'atr')}</div><div><label class="f">Montant</label><input id="am"></div>`],
+    pay:['Paiement fournisseur',`<div><label class="f">Fournisseur</label>${tsel(fo,'atr')}</div><div><label class="f">Montant</label><input id="am"></div>`],
+    depcb:['Dépense payée par carte',`<div><label class="f">Compte de charge</label><input id="ac" list="accl" value="6251"></div><div><label class="f">Montant HT</label><input id="am"></div><div><label class="f">TVA</label>${tvaSel}</div>`],
+    frais:['Frais bancaires',`<div><label class="f">Montant</label><input id="am"></div>`],
+    apport:['Apport de l\'exploitant',`<div><label class="f">Montant</label><input id="am"></div>`],
+    prelev:['Prélèvement de l\'exploitant',`<div><label class="f">Montant</label><input id="am"></div>`],
+    cotis:['Cotisations sociales de l\'exploitant',`<div><label class="f">Montant</label><input id="am"></div>`],
+    immo:['Achat d\'une immobilisation',`<div><label class="f">Fournisseur</label>${tsel(fo,'atr')}</div><div><label class="f">Compte d'immobilisation</label><input id="ac" list="accl" value="2183"></div><div><label class="f">Montant HT</label><input id="am"></div><div><label class="f">TVA</label>${tvaSel}</div>`],
+    tvapay:['Paiement de la TVA',`<div><label class="f">Montant payé</label><input id="am"></div>`]
+  }[k];if(!F)return;
+  const box=document.createElement('div');box.className='card';box.id='asst';box.innerHTML=`<h2>${F[0]}</h2><div class="fg">${F[1]}</div><div class="row" style="margin-top:10px"><button class="btn pri sm" onclick="applyAsst('${k}')">Remplir l'écriture</button><button class="btn sm" onclick="this.closest('#asst').remove()">Fermer</button></div>`;
+  const old=$('#asst');if(old)old.remove();$('#modal .modal h2').after(box);
+}
+function applyAsst(k){
+  const m=toC(val('am'));if(!m||isNaN(m)||m<0)return toast('Montant invalide.');
+  const t=Number(val('at'))||0,tv=pctOf(m,t),tid=val('atr'),c=val('ac');const T=tiersById(tid);const nm=T?T.nom:'';
+  const L=(cc,d,cr,extra)=>Object.assign({c:cc,l:'',d,cr},extra||{});let j='OD',lib='',lines=[];
+  switch(k){
+    case'achat':j='AC';lib='Facture '+nm;lines=[L(c,m,0),...(tv?[L('44566',tv,0,{tx:t,base:m})]:[]),L('401',0,m+tv,{aux:tid})];break;
+    case'vente':j='VE';lib='Facture '+nm;lines=[L('411',m+tv,0,{aux:tid}),L(c,0,m),...(tv?[L('44571',0,tv,{tx:t,base:m})]:[])];break;
+    case'enc':j='BQ';lib='Règlement '+nm;lines=[L('512',m,0),L('411',0,m,{aux:tid})];break;
+    case'pay':j='BQ';lib='Paiement '+nm;lines=[L('401',m,0,{aux:tid}),L('512',0,m)];break;
+    case'depcb':j='BQ';lib='Dépense carte';lines=[L(c,m,0),...(tv?[L('44566',tv,0,{tx:t,base:m})]:[]),L('512',0,m+tv)];break;
+    case'frais':j='BQ';lib='Frais bancaires';lines=[L('627',m,0),L('512',0,m)];break;
+    case'apport':j='BQ';lib='Apport de l\'exploitant';lines=[L('512',m,0),L('108',0,m)];break;
+    case'prelev':j='BQ';lib='Prélèvement de l\'exploitant';lines=[L('108',m,0),L('512',0,m)];break;
+    case'cotis':j='BQ';lib='Cotisations sociales personnelles';lines=[L('646',m,0),L('512',0,m)];break;
+    case'immo':j='AC';lib='Immobilisation '+nm;lines=[L(c,m,0),...(tv?[L('44562',tv,0,{tx:t,base:m})]:[]),L('404',0,m+tv,{aux:tid})];break;
+    case'tvapay':j='BQ';lib='Paiement TVA';lines=[L('44551',m,0),L('512',0,m)];break;
+  }
+  if(/achat|vente|pay|enc|immo/.test(k)&&!T)return toast('Choisissez le tiers.');
+  EDR.j=j;EDR.lib=EDR.lib||lib;EDR.lignes=lines;$('#ej').value=j;$('#el').value=EDR.lib;$('#asst').remove();drawEL();
+}
+function saveEcr(){
+  const e=EDR;e.j=val('ej');e.date=val('edt');e.piece=val('ep');e.lib=val('el');
+  e.lignes=e.lignes.filter(l=>l.c||l.d||l.cr);
+  if(!e.date)return toast('Date manquante.');if(!e.lib)return toast('Libellé manquant.');
+  if(closedUntil()&&e.date<=closedUntil())return toast('Cette date tombe dans un exercice clôturé.');
+  if(e.lignes.some(l=>!/^[1-8]\d{2,}$/.test(l.c)))return toast('Chaque ligne doit avoir un numéro de compte valide (3 chiffres minimum, classes 1 à 8).');
+  if(e.lignes.some(l=>l.d&&l.cr))return toast('Une ligne ne peut pas être à la fois au débit et au crédit.');
+  if(e.lignes.some(l=>l.d<0||l.cr<0))return toast('Pas de montant négatif : inversez débit et crédit.');
+  if(!eqOK(e)&&!confirm('L\'écriture n\'est pas équilibrée. L\'enregistrer quand même en brouillon ? (Elle ne pourra pas être validée.)'))return;
+  const i=S.ecritures.findIndex(x=>x.id===e.id);if(i>=0){if(S.ecritures[i].valid)return toast('Écriture validée : non modifiable.');S.ecritures[i]=e}else addEcr(e);
+  closeM();commit((i>=0?'Écriture modifiée : ':'Écriture saisie : ')+e.lib+' ('+eur(totE(e))+')');
+}
+function delEcr(id){const e=S.ecritures.find(x=>x.id===id);if(e.valid)return toast('Écriture validée : utilisez la contre-passation.');if(!confirm('Supprimer cette écriture en brouillon ?'))return;S.ecritures=S.ecritures.filter(x=>x.id!==id);closeM();commit('Écriture supprimée : '+e.lib)}
+function viewEcr(id){const e=S.ecritures.find(x=>x.id===id);modal(`<h2>Écriture n° ${e.valid.n} <span class="badge b-ok">Validée</span></h2><p>${JOURNAUX[e.j]} · ${fD(e.date)} · pièce ${esc(e.piece)} · ${esc(e.lib)}</p>${ecrTable(e)}<p class="hash">Validée le ${fD(e.valid.date)} · empreinte SHA-256 ${e.valid.hash}</p><div class="foot"><button class="btn" onclick="closeM()">Fermer</button></div>`)}
+function ecrTable(e){return`<table class="tbl"><thead><tr><th>Compte</th><th>Intitulé</th><th>Tiers</th><th>Libellé</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>${e.lignes.map(l=>`<tr><td class="mono">${l.c}</td><td>${esc(acctLib(l.c))}</td><td>${l.aux?esc((tiersById(l.aux)||{}).nom||''):''}</td><td>${esc(l.l)}</td><td class="n">${l.d?nf(l.d):''}</td><td class="n">${l.cr?nf(l.cr):''}</td></tr>`).join('')}</tbody></table>`}
+function contrepasser(id){const e=S.ecritures.find(x=>x.id===id);if(!confirm('Créer une écriture inverse (contre-passation) pour annuler l\'écriture n° '+e.valid.n+' ?'))return;const d=closedUntil()&&today()<=closedUntil()?addDays(closedUntil(),1):today();addEcr({j:e.j,date:d<exo().debut?exo().debut:d,piece:e.piece,lib:'Contre-passation écriture n° '+e.valid.n+' – '+e.lib,lignes:e.lignes.map(l=>({c:l.c,aux:l.aux,l:l.l,d:l.cr,cr:l.d,tx:l.tx,base:l.base}))});commit('Contre-passation de l\'écriture n° '+e.valid.n);toast('Écriture inverse créée en brouillon.')}
+
+/* ---------- RÉEL : journaux, grand livre, balance ---------- */
+function periodSel(){const f=FILTRE;f.du=f.du||exo().debut;f.au=f.au||exo().fin;return`<div class="row noprint"><label class="mut">Du</label><input type="date" style="width:auto" value="${f.du}" onchange="FILTRE.du=this.value;render()"><label class="mut">au</label><input type="date" style="width:auto" value="${f.au}" onchange="FILTRE.au=this.value;render()"><button class="btn sm" onclick="FILTRE.du=exo().debut;FILTRE.au=exo().fin;render()">Exercice</button></div>`}
+const inP=e=>e.date>=FILTRE.du&&e.date<=FILTRE.au;
+PAGES.journaux=function(){
+  const sel=periodSel();const jj=FILTRE.jj||'VE';
+  const list=S.ecritures.filter(e=>e.j===jj&&inP(e)).sort((a,b)=>a.date.localeCompare(b.date)||(a.valid?a.valid.n:1e9)-(b.valid?b.valid.n:1e9));
+  let d=0,c=0;const rows=list.map(e=>e.lignes.map((l,i)=>{d+=l.d;c+=l.cr;return`<tr${i?' class="sub"':''}><td>${i?'':fD(e.date)}</td><td class="mono">${i?'':(e.valid?e.valid.n:'brouillon')}</td><td class="mono">${i?'':esc(e.piece)}</td><td class="mono">${l.c}</td><td>${esc(l.l||e.lib)}</td><td class="n">${l.d?nf(l.d):''}</td><td class="n">${l.cr?nf(l.cr):''}</td></tr>`}).join('')).join('');
+  return head('Journaux','Les écritures classées par journal, dans l\'ordre chronologique.',`<button class="btn" onclick="window.print()">Imprimer</button>`)+
+  `<div class="card noprint"><div class="row">${Object.entries(JOURNAUX).map(([k,v])=>`<button class="btn sm ${k===jj?'pri':''}" onclick="FILTRE.jj='${k}';render()">${k} · ${v}</button>`).join('')}</div><div style="margin-top:10px">${sel}</div></div>
+  <div class="card report"><h2>Journal ${jj} – ${JOURNAUX[jj]} · ${fD(FILTRE.du)} au ${fD(FILTRE.au)}</h2>${list.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Date</th><th>N°</th><th>Pièce</th><th>Compte</th><th>Libellé</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Total du journal</td><td class="n">${nf(d)}</td><td class="n">${nf(c)}</td></tr></tfoot></table></div>`:'<div class="empty">Aucune écriture.</div>'}</div>`;
+};
+PAGES.gl=function(){
+  const sel=periodSel();const q=FILTRE.cpt||'';
+  const byA={};for(const e of S.ecritures.filter(inP))for(const l of e.lignes){if(q&&!l.c.startsWith(q))continue;(byA[l.c]=byA[l.c]||[]).push({e,l})}
+  const keys=Object.keys(byA).sort();let html='';let TD=0,TC=0;
+  for(const k of keys){const arr=byA[k].sort((a,b)=>a.e.date.localeCompare(b.e.date));let s=0,d=0,c=0;html+=`<tr class="grp"><td colspan="7">${k} – ${esc(acctLib(k))}</td></tr>`+arr.map(({e,l})=>{s+=l.d-l.cr;d+=l.d;c+=l.cr;return`<tr><td>${fD(e.date)}</td><td class="mono">${e.j}</td><td class="mono">${esc(e.piece)}</td><td>${esc(l.l||e.lib)}${l.aux?' <span class="mut">('+esc((tiersById(l.aux)||{}).code||'')+')</span>':''}</td><td class="mono">${l.let||''}</td><td class="n">${l.d?nf(l.d):''}</td><td class="n">${l.cr?nf(l.cr):''}</td><td class="n">${nf(Math.abs(s))} ${s>=0?'D':'C'}</td></tr>`}).join('')+`<tr class="sub"><td colspan="5" class="r">Total ${k}</td><td class="n">${nf(d)}</td><td class="n">${nf(c)}</td><td class="n bold">${nf(Math.abs(d-c))} ${d-c>=0?'D':'C'}</td></tr>`;TD+=d;TC+=c}
+  return head('Grand livre','Tous les mouvements, compte par compte, avec le solde progressif.',`<button class="btn" onclick="csvGL()">Export CSV</button><button class="btn" onclick="window.print()">Imprimer</button>`)+
+  `<div class="card noprint"><div class="row">${sel}<input style="max-width:200px" placeholder="Compte (ex. 6, 411, 512)" value="${esc(q)}" onchange="FILTRE.cpt=this.value.trim();render()"></div></div>
+  <div class="card report">${keys.length?`<div class="tblw"><table class="tbl"><thead><tr><th>Date</th><th>Jnl</th><th>Pièce</th><th>Libellé</th><th>Let.</th><th class="n">Débit</th><th class="n">Crédit</th><th class="n">Solde</th></tr></thead><tbody>${html}</tbody><tfoot><tr><td colspan="5">Total général</td><td class="n">${nf(TD)}</td><td class="n">${nf(TC)}</td><td class="n">${TD===TC?'✓ équilibré':nf(TD-TC)}</td></tr></tfoot></table></div>`:'<div class="empty">Aucun mouvement.</div>'}</div>`;
+};
+function balanceData(filter){const sd=soldes(filter);return Object.keys(sd).sort().map(k=>({c:k,lib:acctLib(k),d:sd[k].d,cr:sd[k].c,s:sd[k].d-sd[k].c}))}
+PAGES.balance=function(){
+  const sel=periodSel();const rows=balanceData(inP);let D=0,C=0,SD=0,SC=0;let cls='';
+  const body=rows.map(r=>{D+=r.d;C+=r.cr;if(r.s>0)SD+=r.s;else SC-=r.s;const h=r.c[0]!==cls?`<tr class="grp"><td colspan="6">Classe ${r.c[0]} – ${['','Capitaux','Immobilisations','Stocks','Tiers','Financiers','Charges','Produits','Spéciaux'][+r.c[0]]||''}</td></tr>`:'';cls=r.c[0];return h+`<tr><td class="mono">${r.c}</td><td>${esc(r.lib)}</td><td class="n">${nf(r.d)}</td><td class="n">${nf(r.cr)}</td><td class="n">${r.s>0?nf(r.s):''}</td><td class="n">${r.s<0?nf(-r.s):''}</td></tr>`}).join('');
+  return head('Balance générale','Totaux et soldes de chaque compte. Contrôle : total débit = total crédit.',`<button class="btn" onclick="csvBalance()">Export CSV</button><button class="btn" onclick="window.print()">Imprimer</button>`)+
+  help('Lire la balance',`<p>La balance liste chaque compte avec le total de ses débits, de ses crédits et son solde. Si la comptabilité est juste, la <b>somme des débits égale la somme des crédits</b> : c'est le premier contrôle à faire avant une déclaration ou une clôture.</p>`)+
+  `<div class="card noprint">${sel}</div><div class="card report">${rows.length?`${D===C?'<div class="alert ok">Balance équilibrée.</div>':`<div class="alert bad">Balance déséquilibrée de ${eur(D-C)} : une écriture en brouillon n'est pas équilibrée.</div>`}<div class="tblw"><table class="tbl"><thead><tr><th>Compte</th><th>Intitulé</th><th class="n">Total débit</th><th class="n">Total crédit</th><th class="n">Solde débiteur</th><th class="n">Solde créditeur</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="2">Totaux</td><td class="n">${nf(D)}</td><td class="n">${nf(C)}</td><td class="n">${nf(SD)}</td><td class="n">${nf(SC)}</td></tr></tfoot></table></div>`:'<div class="empty">Aucun mouvement.</div>'}</div>`;
+};
+
+/* ---------- RÉEL : lettrage ---------- */
+PAGES.lettrage=function(){
+  const c=FILTRE.lc||'411';const ty=c==='411'?'client':'fournisseur';const tl=S.tiers.filter(t=>t.type===ty);const aux=FILTRE.la||(tl[0]?tl[0].id:'');const all=FILTRE.lall;
+  const lines=[];S.ecritures.forEach(e=>e.lignes.forEach((l,i)=>{if(l.c===c&&l.aux===aux&&(all||!l.let))lines.push({e,l,i})}));lines.sort((a,b)=>a.e.date.localeCompare(b.e.date));
+  return head('Lettrage','Rapprocher les factures et leurs règlements pour voir ce qui reste dû.')+
+  help('À quoi sert le lettrage ?',`<p>Lettrer, c'est relier une facture et le ou les paiements qui la soldent en leur donnant la même lettre (AA, AB…). Les lignes non lettrées d'un client sont donc les factures <b>pas encore payées</b>. Les encaissements faits depuis la page Factures sont lettrés automatiquement.</p>`)+
+  `<div class="card"><div class="row"><select style="width:auto" onchange="FILTRE.lc=this.value;FILTRE.la='';render()"><option value="411" ${c==='411'?'selected':''}>411 Clients</option><option value="401" ${c==='401'?'selected':''}>401 Fournisseurs</option></select><select style="width:auto" onchange="FILTRE.la=this.value;render()">${tl.map(t=>`<option value="${t.id}" ${t.id===aux?'selected':''}>${esc(t.code+' '+t.nom)}</option>`).join('')}</select><label class="row" style="gap:6px"><input type="checkbox" ${all?'checked':''} onchange="FILTRE.lall=this.checked;render()"> Afficher les lignes déjà lettrées</label></div></div>
+  <div class="card">${lines.length?`<div class="tblw"><table class="tbl"><thead><tr><th></th><th>Date</th><th>Pièce</th><th>Libellé</th><th class="n">Débit</th><th class="n">Crédit</th><th>Lettre</th></tr></thead><tbody>${lines.map(x=>`<tr><td>${x.l.let?'':`<input type="checkbox" class="lt" data-e="${x.e.id}" data-i="${x.i}" data-v="${x.l.d-x.l.cr}" onchange="sumLet()">`}</td><td>${fD(x.e.date)}</td><td class="mono">${esc(x.e.piece)}</td><td>${esc(x.l.l||x.e.lib)}</td><td class="n">${x.l.d?nf(x.l.d):''}</td><td class="n">${x.l.cr?nf(x.l.cr):''}</td><td>${x.l.let?`<span class="badge b-ok">${x.l.let}</span> <button class="btn sm" onclick="delettrer('${x.l.let}')">Délettrer</button>`:''}</td></tr>`).join('')}</tbody></table></div><div class="row" style="justify-content:flex-end;margin-top:10px"><span id="lsum" class="mut">Cochez des lignes dont le total fait 0.</span><button class="btn pri" id="lbtn" disabled onclick="lettrer()">Lettrer</button></div>`:'<div class="empty">Rien à lettrer pour ce tiers.</div>'}</div>`;
+};
+function sumLet(){const s=$$('.lt:checked').reduce((a,e)=>a+Number(e.dataset.v),0);const n=$$('.lt:checked').length;$('#lsum').innerHTML=n?`Sélection : ${n} ligne(s), écart ${eur(s)}`:'Cochez des lignes dont le total fait 0.';$('#lbtn').disabled=!(n>1&&s===0)}
+function lettrer(){const L=nextLet();$$('.lt:checked').forEach(el=>{const l=S.ecritures.find(e=>e.id===el.dataset.e).lignes[+el.dataset.i];l.let=L;l.dlet=today()});commit('Lettrage '+L)}
+function delettrer(L){S.ecritures.forEach(e=>e.lignes.forEach(l=>{if(l.let===L){l.let='';l.dlet=''}}));commit('Délettrage '+L)}
+
+/* ---------- RÉEL : TVA ---------- */
+PAGES.tva=function(){
+  if(S.tva.franchise)return head('TVA','')+'<div class="card"><div class="alert info">Votre entreprise est en <b>franchise en base de TVA</b> : vous ne facturez pas de TVA et n\'avez pas de déclaration à faire. Si vous dépassez les seuils, passez en « assujetti » dans les Paramètres.</div></div>';
+  const sel=periodSel();const R=tvaCalc(FILTRE.du,FILTRE.au);
+  return head('TVA','Calcul de la TVA collectée et déductible sur la période, et écriture de liquidation.')+
+  help('Comment préparer la déclaration de TVA',`<ol><li>Choisissez la période déclarée (le mois, le trimestre ou l'année selon votre régime : mensuel CA3, ou simplifié CA12 annuel avec acomptes).</li><li>Reportez, taux par taux, les <b>bases hors taxes</b> et la <b>TVA collectée</b>, puis la <b>TVA déductible</b> (biens et services d'un côté, immobilisations de l'autre) sur le formulaire de votre espace professionnel impots.gouv.fr.</li><li>Cliquez sur <b>Passer l'écriture de liquidation</b> : la TVA collectée et déductible sont soldées vers le compte 44551 « TVA à décaisser » (ou 44567 « crédit de TVA »).</li><li>Au paiement, utilisez l'assistant « Paiement de la TVA » dans la saisie.</li></ol><p>Le logiciel <b>prépare</b> les montants ; l'envoi se fait dans votre espace professionnel.</p>`)+
+  `<div class="card noprint">${sel}</div>
+  <div class="grid g2"><div class="card"><h2>TVA collectée</h2><table class="tbl"><thead><tr><th>Taux</th><th class="n">Base HT</th><th class="n">TVA</th></tr></thead><tbody>${R.coll.map(r=>`<tr><td>${r.t==null?'Taux non précisé':tx(r.t)}</td><td class="n">${r.base==null?'—':nf(r.base)}</td><td class="n">${nf(r.tva)}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">Aucune</td></tr>'}</tbody><tfoot><tr><td colspan="2">Total collectée</td><td class="n">${nf(R.tc)}</td></tr></tfoot></table></div>
+  <div class="card"><h2>TVA déductible</h2><table class="tbl"><tbody><tr><td>Sur biens et services (44566)</td><td class="n">${nf(R.dabs)}</td></tr><tr><td>Sur immobilisations (44562)</td><td class="n">${nf(R.dimmo)}</td></tr><tr><td>Crédit de TVA antérieur (44567)</td><td class="n">${nf(R.credit)}</td></tr></tbody><tfoot><tr><td>Total déductible</td><td class="n">${nf(R.td)}</td></tr></tfoot></table></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><div style="font-size:16px">${R.net>=0?`TVA nette à payer : <b>${eur(R.net)}</b>`:`Crédit de TVA : <b>${eur(-R.net)}</b>`}</div><button class="btn pri" onclick="liquiderTVA()" ${R.tc||R.td?'':'disabled'}>Passer l'écriture de liquidation au ${fD(FILTRE.au)}</button></div></div>`;
+};
+function tvaCalc(du,au){
+  const coll={};let dabs=0,dimmo=0,credit=0;
+  for(const e of S.ecritures){if(e.date<du||e.date>au||e.liq)continue;for(const l of e.lignes){const v=l.cr-l.d;if(l.c.startsWith('4457')){const k=l.tx==null?'x':l.tx;coll[k]=coll[k]||{t:l.tx==null?null:l.tx,base:0,tva:0};coll[k].tva+=v;if(l.base!=null)coll[k].base+=(v>=0?1:-1)*l.base;else coll[k].base=null}else if(l.c.startsWith('44566'))dabs-=v;else if(l.c.startsWith('44562'))dimmo-=v}}
+  for(const e of S.ecritures){if(e.date>au)continue;for(const l of e.lignes)if(l.c.startsWith('44567'))credit+=l.d-l.cr}
+  const C=Object.values(coll).sort((a,b)=>(b.t||0)-(a.t||0));const tc=C.reduce((s,r)=>s+r.tva,0);const td=dabs+dimmo+Math.max(0,credit);
+  return{coll:C,tc,dabs,dimmo,credit:Math.max(0,credit),td,net:tc-td};
+}
+function liquiderTVA(){
+  const R=tvaCalc(FILTRE.du,FILTRE.au);const deja=S.ecritures.some(e=>e.liq&&e.date>=FILTRE.du&&e.date<=FILTRE.au);if(!confirm((deja?'⚠ Une liquidation existe déjà sur cette période.\n':'')+'Passer l\'écriture de liquidation de TVA au '+fD(FILTRE.au)+' ?'))return;
+  const L=[];if(R.tc)L.push({c:'44571',l:'TVA collectée',d:R.tc>0?R.tc:0,cr:R.tc<0?-R.tc:0});if(R.dabs)L.push({c:'44566',l:'TVA déductible',d:R.dabs<0?-R.dabs:0,cr:R.dabs>0?R.dabs:0});if(R.dimmo)L.push({c:'44562',l:'TVA déductible immobilisations',d:0,cr:R.dimmo});if(R.credit)L.push({c:'44567',l:'Imputation du crédit antérieur',d:0,cr:R.credit});
+  if(R.net>0)L.push({c:'44551',l:'TVA à décaisser',d:0,cr:R.net});else if(R.net<0)L.push({c:'44567',l:'Crédit de TVA à reporter',d:-R.net,cr:0});
+  addEcr({j:'OD',date:FILTRE.au,piece:'TVA-'+FILTRE.au.slice(0,7),lib:'Liquidation TVA du '+fD(FILTRE.du)+' au '+fD(FILTRE.au),lignes:L.filter(l=>l.d||l.cr),liq:true});
+  commit('Liquidation de TVA : '+(R.net>=0?'à payer ':'crédit ')+eur(Math.abs(R.net)));toast('Écriture de liquidation créée.');
+}
+
+/* ---------- RÉEL : états ---------- */
+function etats(ex){
+  const sd=soldes(e=>e.date>=ex.debut&&e.date<=ex.fin);const g=(pre,sens)=>Object.keys(sd).filter(k=>pre.some(p=>k.startsWith(p))).reduce((a,k)=>a+(sens==='C'?sd[k].c-sd[k].d:sd[k].d-sd[k].c),0);
+  const CH=[['Achats de marchandises et variation de stock',['607','6037']],['Achats de matières et autres approvisionnements',['601','602','6031','604','605','606','608','609']],['Services extérieurs',['61','62']],['Impôts et taxes',['63']],['Salaires et traitements',['641','642','643','644','648']],['Charges sociales',['645','646','647']],['Autres charges de gestion',['65']],['Charges financières',['66']],['Charges exceptionnelles',['67']],['Dotations aux amortissements et provisions',['68']],['Impôt sur les bénéfices',['69']]];
+  const PR=[['Ventes de marchandises',['707','7097']],['Production vendue (biens et services)',['701','702','703','704','705','706','708','7091','7092','7094','7095','7096','7098']],['Production stockée et immobilisée',['71','72']],['Subventions d\'exploitation',['74']],['Autres produits de gestion',['75']],['Produits financiers',['76']],['Produits exceptionnels',['77']],['Reprises sur amortissements et provisions',['78']]];
+  const ch=CH.map(([l,p])=>[l,g(p,'D')]),pr=PR.map(([l,p])=>[l,g(p,'C')]);const tch=g(['6'],'D'),tpr=g(['7'],'C');const res=tpr-tch;
+  const acc=Object.keys(sd);const solde=k=>sd[k].d-sd[k].c;
+  const immoB=acc.filter(k=>/^2[0-7]/.test(k)).reduce((a,k)=>a+solde(k),0),amort=-acc.filter(k=>/^2[89]/.test(k)).reduce((a,k)=>a+solde(k),0);
+  const stocks=acc.filter(k=>/^3/.test(k)).reduce((a,k)=>a+solde(k),0);
+  const t4=acc.filter(k=>/^4/.test(k));const creances=t4.filter(k=>solde(k)>0).reduce((a,k)=>a+solde(k),0),dettes4=-t4.filter(k=>solde(k)<0).reduce((a,k)=>a+solde(k),0);
+  const t5=acc.filter(k=>/^5/.test(k));const dispo=t5.filter(k=>solde(k)>0).reduce((a,k)=>a+solde(k),0),concours=-t5.filter(k=>solde(k)<0).reduce((a,k)=>a+solde(k),0);
+  const cap=-acc.filter(k=>/^1[0-4]/.test(k)).reduce((a,k)=>a+solde(k),0),prov=-acc.filter(k=>/^15/.test(k)).reduce((a,k)=>a+solde(k),0),emp=-acc.filter(k=>/^1[6-8]/.test(k)).reduce((a,k)=>a+solde(k),0);
+  const actif=immoB-amort+stocks+creances+dispo,passif=cap+res+prov+emp+dettes4+concours;
+  return{ch,pr,tch,tpr,res,immoB,amort,stocks,creances,dispo,cap,prov,emp,dettes4,concours,actif,passif};
+}
+PAGES.etats=function(){
+  const E=etats(exo());const row=(l,v,b)=>`<tr${b?' class="grp"':''}><td>${l}</td><td class="n">${nf(v)}</td></tr>`;
+  return head('Bilan & compte de résultat','États de synthèse simplifiés de l\'exercice en cours (provisoires tant que l\'exercice n\'est pas clôturé).',`<button class="btn" onclick="window.print()">Imprimer</button>`)+
+  help('Comprendre ces documents',`<ul><li>Le <b>compte de résultat</b> compare ce que l'entreprise a gagné (produits, classe 7) et dépensé (charges, classe 6) sur l'exercice. La différence est le <b>résultat</b> : bénéfice ou perte.</li><li>Le <b>bilan</b> est une photo du patrimoine à la date de fin : ce que l'entreprise possède (actif) et comment c'est financé (passif). Le total de l'actif est toujours égal au total du passif.</li><li>Ces états servent de base à la liasse fiscale (2031 ou 2033 pour les BIC, 2035 pour les BNC), qui se dépose en ligne via un partenaire EDI ou un expert-comptable.</li></ul>`)+
+  `<div class="grid g2"><div class="card report"><h2>Compte de résultat</h2><table class="tbl"><tbody>${row('Produits d\'exploitation et autres',E.tpr,1)}${E.pr.filter(x=>x[1]).map(x=>row(x[0],x[1])).join('')}${row('Charges',E.tch,1)}${E.ch.filter(x=>x[1]).map(x=>row(x[0],x[1])).join('')}</tbody><tfoot><tr><td>${E.res>=0?'Bénéfice':'Perte'}</td><td class="n ${E.res>=0?'pos':'neg'}">${nf(E.res)}</td></tr></tfoot></table></div>
+  <div class="card report"><h2>Bilan au ${fD(exo().fin)}</h2><table class="tbl"><tbody><tr class="grp"><td>ACTIF</td><td></td></tr>${row('Immobilisations brutes',E.immoB)}${row('− Amortissements',-E.amort)}${row('Stocks',E.stocks)}${row('Créances (clients, TVA, autres)',E.creances)}${row('Disponibilités',E.dispo)}<tr class="grp"><td>Total actif</td><td class="n">${nf(E.actif)}</td></tr>
+  <tr class="grp"><td>PASSIF</td><td></td></tr>${row('Capital, compte de l\'exploitant, réserves',E.cap)}${row('Résultat de l\'exercice',E.res)}${E.prov?row('Provisions',E.prov):''}${row('Emprunts',E.emp)}${row('Dettes (fournisseurs, fiscales, sociales)',E.dettes4)}${E.concours?row('Concours bancaires',E.concours):''}<tr class="grp"><td>Total passif</td><td class="n">${nf(E.passif)}</td></tr></tbody></table>${E.actif===E.passif?'<div class="alert ok" style="margin-top:10px">Bilan équilibré.</div>':`<div class="alert bad" style="margin-top:10px">Écart ${eur(E.actif-E.passif)} : vérifiez la balance.</div>`}</div></div>`;
+};
+
+/* ---------- RÉEL : validation & clôture ---------- */
+PAGES.cloture=function(){
+  const nv=S.ecritures.filter(e=>!e.valid),nvEx=nv.filter(e=>inEx(e.date)),bad=nv.filter(e=>!eqOK(e));const V=verifChaine();
+  return head('Validation & clôture','Rendre les écritures définitives, contrôler leur intégrité et clôturer l\'exercice.')+
+  help('Pourquoi valider ?',`<p>La loi impose que les écritures soient <b>définitives et inaltérables</b> une fois validées, et numérotées de façon continue. Ici, chaque écriture validée reçoit un numéro d'ordre et une <b>empreinte SHA-256 chaînée</b> à la précédente : toute modification ultérieure est détectée par le contrôle d'intégrité. Pour corriger une écriture validée, on passe une <b>contre-passation</b> (écriture inverse) puis la bonne écriture.</p><p>La <b>clôture</b> fige l'exercice, calcule le résultat et crée les <b>à-nouveaux</b> (soldes des comptes de bilan reportés au 1er jour de l'exercice suivant).</p>`)+
+  `<div class="grid g2"><div class="card"><h2>1. Valider les écritures</h2><p>${nv.length} écriture(s) en brouillon${bad.length?`, dont <b class="neg">${bad.length} déséquilibrée(s)</b>`:''}.</p><div class="row"><label class="mut">Valider tout jusqu'au</label><input type="date" id="vd" style="width:auto" value="${today()<exo().fin?today():exo().fin}"><button class="btn pri" onclick="doValider()" ${nv.length?'':'disabled'}>Valider</button></div></div>
+  <div class="card"><h2>2. Contrôle d'intégrité</h2>${V.errs.length?`<div class="alert bad">${V.errs.map(esc).join('<br>')}</div>`:`<div class="alert ok">${V.n} écriture(s) validée(s), chaîne d'empreintes intacte.</div>`}<p class="hash">Dernière empreinte : ${S.lastHash}</p></div></div>
+  <div class="card"><h2>3. Clôturer l'exercice du ${fD(exo().debut)} au ${fD(exo().fin)}</h2>${nvEx.length?`<div class="alert warn">${nvEx.length} écriture(s) de l'exercice ne sont pas validées : validez-les d'abord.</div>`:''}<p>Résultat de l'exercice : <b>${eur(etats(exo()).res)}</b>. La clôture est <b>définitive</b> : plus aucune écriture ne pourra être datée dans cet exercice. Faites une sauvegarde et exportez le FEC avant.</p><button class="btn pri" onclick="cloturer()" ${nvEx.length||!S.ecritures.some(e=>inEx(e.date))?'disabled':''}>Clôturer l'exercice</button></div>
+  ${S.clotures.length?`<div class="card"><h2>Exercices clôturés</h2><table class="tbl"><thead><tr><th>Exercice</th><th>Clôturé le</th><th class="n">Résultat</th><th>Empreinte finale</th><th></th></tr></thead><tbody>${S.clotures.map(c=>`<tr><td>${fD(c.debut)} → ${fD(c.fin)}</td><td>${fD(c.date)}</td><td class="n">${eur(c.res)}</td><td class="hash">${c.hash.slice(0,24)}…</td><td><button class="btn sm" onclick="exportFEC('${c.debut}','${c.fin}')">FEC</button></td></tr>`).join('')}</tbody></table></div>`:''}`;
+};
+function doValider(){const d=val('vd');if(!confirm('Valider définitivement toutes les écritures en brouillon datées jusqu\'au '+fD(d)+' ? Elles ne pourront plus être modifiées ni supprimées.'))return;const r=validerJusqua(d);if(r.err)return toast(r.err);commit(r.n+' écriture(s) validée(s) jusqu\'au '+fD(d));toast(r.n+' écriture(s) validée(s).')}
+function cloturer(){
+  const ex=exo();if(S.ecritures.some(e=>!e.valid&&inEx(e.date)))return toast('Validez toutes les écritures de l\'exercice.');
+  if(!confirm('Clôturer définitivement l\'exercice '+fD(ex.debut)+' – '+fD(ex.fin)+' ? Cette action est irréversible.'))return;
+  const E=etats(ex);const sd={};for(const e of S.ecritures)if(e.date<=ex.fin)for(const l of e.lignes){if(!/^[1-5]/.test(l.c))continue;const k=l.c+'|'+(l.aux||'');sd[k]=(sd[k]||0)+l.d-l.cr}
+  const nd=addDays(ex.fin,1);const nf2=addDays(isoD(new Date(+nd.slice(0,4)+1,+nd.slice(5,7)-1,+nd.slice(8,10),12)),-1);
+  const L=Object.entries(sd).filter(([,v])=>v).sort().map(([k,v])=>{const[c,aux]=k.split('|');return{c,aux:aux||undefined,l:'Report à nouveau',d:v>0?v:0,cr:v<0?-v:0}});
+  if(E.res)L.push({c:E.res>0?'120':'129',l:'Résultat de l\'exercice à affecter',d:E.res<0?-E.res:0,cr:E.res>0?E.res:0});
+  S.clotures.push({debut:ex.debut,fin:ex.fin,date:today(),res:E.res,hash:S.lastHash});
+  S.exercice={debut:nd,fin:nf2};
+  if(L.length)addEcr({j:'AN',date:nd,piece:'AN-'+nd.slice(0,4),lib:'À-nouveaux de l\'exercice '+ex.fin.slice(0,4),lignes:L});
+  FILTRE.du=nd;FILTRE.au=nf2;
+  commit('Clôture de l\'exercice '+fD(ex.debut)+' – '+fD(ex.fin)+' · résultat '+eur(E.res));toast('Exercice clôturé. Les à-nouveaux sont créés.');
+}
+
+/* ---------- RÉEL : FEC ---------- */
+PAGES.fec=function(){
+  const exs=[...S.clotures.map(c=>({debut:c.debut,fin:c.fin,clos:1})),{...exo(),clos:0}];
+  return head('Fichier des écritures comptables (FEC)','Le fichier à remettre à l\'administration fiscale en cas de contrôle.')+
+  help('Ce qu\'est le FEC',`<p>Toute entreprise qui tient sa comptabilité sur informatique doit pouvoir remettre, en cas de contrôle fiscal, la copie de ses écritures au format défini par l'article A47 A-1 du livre des procédures fiscales : un fichier texte à plat, une ligne d'en-tête, des champs séparés par un caractère unique (ici la barre verticale « | »), des dates au format AAAAMMJJ, nommé <span class="mono">SIRENFECAAAAMMJJ.txt</span> (date de clôture).</p><p>Le fichier généré ici contient les 18 colonnes réglementaires (JournalCode, JournalLib, EcritureNum, EcritureDate, CompteNum, CompteLib, CompAuxNum, CompAuxLib, PieceRef, PieceDate, EcritureLib, Debit, Credit, EcritureLet, DateLet, ValidDate, Montantdevise, Idevise). Seules les écritures <b>validées</b> y figurent. Vous pouvez le tester gratuitement avec l'outil « Test Compta Demat » de la DGFiP.</p>`)+
+  `<div class="card">${S.company.siren?'':'<div class="alert warn">Renseignez votre SIREN dans les Paramètres : il sert à nommer le fichier.</div>'}<table class="tbl"><thead><tr><th>Exercice</th><th>État</th><th class="n">Écritures validées</th><th class="n">Non validées</th><th></th></tr></thead><tbody>${exs.map(x=>{const n=S.ecritures.filter(e=>e.valid&&e.date>=x.debut&&e.date<=x.fin).length,b=S.ecritures.filter(e=>!e.valid&&e.date>=x.debut&&e.date<=x.fin).length;return`<tr><td>${fD(x.debut)} → ${fD(x.fin)}</td><td>${x.clos?'<span class="badge b-ok">Clôturé</span>':'<span class="badge b-pri">En cours</span>'}</td><td class="n">${n}</td><td class="n">${b?`<span class="neg">${b}</span>`:0}</td><td class="r"><button class="btn sm pri" onclick="exportFEC('${x.debut}','${x.fin}')" ${n?'':'disabled'}>Télécharger le FEC</button></td></tr>`}).join('')}</tbody></table></div>`;
+};
+function fecData(du,au){
+  const list=S.ecritures.filter(e=>e.valid&&e.date>=du&&e.date<=au).sort((a,b)=>a.valid.n-b.valid.n);
+  const H=['JournalCode','JournalLib','EcritureNum','EcritureDate','CompteNum','CompteLib','CompAuxNum','CompAuxLib','PieceRef','PieceDate','EcritureLib','Debit','Credit','EcritureLet','DateLet','ValidDate','Montantdevise','Idevise'];
+  const cl=s=>String(s??'').replace(/[|\r\n\t]/g,' ').trim();const dd=s=>s?s.replace(/-/g,''):'';const am=c=>(c/100).toFixed(2).replace('.',',');
+  const rows=[H.join('|')];
+  for(const e of list)for(const l of e.lignes){const t=l.aux?tiersById(l.aux):null;rows.push([e.j,JOURNAUX[e.j],e.valid.n,dd(e.date),l.c,acctLib(l.c),t?t.code:'',t?t.nom:'',e.piece||String(e.valid.n),dd(e.date),l.l||e.lib,am(l.d),am(l.cr),l.let||'',dd(l.dlet),dd(e.valid.date),'',''].map(cl).join('|'))}
+  return{txt:rows.join('\r\n')+'\r\n',n:list.length};
+}
+function exportFEC(du,au){if(!S.company.siren)return toast('Renseignez le SIREN dans les Paramètres.');const r=fecData(du,au);if(!r.n)return toast('Aucune écriture validée sur cet exercice.');dl(S.company.siren+'FEC'+au.replace(/-/g,'')+'.txt',r.txt,'text/plain;charset=utf-8');log('Export FEC '+fD(du)+' – '+fD(au)+' ('+r.n+' écritures)');persist()}
+
+/* ---------- Exports ---------- */
+function dl(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csv(rows){return'﻿'+rows.map(r=>r.map(v=>{const s=String(v??'');return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
+function csvRecettes(y){dl('livre-des-recettes-'+y+'.csv',csv([['Date encaissement','Facture','Client','Nature','Catégorie','Mode de règlement','Montant encaissé','Dont HT'],...S.recettes.filter(r=>r.date.startsWith(y)).sort((a,b)=>a.date.localeCompare(b.date)).map(r=>[fD(r.date),r.fac,r.client,r.nature,catLib(r.cat),r.mode,nf(r.m),nf(r.ht)])]),'text/csv')}
+function csvAchats(y){dl('registre-des-achats-'+y+'.csv',csv([['Date','Fournisseur','Nature','Pièce','Mode de paiement','Montant'],...S.achats.filter(r=>r.date.startsWith(y)).sort((a,b)=>a.date.localeCompare(b.date)).map(r=>[fD(r.date),r.four,r.nature,r.piece,r.mode,nf(r.m)])]),'text/csv')}
+function csvGL(){const rows=[['Compte','Intitulé','Date','Journal','Pièce','Libellé','Débit','Crédit','Lettre']];S.ecritures.filter(inP).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>e.lignes.forEach(l=>rows.push([l.c,acctLib(l.c),fD(e.date),e.j,e.piece,l.l||e.lib,nf(l.d),nf(l.cr),l.let||''])));rows.splice(1,rows.length,...rows.slice(1).sort((a,b)=>a[0].localeCompare(b[0])));dl('grand-livre.csv',csv(rows),'text/csv')}
+function csvBalance(){dl('balance.csv',csv([['Compte','Intitulé','Total débit','Total crédit','Solde débiteur','Solde créditeur'],...balanceData(inP).map(r=>[r.c,r.lib,nf(r.d),nf(r.cr),r.s>0?nf(r.s):'',r.s<0?nf(-r.s):''])]),'text/csv')}
+function exportJSON(){S.lastExport=new Date().toISOString();log('Sauvegarde exportée');persist();dl('jmb-compta-'+(S.company.siren||'dossier')+'-'+today()+'.json',JSON.stringify(S,null,1),'application/json');render()}
+function importJSON(file){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='jmb-compta')throw 0;if(S&&!confirm('Remplacer le dossier actuel par cette sauvegarde ? (Pensez à exporter le dossier actuel avant.)'))return;S=o;log('Sauvegarde importée ('+file.name+')');persist();closeM();location.hash='#dash';render();toast('Sauvegarde chargée.')}catch(e){toast('Ce fichier n\'est pas une sauvegarde JMB Compta valide.')}};r.readAsText(file)}
+
+/* ---------- Sauvegarde ---------- */
+PAGES.sauvegarde=function(){
+  return head('Sauvegarde','Vos données vous appartiennent et restent sur votre ordinateur.')+
+  help('Où sont mes données ?',`<p>JMB Compta n'envoie rien sur internet : tout est enregistré dans votre navigateur, sur cet ordinateur. Conséquence : si vous videz les données du navigateur ou changez d'ordinateur, il faut une <b>sauvegarde</b>. Téléchargez-en une chaque semaine et gardez-la en lieu sûr (clé USB, cloud personnel). Pour changer d'ordinateur : exportez ici, puis importez le fichier sur l'autre poste.</p><p>Les documents comptables doivent être conservés <b>10 ans</b> (Code de commerce).</p>`,true)+
+  `<div class="grid g2"><div class="card"><h2>Exporter</h2><p>${S.lastExport?'Dernière sauvegarde : '+fD(S.lastExport.slice(0,10)):'Aucune sauvegarde pour l\'instant.'}</p><button class="btn pri" onclick="exportJSON()">Télécharger une sauvegarde complète (.json)</button></div>
+  <div class="card"><h2>Importer</h2><p>Restaurer un dossier à partir d'un fichier de sauvegarde.</p><input type="file" accept=".json,application/json" onchange="if(this.files[0])importJSON(this.files[0])"></div></div>
+  <div class="card"><h2>Zone sensible</h2><p class="mut">Effacer toutes les données de ce navigateur pour repartir de zéro (après avoir exporté une sauvegarde).</p><button class="btn bad" onclick="resetAll()">Effacer le dossier</button></div>`;
+};
+function resetAll(){const t=prompt('Pour effacer définitivement toutes les données de ce navigateur, tapez EFFACER :');if(t!=='EFFACER')return;localStorage.removeItem(KEY);S=null;location.hash='';render()}
+
+/* ---------- Piste d'audit ---------- */
+PAGES.journal=function(){const l=S.audit.slice().reverse().slice(0,500);return head('Piste d\'audit','Historique horodaté des actions réalisées dans le dossier.')+`<div class="card">${l.length?`<table class="tbl"><thead><tr><th>Date et heure</th><th>Action</th></tr></thead><tbody>${l.map(a=>`<tr><td style="white-space:nowrap">${new Date(a.t).toLocaleString('fr-FR')}</td><td>${esc(a.a)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucune action.</div>'}</div>`};
+
+/* ---------- Paramètres ---------- */
+PAGES.parametres=function(){
+  const C=S.company,M=S.micro;const hasData=S.factures.some(f=>f.statut!=='brouillon')||S.recettes.length||S.ecritures.length;
+  return head('Paramètres','Informations de l\'entreprise et options fiscales.',`<button class="btn pri" onclick="saveParams()">Enregistrer</button>`)+
+  `<div class="card"><h2>Entreprise</h2><div class="fg"><div class="wide"><label class="f">Nom ou dénomination</label><input id="pn" value="${esc(C.nom)}"></div><div><label class="f">Forme</label><select id="pf">${['EI','EURL','SASU','SARL','SAS','Autre'].map(x=>`<option ${x===C.forme?'selected':''}>${x}</option>`).join('')}</select></div><div><label class="f">SIREN</label><input id="ps" value="${esc(C.siren)}" inputmode="numeric"></div><div class="wide"><label class="f">Adresse</label><input id="pa" value="${esc(C.adresse)}"></div><div><label class="f">Code postal</label><input id="pcp" value="${esc(C.cp)}"></div><div><label class="f">Ville</label><input id="pv" value="${esc(C.ville)}"></div><div><label class="f">E-mail</label><input id="pe" value="${esc(C.email)}"></div><div><label class="f">Téléphone</label><input id="pt" value="${esc(C.tel)}"></div><div><label class="f">RCS / RNE (facultatif)</label><input id="pr" value="${esc(C.rcs)}" placeholder="ex. RCS Lyon 123 456 789"></div><div><label class="f">N° TVA intracommunautaire</label><input id="pti" value="${esc(C.tvaIntra)}"></div></div></div>
+  <div class="card"><h2>Régime</h2>${hasData?'<div class="alert warn">Le dossier contient déjà des données : changer de régime ne convertit pas l\'historique. Démarrez plutôt un nouveau dossier pour un nouveau régime.</div>':''}
+  <div class="choice"><label><input type="radio" name="reg" value="micro" ${isMicro()?'checked':''}> <b>Micro-entreprise</b><small>Livre des recettes, registre des achats, déclarations URSSAF.</small></label><label><input type="radio" name="reg" value="reel" ${!isMicro()?'checked':''}> <b>Régime réel (TPE)</b><small>Comptabilité en partie double, TVA, bilan, FEC.</small></label></div>
+  <div class="fg" style="margin-top:14px"><div><label class="f">Début d'exercice</label><input type="date" id="pxd" value="${exo().debut}" ${S.clotures.length?'disabled':''}></div><div><label class="f">Fin d'exercice</label><input type="date" id="pxf" value="${exo().fin}" ${S.clotures.length?'disabled':''}></div>
+  <div><label class="f">TVA</label><select id="ptv"><option value="1" ${S.tva.franchise?'selected':''}>Franchise en base (pas de TVA)</option><option value="0" ${!S.tva.franchise?'selected':''}>Assujetti à la TVA</option></select></div><div><label class="f">Option TVA sur les débits</label><select id="pdb"><option value="0">Non</option><option value="1" ${S.tva.debits?'selected':''}>Oui</option></select></div></div></div>
+  <div class="card"><h2>Micro-entreprise</h2><div class="fg"><div class="wide"><label class="f">Activité principale</label><select id="pma">${Object.keys(MICRO).map(k=>`<option value="${k}" ${k===M.activite?'selected':''}>${MICRO[k].lib} – ${tx(MICRO[k].taux)}</option>`).join('')}</select></div>
+  <div><label class="f">Vous êtes</label><select id="pcfp"><option value="commercant" ${M.cfp==='commercant'?'selected':''}>Commerçant (CFP 0,1 %)</option><option value="artisan" ${M.cfp==='artisan'?'selected':''}>Artisan (CFP 0,3 %)</option><option value="liberal" ${M.cfp==='liberal'?'selected':''}>Libéral (CFP 0,2 %)</option></select></div>
+  <div><label class="f">Déclaration URSSAF</label><select id="pper"><option value="trim" ${M.periodicite==='trim'?'selected':''}>Trimestrielle</option><option value="mois" ${M.periodicite==='mois'?'selected':''}>Mensuelle</option></select></div>
+  <div><label class="f">Versement libératoire de l'impôt</label><select id="pvl"><option value="0">Non</option><option value="1" ${M.vl?'selected':''}>Oui</option></select></div>
+  <div><label class="f">Fin de l'ACRE (si bénéficiaire)</label><input type="date" id="pacf" value="${M.acreFin||''}"></div>
+  ${Object.keys(MICRO).map(k=>`<div><label class="f">Taux ACRE ${MICRO[k].court} (%)</label><input id="pac_${k}" value="${esc(M.acre[k])}" placeholder="taux indiqué par l'URSSAF"></div>`).join('')}</div><p class="mut">Le taux réduit ACRE dépend de votre date de création : reprenez celui indiqué sur votre espace URSSAF.</p></div>
+  <div class="card"><h2>Factures</h2><div class="fg"><div class="wide"><label class="f">Conditions de paiement par défaut</label><input id="pcd" value="${esc(S.facture.conditions)}"></div><div><label class="f">Délai par défaut (jours)</label><input id="pdl" value="${S.facture.delai}" inputmode="numeric"></div><div class="wide"><label class="f">IBAN affiché sur les factures (facultatif)</label><input id="pib" value="${esc(S.facture.iban)}"></div></div></div>`;
+};
+function saveParams(){
+  const C=S.company;const siren=val('ps').replace(/\s/g,'');if(siren&&!/^\d{9}$/.test(siren))return toast('Le SIREN doit compter 9 chiffres.');
+  Object.assign(C,{nom:val('pn'),forme:val('pf'),siren,adresse:val('pa'),cp:val('pcp'),ville:val('pv'),email:val('pe'),tel:val('pt'),rcs:val('pr'),tvaIntra:val('pti')});
+  const reg=($('input[name=reg]:checked')||{}).value;if(reg&&reg!==S.regime){if(!confirm('Changer de régime ?'))return;S.regime=reg}
+  if(!S.clotures.length){const d=val('pxd'),f=val('pxf');if(!d||!f||f<=d)return toast('Dates d\'exercice invalides.');S.exercice={debut:d,fin:f}}
+  S.tva.franchise=val('ptv')==='1';S.tva.debits=val('pdb')==='1';
+  Object.assign(S.micro,{activite:val('pma'),cfp:val('pcfp'),periodicite:val('pper'),vl:val('pvl')==='1',acreFin:val('pacf')});Object.keys(MICRO).forEach(k=>S.micro.acre[k]=val('pac_'+k));
+  Object.assign(S.facture,{conditions:val('pcd'),delai:parseInt(val('pdl'))||30,iban:val('pib')});
+  commit('Paramètres modifiés');toast('Paramètres enregistrés.');
+}
+
+/* ---------- Guide ---------- */
+PAGES.guide=function(){return head('Guide & aide','Tout ce qu\'il faut savoir pour tenir sa comptabilité avec JMB Compta.',`<button class="btn" onclick="window.print()">Imprimer le guide</button>`)+`<div class="card guide">
+<h2>1. Bien démarrer</h2><ol><li>Renseignez votre entreprise dans <a href="#parametres">Paramètres</a> (nom, SIREN, adresse, régime, TVA).</li><li>Créez vos <a href="#tiers">clients et fournisseurs</a>.</li><li>Faites vos <a href="#factures">factures</a> et enregistrez les paiements reçus.</li><li>${isMicro()?'Déclarez chaque période sur le site de l\'URSSAF à l\'aide de la page <a href="#urssaf">Déclaration URSSAF</a>.':'Saisissez vos achats, frais et mouvements de banque, puis validez et clôturez.'}</li><li><a href="#sauvegarde">Sauvegardez</a> chaque semaine.</li></ol>
+<h2>2. Micro-entreprise</h2>
+<h3>Vos obligations comptables</h3><ul><li><b>Livre des recettes</b> (tous) : chronologique, avec date d'encaissement, référence de la facture, client, nature, montant et mode de règlement.</li><li><b>Registre des achats</b> (ventes de marchandises, denrées, hébergement) : date, fournisseur, nature, montant, mode de paiement, pièce justificative.</li><li>Conserver les factures et justificatifs.</li></ul>
+<h3>Cotisations sociales 2026</h3><table class="tbl" style="max-width:640px"><thead><tr><th>Activité</th><th class="n">Taux</th><th class="n">Versement libératoire</th><th class="n">Abattement fiscal</th></tr></thead><tbody>${Object.values(MICRO).map(m=>`<tr><td>${m.lib}</td><td class="n">${tx(m.taux)}</td><td class="n">${tx(m.vl)}</td><td class="n">${m.abat} %</td></tr>`).join('')}</tbody></table><p>S'y ajoute la contribution à la formation professionnelle (CFP) : 0,1 % pour les commerçants, 0,3 % pour les artisans, 0,2 % pour les libéraux. Les cotisations se calculent sur le <b>chiffre d'affaires encaissé hors taxes</b> : sans CA, pas de cotisations, mais la déclaration (à 0 €) reste obligatoire.</p>
+<h3>Seuils</h3><ul><li><b>Plafonds du régime micro (2026-2028)</b> : 203 100 € de CA pour les ventes de marchandises et l'hébergement, 83 600 € pour les prestations de services. On ne sort du régime qu'après deux années civiles consécutives de dépassement.</li><li><b>Franchise en base de TVA (2026)</b> : 85 000 € (seuil majoré 93 500 €) pour les ventes, 37 500 € (seuil majoré 41 250 €) pour les services. Au-delà du seuil majoré, la TVA est due immédiatement ; entre les deux seuils, elle est due à partir du 1er janvier suivant.</li></ul>
+<h3>Facture en franchise</h3><p>La mention « <b>TVA non applicable, art. 293 B du CGI</b> » est obligatoire ; JMB Compta l'ajoute automatiquement.</p>
+<h2>3. Régime réel (TPE)</h2>
+<h3>La partie double</h3><p>Chaque écriture répartit un même montant entre des débits et des crédits égaux. Les comptes suivent le Plan comptable général : classe 1 capitaux, 2 immobilisations, 3 stocks, 4 tiers (401 fournisseurs, 411 clients, 445 TVA), 5 trésorerie (512 banque, 530 caisse), 6 charges, 7 produits.</p>
+<div class="ex"><b>Exemple – facture de vente de 1 000 € HT avec TVA 20 %</b><br><span class="mono">Débit 411 Clients 1 200,00 / Crédit 706 Prestations 1 000,00 / Crédit 44571 TVA collectée 200,00</span><br><b>Puis le paiement</b><br><span class="mono">Débit 512 Banque 1 200,00 / Crédit 411 Clients 1 200,00</span></div>
+<h3>Journaux</h3><p>AC achats, VE ventes, BQ banque, CA caisse, OD opérations diverses, AN à-nouveaux.</p>
+<h3>Le cycle de l'exercice</h3><ol><li>Saisir au fil de l'eau (factures, achats, banque).</li><li>Rapprocher le compte 512 avec le relevé bancaire et lettrer les clients/fournisseurs.</li><li>Déclarer la TVA (page TVA) et passer l'écriture de liquidation.</li><li>Valider les écritures : elles deviennent définitives (numéro + empreinte).</li><li>En fin d'année : inventaire, amortissements (compte 681 / 28x), contrôle de la balance, bilan et compte de résultat.</li><li>Clôturer, exporter le FEC, faire établir et déposer la liasse fiscale.</li></ol>
+<h3>Inaltérabilité</h3><p>Une écriture validée ne peut plus être modifiée ni supprimée. Les écritures validées sont numérotées sans interruption et chaînées par une empreinte SHA-256 : le contrôle d'intégrité signale toute altération. Les corrections passent par une contre-passation.</p>
+<h3>FEC</h3><p>Le fichier des écritures comptables (article A47 A-1 du LPF) est produit depuis la page <a href="#fec">Export FEC</a>, nommé SIRENFECAAAAMMJJ.txt.</p>
+<h2>4. Facturation</h2><ul><li>Numérotation chronologique et continue, sans trou.</li><li>Mentions : identité du vendeur (avec « EI » pour un entrepreneur individuel) et SIREN, client, date, numéro, désignation, quantités, prix HT, taux et montant de TVA, total, date d'échéance, pénalités de retard et indemnité forfaitaire de 40 € pour les clients professionnels.</li><li>Une facture émise ne se modifie pas : on fait un avoir.</li><li>Facturation électronique : réception obligatoire pour toutes les entreprises depuis le 1er septembre 2026, émission via une plateforme agréée pour les TPE et micro-entreprises à partir du 1er septembre 2027. JMB Compta produit des factures PDF ; à partir de cette date, il faudra transmettre vos factures B2B par une plateforme agréée.</li></ul>
+<h2>5. Ce que JMB Compta ne fait pas</h2><ul><li>Il <b>ne télétransmet pas</b> les déclarations (URSSAF, TVA, liasse fiscale) : il calcule les montants à reporter. L'envoi se fait sur autoentrepreneur.urssaf.fr, impots.gouv.fr ou via un partenaire EDI.</li><li>Il ne gère ni la paie, ni les immobilisations avec plan d'amortissement automatique, ni la synchronisation bancaire.</li><li>Les taux et seuils sont ceux connus en décembre 2026 ; vérifiez-les chaque année sur les sites officiels. En cas de doute, faites-vous accompagner par un expert-comptable.</li></ul>
+<h2>6. Sources officielles</h2><ul><li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36018" target="_blank" rel="noopener">Registres obligatoires du micro-entrepreneur – Service-Public</a></li><li><a href="https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprises-quel-est-le-montant-de-vos-cotisations-sociales" target="_blank" rel="noopener">Cotisations sociales des micro-entreprises – economie.gouv.fr</a></li><li><a href="https://www.economie.gouv.fr/entreprises/gerer-sa-micro-entreprise/micro-entreprise-que-se-passe-t-il-quand-le-seuil-de-chiffre" target="_blank" rel="noopener">Seuils de chiffre d'affaires – economie.gouv.fr</a></li><li><a href="https://bofip.impots.gouv.fr/bofip/9028-PGP.html/identifiant=BOI-CF-IOR-60-40-20-20170607" target="_blank" rel="noopener">Format du FEC – BOFiP</a></li><li><a href="https://www.economie.gouv.fr/tout-savoir-sur-la-facturation-%C3%A9lectronique-pour-les-entreprises" target="_blank" rel="noopener">Facturation électronique – economie.gouv.fr</a></li></ul>
+<p class="mut">JMB Compta ${VERSION} · © 2026 JMB. Outil d'aide à la tenue comptable : il ne remplace pas le conseil d'un expert-comptable.</p></div>`};
+
+/* ============================================================
+   Démarrage / démo
+   ============================================================ */
+function onboarding(){
+  modal(`<div class="steps"><span class="on"></span><span></span></div><h2>Bienvenue dans JMB Compta</h2><p class="mut">Créez votre dossier en une minute. Vos données restent sur cet ordinateur.</p>
+  <div class="fg"><div class="wide"><label class="f">Nom de l'entreprise</label><input id="on" placeholder="ex. Atelier Martin"></div><div><label class="f">SIREN (9 chiffres)</label><input id="os" inputmode="numeric"></div><div><label class="f">Forme</label><select id="of"><option>EI</option><option>EURL</option><option>SASU</option><option>SARL</option><option>SAS</option></select></div></div>
+  <h3>Votre régime</h3><div class="choice"><label><input type="radio" name="oreg" value="micro" checked onchange="$('#omic').hidden=false"> <b>Micro-entreprise</b><small>Auto-entrepreneur : livre des recettes, URSSAF, seuils.</small></label><label><input type="radio" name="oreg" value="reel" onchange="$('#omic').hidden=true"> <b>Régime réel (TPE)</b><small>Partie double, TVA, bilan, clôture, FEC.</small></label></div>
+  <div id="omic" class="fg" style="margin-top:12px"><div class="wide"><label class="f">Activité</label><select id="oa">${Object.keys(MICRO).map(k=>`<option value="${k}" ${k==='bic'?'selected':''}>${MICRO[k].lib}</option>`).join('')}</select></div></div>
+  <div class="fg" style="margin-top:12px"><div><label class="f">TVA</label><select id="otv"><option value="1">Franchise en base (pas de TVA)</option><option value="0">Assujetti à la TVA</option></select></div><div><label class="f">Début de l'exercice</label><input type="date" id="od" value="${new Date().getFullYear()}-01-01"></div></div>
+  <div class="foot" style="justify-content:space-between"><div class="row"><button class="btn sm" onclick="demo('micro')">Essayer avec une démo micro</button><button class="btn sm" onclick="demo('reel')">Démo TPE au réel</button><label class="btn sm" style="cursor:pointer">Importer une sauvegarde<input type="file" accept=".json" hidden onchange="if(this.files[0])importJSON(this.files[0])"></label></div><button class="btn pri" onclick="createDossier()">Créer mon dossier</button></div>`);
+  $('#modal .modal-bg').onclick=null;
+}
+function createDossier(){
+  const nom=val('on'),siren=val('os').replace(/\s/g,'');if(!nom)return toast('Indiquez le nom de l\'entreprise.');if(siren&&!/^\d{9}$/.test(siren))return toast('Le SIREN doit compter 9 chiffres.');
+  S=blank();S.company.nom=nom;S.company.siren=siren;S.company.forme=val('of');S.regime=$('input[name=oreg]:checked').value;S.micro.activite=val('oa');S.micro.cfp=val('oa')==='vente'||val('oa')==='bic'?'commercant':'liberal';S.tva.franchise=val('otv')==='1';
+  const d=val('od')||S.exercice.debut;S.exercice={debut:d,fin:addDays(isoD(new Date(+d.slice(0,4)+1,+d.slice(5,7)-1,+d.slice(8,10))),-1)};
+  log('Création du dossier '+nom);persist();closeM();location.hash='#parametres';PAGE='parametres';render();toast('Dossier créé : complétez l\'adresse puis créez vos clients.');
+}
+function demo(reg){
+  S=blank();const y=new Date().getFullYear();S.regime=reg;
+  Object.assign(S.company,{nom:reg==='micro'?'Atelier Démo':'Démo Services SARL',forme:reg==='micro'?'EI':'SARL',siren:'123456789',adresse:'12 rue de l\'Exemple',cp:'69000',ville:'Lyon',email:'contact@exemple.fr',tel:'04 00 00 00 00'});
+  S.exercice={debut:y+'-01-01',fin:y+'-12-31'};S.tva.franchise=reg==='micro';
+  if(reg!=='micro')S.company.tvaIntra='FR00123456789';
+  const mk=(type,nom,ville,siren)=>{const k=type==='client'?'C':'F';S.seq[k]++;const t={id:uid(),type,code:k+pad(S.seq[k],4),nom,adresse:'1 avenue Démo',cp:'69000',ville,siren:siren||'',email:''};S.tiers.push(t);return t};
+  const c1=mk('client','Boulangerie Durand','Lyon','552100554'),c2=mk('client','Cabinet Lemoine','Villeurbanne','732829320'),c3=mk('client','Mme Petit (particulier)','Bron');
+  const f1=mk('fournisseur','Bureau Plus','Lyon'),f2=mk('fournisseur','Opérateur Télécom','Paris');
+  const m=new Date().getMonth()+1;const dd=(mo,d)=>y+'-'+pad(Math.max(1,Math.min(mo,12)))+'-'+pad(d);
+  const inv=(c,mo,d,lines,payD)=>{const f={id:uid(),type:'facture',statut:'brouillon',date:dd(mo,d),echeance:addDays(dd(mo,d),30),clientId:c.id,nature:'services',cat:'bic',compte:'706',lignes:lines,conditions:S.facture.conditions,notes:'',livraison:''};S.factures.push(f);emettre(f);if(payD)payer(f,{date:payD,m:invTotals(f).ttc,mode:'Virement'});return f};
+  const L=(desc,q,pu)=>({desc,q,pu:pu*100,tva:20});
+  if(reg!=='micro'){addEcr({j:'BQ',date:dd(1,2),piece:'APP-1',lib:'Apport en capital',lignes:[{c:'512',l:'',d:500000,cr:0},{c:'101',l:'',d:0,cr:500000}]})}
+  const months=Math.max(1,m-1);
+  for(let i=1;i<=months;i++){
+    inv(c1,i,5,[L('Maintenance du site internet',1,350),L('Création de visuels',2,90)],dd(i,20));
+    if(i%2===0)inv(c2,i,12,[L('Audit et conseil',1,800)],dd(Math.min(i+1,months),8));
+    if(reg==='micro')S.achats.push({id:uid(),date:dd(i,9),four:'Opérateur Télécom',nature:'Abonnement internet',piece:'TEL-'+i,m:3999,mode:'Prélèvement'});
+    else{addEcr({j:'AC',date:dd(i,9),piece:'TEL-'+i,lib:'Facture Opérateur Télécom',lignes:[{c:'626',l:'',d:3333,cr:0},{c:'44566',l:'',d:666,cr:0,tx:20,base:3333},{c:'401',aux:f2.id,l:'',d:0,cr:3999}]});addEcr({j:'BQ',date:dd(i,10),piece:'TEL-'+i,lib:'Paiement Opérateur Télécom',lignes:[{c:'401',aux:f2.id,l:'',d:3999,cr:0},{c:'512',l:'',d:0,cr:3999}]});addEcr({j:'BQ',date:dd(i,28),piece:'BQ-'+i,lib:'Frais bancaires',lignes:[{c:'627',l:'',d:900,cr:0},{c:'512',l:'',d:0,cr:900}]})}
+  }
+  inv(c3,m,Math.min(new Date().getDate(),27),[L('Cours particulier',3,45)]);
+  if(reg==='micro'){S.achats.push({id:uid(),date:dd(1,15),four:'Bureau Plus',nature:'Fournitures de bureau',piece:'BP-0042',m:8450,mode:'Carte bancaire'})}
+  else{addEcr({j:'AC',date:dd(1,15),piece:'BP-0042',lib:'Facture Bureau Plus – ordinateur',lignes:[{c:'2183',l:'',d:90000,cr:0},{c:'44562',l:'',d:18000,cr:0,tx:20,base:90000},{c:'404',aux:f1.id,l:'',d:0,cr:108000}]});addEcr({j:'BQ',date:dd(1,20),piece:'BP-0042',lib:'Paiement Bureau Plus',lignes:[{c:'404',aux:f1.id,l:'',d:108000,cr:0},{c:'512',l:'',d:0,cr:108000}]})}
+  S.audit=[];log('Dossier de démonstration créé');persist();closeM();location.hash='#dash';PAGE='dash';render();toast('Démo chargée : explorez librement.');
+}
+
+/* ---------- Lancement ---------- */
+S=load();PAGE=location.hash.slice(1)||'dash';render();
+</script>
+</body>
+</html>
