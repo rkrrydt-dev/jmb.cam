@@ -275,7 +275,7 @@ function move(){
   const tl=snake[snake.length-1],eats=food&&h.x===food.x&&h.y===food.y;
   if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y&&(eats||s!==tl)))return over();
   snake.unshift(h);
-  if(eats){score++;sc.textContent='SCORE '+score;if(auto&&score%20===0&&window.JMBScores)JMBScores.envoyer('snake',score);food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
+  if(eats){score++;sc.textContent='SCORE '+score;if(window.JMBScores){JMBScores.live('snake',score);if(score%5===0)JMBScores.envoyer('snake',score)}food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
   draw();
 }
 function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}}
@@ -314,9 +314,13 @@ window.JMBScores=(()=>{
   let admin='';try{admin=localStorage.getItem('jmb-admin')||''}catch(e){}
   const bar=document.getElementById('admbar');
   function saison(d){if(!d||!d.saison)return;for(const j of ['snake','doudoune']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
-  function show(d){dernier=d;saison(d);bar.hidden=!admin;for(const box of document.querySelectorAll('.top')){const jeu=box.dataset.jeu,l=(d&&d[jeu])||[];
+  const vivant={snake:0,doudoune:0};
+  window.addEventListener('jmb-reset',e=>{vivant[e.detail]=0});
+  function liste(d,jeu){let l=((d&&d[jeu])||[]).slice();const v=Math.floor(vivant[jeu]);if(pseudo&&v>0){const i=l.findIndex(x=>String(x.nom).toLowerCase()===pseudo.toLowerCase());if(i>=0){if(v>l[i].score)l[i]={nom:l[i].nom,score:v}}else l.push({nom:pseudo,score:v});l.sort((a,b)=>b.score-a.score);l=l.slice(0,5)}return l}
+  function live(jeu,v){if(!(v>vivant[jeu]))return;vivant[jeu]=v;if(dernier&&pseudo)show(dernier)}
+  function show(d){dernier=d;saison(d);bar.hidden=!admin;for(const box of document.querySelectorAll('.top')){const jeu=box.dataset.jeu,l=liste(d,jeu);
     let r=box.querySelector('.rst');if(admin&&!r){r=document.createElement('button');r.className='rst';r.textContent='RESET';r.onclick=()=>reset(jeu);box.querySelector('b').after(r)}if(!admin&&r)r.remove();
-    box.querySelector('ol').innerHTML=l.length?l.map(x=>`<li class="${x.nom===pseudo?'moi':''}"><span>${esc(x.nom)}</span><em>${fmt(x.score)}</em>${admin?`<button class="del" data-nom="${esc(x.nom)}" title="Supprimer">✕</button>`:''}</li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>'}}
+    const ol=box.querySelector('ol'),h=l.length?l.map(x=>`<li class="${x.nom===pseudo?'moi':''}"><span>${esc(x.nom)}</span><em>${fmt(x.score)}</em>${admin?`<button class="del" data-nom="${esc(x.nom)}" title="Supprimer">✕</button>`:''}</li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>';if(ol.innerHTML!==h)ol.innerHTML=h}}
   document.addEventListener('click',async e=>{const b=e.target.closest('.top .del');if(!b||!admin)return;const jeu=b.closest('.top').dataset.jeu,nom=b.dataset.nom;if(!confirm('Supprimer '+nom+' du classement '+(jeu==='snake'?'Snake':'Doudoune')+' ?'))return;const d=await call({action:'del',jeu,nom,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')});
   async function reset(jeu){if(!confirm('Vider tout le classement '+(jeu==='snake'?'Snake':'Doudoune')+' ? Les parties de tous les joueurs repartiront de zéro.'))return;const d=await call({action:'reset',jeu,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')}
   async function connexion(){if(admin){if(confirm('Quitter le mode admin ?'))deco();return}const pw=prompt('Mot de passe admin');if(!pw)return;const d=await call({action:'login',cle:pw});if(d&&d.admin){admin=pw;try{localStorage.setItem('jmb-admin',pw)}catch(e){}show(d);window.dispatchEvent(new Event('jmb-admin'))}else alert('Mot de passe incorrect.')}
@@ -337,8 +341,9 @@ window.JMBScores=(()=>{
     if(d){try{localStorage.setItem(cle(jeu),score)}catch(e){}show(d)}
   }
   function rattraper(){for(const j of ['snake','doudoune']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
-  charger();setInterval(()=>{if(!document.hidden)charger()},60000);
-  return{envoyer,charger,estAdmin:()=>!!admin};
+  charger();setInterval(()=>{if(!document.hidden)charger()},4000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
+  return{envoyer,charger,live,estAdmin:()=>!!admin};
 })();
 
 /* ===== Doudoune Clicker ===== */
@@ -378,7 +383,8 @@ function sauver(){try{localStorage.setItem('jmb-doudoune',JSON.stringify(st))}ca
 setInterval(sauver,5000);
 let envoyeA=0;
 function envoyer(keep){if(st.tot>=1&&st.tot>envoyeA*1.02){envoyeA=st.tot;window.JMBScores&&JMBScores.envoyer('doudoune',st.tot,keep)}}
-setInterval(()=>{if(!document.hidden)envoyer()},90000);
+setInterval(()=>{if(!document.hidden)envoyer()},8000);
+setInterval(()=>{if(window.JMBScores)JMBScores.live('doudoune',st.tot)},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){sauver();envoyer(true)}});
 window.addEventListener('pagehide',()=>{sauver();envoyer(true)});
 document.getElementById('hack').addEventListener('click',()=>{st.n+=1e6;st.tot+=1e6;maj();sauver()});
