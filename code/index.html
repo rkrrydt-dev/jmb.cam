@@ -304,7 +304,7 @@ app.addEventListener('click',ev=>{
   else if(b.dataset.f){filt=b.dataset.f;result()}
 });
 homeB.addEventListener('click',()=>{stopTimer();rows=null;accueil()});
-const API='';/* lien /exec du script Google, à coller ici */
+const API='https://script.google.com/macros/s/AKfycbxEMcf_McnaqsjtJmtY6YHgqk6SCKlFihZhocuUW2vDd0LUmLMJxSH9uQUSwujMN39aUQ/exec';/* lien /exec du script Google, à coller ici */
 let rows=null,selP=null;
 function lock(){
   stopTimer();top('Espace admin');homeB.hidden=false;hello.textContent='';
