@@ -135,6 +135,44 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
 #play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:52px;padding:0 22px;border:0;background:var(--gold);color:#1b1b1b;font-family:"Press Start 2P";font-size:13px;box-shadow:4px 4px 0 #8a6d00;cursor:pointer}
 #play[hidden]{display:none}
 .shelp{margin:8px 0 0;font-size:20px;color:#e3cfb0}
+.pseudo{position:relative;z-index:2;max-width:1180px;margin:0 auto 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:22px}
+.pseudo label{font:12px "Press Start 2P",monospace;color:var(--gold)}
+.pseudo input{font:22px VT323,monospace;background:#2b1b0e;color:#fff;border:4px solid #fff;padding:4px 10px;width:220px;outline:none}
+.pseudo input:focus{border-color:var(--gold)}
+#pmsg{color:#f0e0c8}
+.jeux{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+.jeux .snake{max-width:none;margin:0}
+@media(max-width:900px){.jeux{grid-template-columns:minmax(0,1fr)}}
+.clic{background:#2b1b0e;border:6px solid #fff;box-shadow:8px 8px 0 #3a2714;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cstat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cstat span{font:22px "Press Start 2P",monospace;color:#fff}
+.cstat small{font-size:22px;color:#e3cfb0}
+.cstat em{font-style:normal;font-size:20px;color:var(--gold);margin-left:auto}
+#dbtn{position:relative;overflow:hidden;align-self:center;background:radial-gradient(circle,#4a3320 0,#3b2716 70%);border:4px solid #5d3f24;width:100%;max-width:300px;aspect-ratio:1;display:grid;place-items:center;cursor:pointer;padding:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#dbtn img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;pointer-events:none;transition:transform .08s;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+#dbtn:hover img{transform:scale(1.04)}
+#dbtn.pop img{transform:scale(.92)}
+#dbtn:focus-visible{outline:4px solid var(--gold)}
+.plus{position:absolute;z-index:2;font:14px "Press Start 2P",monospace;color:var(--gold);pointer-events:none;text-shadow:2px 2px 0 #000;animation:monte .8s ease-out forwards}
+@keyframes monte{to{transform:translateY(-60px);opacity:0}}
+.shop{display:grid;gap:6px}
+.shop button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;background:#3b2716;border:3px solid #6b4a2b;color:#f0e0c8;padding:6px 10px;font:19px/1.1 VT323,monospace;cursor:pointer}
+.shop button b{font-weight:400;color:#fff;font-size:21px}
+.shop button i{font-style:normal;color:var(--gold);grid-row:span 2;align-self:center;font-size:21px}
+.shop button small{color:#c9b394;font-size:17px}
+.shop button:disabled{opacity:.45;cursor:default}
+.shop button:not(:disabled):hover{border-color:var(--gold)}
+.top{margin-top:10px;border-top:3px dashed #6b4a2b;padding-top:10px}
+.top b{font:11px "Press Start 2P",monospace;color:var(--gold);font-weight:400}
+.top ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px;counter-reset:r}
+.top li{display:flex;gap:10px;font-size:21px;color:#f0e0c8;counter-increment:r}
+.top li::before{content:counter(r) ".";width:22px;color:#c9b394}
+.top li.vide::before{content:none}
+.top li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top li em{font-style:normal;color:#fff}
+.top li.moi span{color:var(--gold)}
+.top li:first-child em{color:var(--gold)}
+
 footer{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:16px;text-align:left;font-size:22px;color:#f0e0c8}
 footer a{color:var(--gold)}
 </style>
@@ -152,11 +190,22 @@ footer a{color:var(--gold)}
 <span class="minerai" aria-hidden="true" style="left:9%;top:82%;background:#ffd23f;box-shadow:10px 10px #e0a800,-10px 10px #ffd23f"></span>
 <span class="minerai" aria-hidden="true" style="right:6%;top:62%;background:#222;box-shadow:10px 0 #333,10px 10px #222,20px 0 #2a2a2a"></span>
 <span class="minerai" aria-hidden="true" style="right:12%;top:86%;background:#d9534f;box-shadow:10px 0 #b03a36,0 10px #b03a36"></span>
+<div class="pseudo"><label for="pseudo">TON PSEUDO</label><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><span id="pmsg"></span></div>
+<div class="jeux">
 <section class="snake" aria-label="Mini-jeu Snake">
   <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
   <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
   <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +.</p>
-</section><footer>© 2026 JMB</footer></div>
+  <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
+</section>
+<section class="clic" aria-label="Mini-jeu Doudoune Clicker">
+  <div class="sbar"><span class="px">DOUDOUNE CLICKER</span></div>
+  <div class="cstat"><span id="dn">0</span><small>doudounes</small><em id="dps">0 par seconde</em></div>
+  <button id="dbtn" aria-label="Fabriquer une doudoune"><img src="doudoune.webp?v=4" alt="" width="390" height="651"></button>
+  <div class="shop" id="shop"></div>
+  <div class="top" data-jeu="doudoune"><b>TOP 5 DOUDOUNES</b><ol><li class="vide">Chargement…</li></ol></div>
+</section>
+</div><footer>© 2026 JMB</footer></div>
 
 <script>
 {
@@ -219,7 +268,7 @@ function move(){
 }
 function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}}
 function win(){alive=false;clearInterval(timer);rec();ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P", monospace';ctx.textAlign='center';ctx.fillText('GAGNÉ !',COLS*CELL/2,ROWS*CELL/2-40);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
-function over(){alive=false;clearInterval(timer);
+function over(){alive=false;clearInterval(timer);if(!auto&&window.JMBScores)JMBScores.envoyer('snake',score);
   if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
 function start(){size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
@@ -237,6 +286,81 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive)over
 size();
 }
 </script>
+<script>
+/* ===== Scores partagés (Google Apps Script) ===== */
+window.JMBScores=(()=>{
+  const URL_SCORES='https://script.google.com/macros/s/AKfycbwjcnunXnnWtmGwHV0Oo2mgJl9XxO6Ruy2MzpttYuH-x--fGv59dZWW9jPOze7Rrz5s/exec';
+  const inp=document.getElementById('pseudo'),msg=document.getElementById('pmsg');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clean=v=>String(v||'').replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
+  const fmt=n=>Math.floor(n).toLocaleString('fr-FR');
+  let pseudo='';try{pseudo=clean(localStorage.getItem('jmb-pseudo'))}catch(e){}
+  inp.value=pseudo;
+  inp.addEventListener('change',()=>{pseudo=clean(inp.value);inp.value=pseudo;try{localStorage.setItem('jmb-pseudo',pseudo)}catch(e){}msg.textContent=pseudo?'✔ enregistré':'';setTimeout(()=>msg.textContent='',2500);if(pseudo)rattraper()});
+  let dernier=null;
+  function show(d){dernier=d;for(const box of document.querySelectorAll('.top')){const l=(d&&d[box.dataset.jeu])||[];box.querySelector('ol').innerHTML=l.length?l.map(r=>`<li class="${r.nom===pseudo?'moi':''}"><span>${esc(r.nom)}</span><em>${fmt(r.score)}</em></li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>'}}
+  function off(){for(const ol of document.querySelectorAll('.top ol'))ol.innerHTML='<li class="vide">Classement bientôt disponible.</li>'}
+  async function call(q,keep){if(!URL_SCORES)return null;try{const r=await fetch(URL_SCORES+'?'+new URLSearchParams(q),{keepalive:!!keep});return await r.json()}catch(e){return null}}
+  async function charger(){if(!URL_SCORES)return off();const d=await call({action:'top'});if(d)show(d)}
+  const cle=j=>'jmb-envoye-'+j+'-'+pseudo.toLowerCase();
+  async function envoyer(jeu,score,keep){
+    score=Math.floor(score);if(!(score>0))return;
+    try{const k='jmb-best-'+jeu;if(score>(+localStorage.getItem(k)||0))localStorage.setItem(k,score)}catch(e){}
+    if(!pseudo){msg.textContent='Entre un pseudo pour apparaître au classement !';return}
+    let prev=0;try{prev=+localStorage.getItem(cle(jeu))||0}catch(e){}
+    if(score<=prev)return;
+    const d=await call({action:'add',jeu,nom:pseudo,score},keep);
+    if(d){try{localStorage.setItem(cle(jeu),score)}catch(e){}show(d)}
+  }
+  function rattraper(){for(const j of ['snake','doudoune']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
+  charger();setInterval(()=>{if(!document.hidden)charger()},60000);
+  return{envoyer,charger};
+})();
+
+/* ===== Doudoune Clicker ===== */
+{
+const ITEMS=[
+ {id:'aig',n:'Aiguille dorée',d:'+1 doudoune par clic',c:15,clic:1},
+ {id:'cou',n:'Couturier',d:'0,5 doudoune par seconde',c:25,ps:.5},
+ {id:'mac',n:'Machine à coudre',d:'3 par seconde',c:150,ps:3},
+ {id:'ate',n:'Atelier CIFA',d:'15 par seconde',c:1200,ps:15},
+ {id:'bou',n:'Boutique des Bacs',d:'80 par seconde',c:9000,ps:80},
+ {id:'usi',n:'Usine de doudounes',d:'400 par seconde',c:70000,ps:400},
+ {id:'mon',n:'Monnaie de Paris',d:'2 500 par seconde',c:600000,ps:2500}
+];
+const $=id=>document.getElementById(id);
+const dn=$('dn'),dps=$('dps'),btn=$('dbtn'),shop=$('shop');
+let st={n:0,tot:0,own:{}};
+try{const r=JSON.parse(localStorage.getItem('jmb-doudoune')||'null');if(r&&typeof r.n==='number')st={n:r.n,tot:r.tot||r.n,own:r.own||{}}}catch(e){}
+const own=id=>st.own[id]||0;
+const cout=it=>Math.ceil(it.c*Math.pow(1.15,own(it.id)));
+const parClic=()=>1+ITEMS.reduce((s,it)=>s+(it.clic||0)*own(it.id),0);
+const parSec=()=>ITEMS.reduce((s,it)=>s+(it.ps||0)*own(it.id),0);
+const f=n=>n<1e6?Math.floor(n).toLocaleString('fr-FR'):(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M';
+function dessinerShop(){shop.innerHTML=ITEMS.map(it=>`<button data-id="${it.id}"><b>${it.n}${own(it.id)?' ×'+own(it.id):''}</b><i>${f(cout(it))}</i><small>${it.d}</small></button>`).join('')}
+function maj(){dn.textContent=f(st.n);const p=parSec();dps.textContent=(p<10?p.toLocaleString('fr-FR',{maximumFractionDigits:1}):f(p))+' par seconde';for(const b of shop.children){const it=ITEMS.find(x=>x.id===b.dataset.id);b.disabled=st.n<cout(it)}}
+shop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=ITEMS.find(x=>x.id===b.dataset.id);const c=cout(it);if(st.n<c)return;st.n-=c;st.own[it.id]=own(it.id)+1;dessinerShop();maj();sauver()});
+let clics=[];
+btn.addEventListener('click',e=>{
+  const now=performance.now();clics=clics.filter(t=>now-t<1000);if(clics.length>=20)return;clics.push(now);
+  const g=parClic();st.n+=g;st.tot+=g;maj();
+  btn.classList.add('pop');setTimeout(()=>btn.classList.remove('pop'),80);
+  const r=btn.getBoundingClientRect(),s=document.createElement('span');s.className='plus';s.textContent='+'+f(g);
+  s.style.left=((e.clientX||r.left+r.width/2)-r.left-10)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-10)+'px';btn.appendChild(s);setTimeout(()=>s.remove(),800);
+});
+let last=performance.now();
+setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}},200);
+function sauver(){try{localStorage.setItem('jmb-doudoune',JSON.stringify(st))}catch(e){}}
+setInterval(sauver,5000);
+let envoyeA=0;
+function envoyer(keep){if(st.tot>=1&&st.tot>envoyeA*1.02){envoyeA=st.tot;window.JMBScores&&JMBScores.envoyer('doudoune',st.tot,keep)}}
+setInterval(()=>{if(!document.hidden)envoyer()},90000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){sauver();envoyer(true)}});
+window.addEventListener('pagehide',()=>{sauver();envoyer(true)});
+dessinerShop();maj();
+}
+</script>
+
 
 <script>
 (()=>{const a=document.querySelector('.ile');if(!a)return;const im=a.querySelector('img');const c=document.createElement('canvas');let ctx=null;
