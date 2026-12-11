@@ -51,7 +51,7 @@ header p{margin:16px 0 0;font-size:clamp(24px,2.6vw,30px);color:var(--ink)}
 <header><h1>CHOISIS TON PROJET</h1><p><span class="blink">▶</span> appuie sur un monde</p></header>
 
 <style>
-main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);max-width:1240px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
+main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);max-width:1080px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
 .world{background:var(--card);border:6px solid #fff;box-shadow:10px 10px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .12s}
 .world:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
 .tag{font-family:"Press Start 2P";font-size:12px;color:var(--gold)}
@@ -60,11 +60,11 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
 .pic{position:relative;height:clamp(220px,26vw,300px);display:flex;justify-content:center;align-items:flex-end;background:repeating-linear-gradient(0deg,#242424 0 8px,#1f1f1f 8px 16px);border:4px solid #333}
 .hit{position:relative;display:block;height:92%;transition:transform .2s}
 .hit img{display:block;height:100%;width:auto;max-width:100%;image-rendering:auto}
-.hit.on{transform:scale(1.04)}.robot{display:block;height:78%;align-self:center;aspect-ratio:1;transition:transform .2s}.robot svg{width:100%;height:100%}.robot:hover{transform:scale(1.05) rotate(-3deg)}.hit.off{cursor:default}
+.hit.on{transform:scale(1.04)}.hit.off{cursor:default}
 .go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:12px;box-shadow:4px 4px 0 #8a6d00}
 .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
 .go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
-@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="mondes">
   <article class="world">
@@ -81,17 +81,10 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
     <p>Des cours et un examen blanc pour le permis B (voiture).</p>
     <a class="go" href="/aide-code/">ENTRER ▶</a>
   </article>
-  <article class="world">
-    <span class="tag">MONDE 3</span>
-    <div class="pic"><a class="robot" href="/bots/" aria-label="Entrer dans Mes bots"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="0" width="2" height="2" fill="#ffd23f"/><rect x="3" y="2" width="10" height="8" fill="#9fd3ff"/><rect x="5" y="4" width="2" height="2" fill="#1b1b1b"/><rect x="9" y="4" width="2" height="2" fill="#1b1b1b"/><rect x="5" y="7" width="6" height="1" fill="#1b3a63"/><rect x="2" y="10" width="12" height="5" fill="#4caf3d"/><rect x="4" y="11" width="8" height="1" fill="#fff"/><rect x="4" y="13" width="8" height="1" fill="#fff"/><rect x="0" y="11" width="2" height="3" fill="#9fd3ff"/><rect x="14" y="11" width="2" height="3" fill="#9fd3ff"/></svg></a></div>
-    <h2>Mes bots</h2>
-    <p>Des petits programmes qui font le travail à ta place, comme envoyer un tableau dans un Google Form.</p>
-    <a class="go" href="/bots/">ENTRER ▶</a>
-  </article>
 </main>
 
 <style>
-.player{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,6vw,60px)}
+.player{position:relative;z-index:2;max-width:1080px;width:100%;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,6vw,60px)}
 .player div{background:rgba(27,58,99,.88);border:6px solid #fff;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .player b{font-family:"Press Start 2P";font-weight:400;font-size:14px;color:var(--gold)}
 .player p{margin:0;flex:1 1 300px}
