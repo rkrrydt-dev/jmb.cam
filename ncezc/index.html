@@ -64,8 +64,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .joueur .lignes span{color:var(--txt)}
 .mini{display:flex;gap:12px;flex-wrap:wrap;border-top:2px solid #22325f;padding-top:8px;font-size:19px;color:var(--mut)}
 .mini b{color:#fff;font-weight:400}
-.trk{font-size:18px;text-decoration:none;margin-top:auto}
-.trk:hover{text-decoration:underline}
+.trk{font-size:18px;color:var(--mut);margin-top:auto}
 .lignes small{color:var(--mut);font-size:17px}
 .equipe{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.equipe span{background:var(--nuit2);border:2px solid #2a3c70;padding:4px 10px;font-size:20px}.equipe b{color:var(--gold);font-weight:400}
 footer{position:relative;z-index:1;text-align:left;color:var(--mut);max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 40px}
@@ -106,7 +105,7 @@ const fD=s=>s?s.split('-').reverse().join('/'):'';
 const $=id=>document.getElementById(id);
 const T=D.tournois||[],M=(D.matchs||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')),J=D.joueurs||[];
 if(D.jeu)$('jeu').textContent=D.jeu.toUpperCase();
-const E=D.equipe;if(E)$('equipe').innerHTML=`<span>Premier : <b>${esc(E.nom)}</b> ${esc(E.tag||'')}</span><span>${esc(E.region)} · ${esc(E.division)}</span><span>Classement <b>${esc(E.classement)}</b></span>${E.lien?`<a href="${esc(E.lien)}" target="_blank" rel="noopener" style="align-self:center">Voir l'équipe ▶</a>`:''}`;
+const E=D.equipe;if(E)$('equipe').innerHTML=`<span>Premier : <b>${esc(E.nom)}</b> ${esc(E.tag||'')}</span><span>${esc(E.region)} · ${esc(E.division)}</span><span>Classement <b>${esc(E.classement)}</b></span>`;
 
 /* Chiffres clés */
 const v=M.filter(m=>m.resultat==='V').length,enCours=T.filter(t=>t.statut==='en cours').length;
@@ -134,7 +133,7 @@ $('classement').innerHTML=rows.length?`<div class="tw"><table><thead><tr><th>#</
 
 /* Roster */
 const couleurs=['#ff4655','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899','#14b8a6','#ef7d32'];
-const carte=(j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3>${j.role?`<div class="role">${esc(j.role)}</div>`:''}<div class="lignes">${j.rang?`Rang : <span>${esc(j.rang)}</span>${j.peak&&j.peak!==j.rang?` <small>(max ${esc(j.peak)})</small>`:''}<br>`:''}${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${j.saison?`<div class="mini"><span>K/D <b>${j.saison.kd.toFixed(2)}</b></span><span>ACS <b>${Math.round(j.saison.acs)}</b></span><span>Victoires <b>${esc(j.saison.win)}</b></span><span>HS <b>${esc(j.saison.hs)}</b></span><span>Matchs <b>${j.saison.matchs}</b></span></div>`:''}${j.tracker?`<a class="trk" href="${esc(j.tracker)}" target="_blank" rel="noopener">${esc(j.riot||'Profil')} · tracker.gg ▶</a>`:''}</article>`};
+const carte=(j,i)=>{const x=st[j.pseudo]||{m:0};return`<article class="joueur">${j.image?`<img class="lit" src="${esc(j.image)}" alt="${esc(j.pseudo)}" loading="lazy">`:`<div class="lit avatar-vide" style="display:grid;place-items:center;background:${couleurs[i%couleurs.length]}22"><span class="avatar" style="background:${couleurs[i%couleurs.length]}">${esc((j.pseudo||'?')[0].toUpperCase())}</span></div>`}<h3>${esc(j.pseudo)}</h3>${j.role?`<div class="role">${esc(j.role)}</div>`:''}<div class="lignes">${j.rang?`Rang : <span>${esc(j.rang)}</span>${j.peak&&j.peak!==j.rang?` <small>(max ${esc(j.peak)})</small>`:''}<br>`:''}${j.agent?`Agent : <span>${esc(j.agent)}</span><br>`:''}${j.infos?esc(j.infos):''}</div>${j.saison?`<div class="mini"><span>K/D <b>${j.saison.kd.toFixed(2)}</b></span><span>ACS <b>${Math.round(j.saison.acs)}</b></span><span>Victoires <b>${esc(j.saison.win)}</b></span><span>HS <b>${esc(j.saison.hs)}</b></span><span>Matchs <b>${j.saison.matchs}</b></span></div>`:''}${j.riot?`<div class="trk">${esc(j.riot)}</div>`:''}</article>`};
 $('roster').innerHTML=J.filter(j=>j.joue!==false).map(carte).join('');
 const Mb=J.filter(j=>j.joue===false);if(Mb.length)$('membres').innerHTML=Mb.map(carte).join('');else $('b-membres').remove();
 })();
