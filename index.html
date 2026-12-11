@@ -108,7 +108,7 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
   </article>
   <article class="world">
     <span class="tag">MONDE 3</span>
-    <div class="pic"><a class="hit" href="/compta/" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%" aria-label="Entrer dans JMB Compta"><img src="compta-nuage.webp?v=2" alt="Nuage de mots autour de la comptabilité" width="785" height="773" style="width:94%;height:auto;max-height:94%;object-fit:contain"></a></div>
+    <div class="pic"><a class="hit" data-forme="rond" href="/compta/" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%" aria-label="Entrer dans JMB Compta"><img src="compta-nuage.webp?v=2" alt="Nuage de mots autour de la comptabilité" width="785" height="773" style="width:94%;height:auto;max-height:94%;object-fit:contain"></a></div>
     <h2>JMB Compta</h2>
     <p>Un logiciel de comptabilité pour micro-entrepreneurs et TPE, en ligne ou hors ligne.</p>
     <a class="go" href="/compta/">ENTRER ▶</a>
@@ -224,7 +224,8 @@ for(const a of document.querySelectorAll('.hit')){
   const img=a.querySelector('img');let data=null,cw=0,ch=0;
   const prep=()=>{try{const c=document.createElement('canvas');cw=c.width=img.naturalWidth;ch=c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);data=x.getImageData(0,0,cw,ch).data}catch(e){data=null}};
   if(img.complete)prep();else img.addEventListener('load',prep);
-  const solid=ev=>{if(!data)return true;const r=img.getBoundingClientRect();const px=Math.floor((ev.clientX-r.left)/r.width*cw),py=Math.floor((ev.clientY-r.top)/r.height*ch);if(px<0||py<0||px>=cw||py>=ch)return false;return data[(py*cw+px)*4+3]>40};
+  const rond=a.dataset.forme==='rond';
+  const solid=ev=>{if(rond){const r=img.getBoundingClientRect(),dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2),R=Math.min(r.width,r.height)/2;return dx*dx+dy*dy<=R*R}if(!data)return true;const r=img.getBoundingClientRect();const px=Math.floor((ev.clientX-r.left)/r.width*cw),py=Math.floor((ev.clientY-r.top)/r.height*ch);if(px<0||py<0||px>=cw||py>=ch)return false;return data[(py*cw+px)*4+3]>40};
   a.addEventListener('mousemove',ev=>{const s=solid(ev);a.classList.toggle('on',s);a.classList.toggle('off',!s)});
   a.addEventListener('mouseleave',()=>a.classList.remove('on','off'));
   a.addEventListener('click',ev=>{if(ev.clientX||ev.clientY){if(!solid(ev))ev.preventDefault()}});
