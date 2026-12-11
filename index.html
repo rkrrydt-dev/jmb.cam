@@ -275,7 +275,7 @@ function move(){
   const tl=snake[snake.length-1],eats=food&&h.x===food.x&&h.y===food.y;
   if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y&&(eats||s!==tl)))return over();
   snake.unshift(h);
-  if(eats){score++;sc.textContent='SCORE '+score;food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
+  if(eats){score++;sc.textContent='SCORE '+score;if(auto&&score%20===0&&window.JMBScores)JMBScores.envoyer('snake',score);food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
   draw();
 }
 function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}}
@@ -283,7 +283,7 @@ function win(){alive=false;clearInterval(timer);rec();if(window.JMBScores)JMBSco
 function over(){alive=false;clearInterval(timer);if(window.JMBScores)JMBScores.envoyer('snake',score);
   if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
-function start(){size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
+function start(){if(alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score);size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
 play.addEventListener('click',()=>{auto=false;start()});
 document.getElementById('ap').addEventListener('click',()=>{auto=true;start()});
 const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],z:[0,-1],q:[-1,0]};
@@ -295,6 +295,7 @@ cv.addEventListener('pointermove',e=>{if(!t0||!alive)return;const dx=e.clientX-t
 cv.addEventListener('pointerup',()=>{t0=null});
 new ResizeObserver(()=>{if(!alive)size()}).observe(cv.parentElement);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive)over()});
+window.addEventListener('pagehide',()=>{if(alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score,true)});
 size();
 }
 </script>
