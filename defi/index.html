@@ -61,6 +61,14 @@ main{max-width:860px;margin:auto;padding:clamp(22px,4vw,40px) max(5vw,16px) 60px
 .recap div.ko{border-left-color:var(--red)}
 .recap small{display:block;color:var(--mut)}
 @media(max-width:600px){.q{grid-template-columns:minmax(0,1fr);gap:12px}.sign{width:100%;height:130px}.qt{font-size:19px}}
+.choixs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.choix{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.choix:hover{border-color:var(--blue);transform:translateY(-3px)}
+.choix img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.choix span{display:flex;flex-direction:column;gap:4px;padding:18px 22px 22px}
+.choix b{font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.choix small{color:var(--mut);font-size:16px}
+.choix em{font-style:normal;font-weight:600;color:var(--red);margin-top:6px}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 footer .in{max-width:860px;margin:auto;padding:22px max(5vw,16px)}
 footer a{color:var(--ink)}
@@ -80,16 +88,30 @@ footer a{color:var(--ink)}
 <script src="/b-data.js?v=1"></script>
 <script src="/moto-data.js?v=1"></script>
 <script>
-{
-const MOTO=new URLSearchParams(location.search).get('permis')==='moto';
+defi:{
+const P=new URLSearchParams(location.search).get('permis');
+if(P!=='b'&&P!=='moto'){
+  // Pas de permis choisi : on demande voiture ou moto.
+  const fin=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  const reste=()=>{const [h,m,s]=fin.format(new Date()).split(':').map(Number),t=86400-(h*3600+m*60+s);return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')};
+  document.getElementById('sous').textContent='10 questions par jour, nouvelles à minuit. Choisis ton permis.';
+  document.getElementById('chip').textContent='Nouveau défi dans '+reste();
+  setInterval(()=>document.getElementById('chip').textContent='Nouveau défi dans '+reste(),1000);
+  const lu=k=>{try{const v=JSON.parse(localStorage.getItem('jmb-defi-'+k));const j=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());return v&&v.date===j?v.score:null}catch(e){return null}};
+  const carte=(k,img,alt,titre,txt)=>{const sc=lu(k);return`<a class="choix" href="?permis=${k}"><img src="${img}" alt="${alt}" width="600" height="400"><span><b>${titre}</b><small>${txt}</small><em>${sc===null?'Relever le défi →':'Fait aujourd\'hui : '+sc+'/10 ✔'}</em></span></a>`};
+  document.getElementById('app').innerHTML=`<h2 class="big" style="font-size:clamp(30px,5vw,42px)">Voiture ou moto ?</h2>
+  <div class="choixs">${carte('b','/aide-code/voiture-s.webp','Voiture d\'auto-école JMB','Voiture','Permis B · 103 questions')}${carte('moto','/aide-code/moto-s.webp','Moto de moto-école JMB','Moto','Permis A1, A2, A · 76 questions')}</div>`;
+  break defi;
+}
+const MOTO=P==='moto';
 const PERMIS=MOTO?'moto':'b';
 const S=Object.assign({},window.B_S,window.MOTO_S||{});
 const Q=MOTO?window.MOTO_Q:window.B_Q;
 const N=10,L='ABCD';
 const $=id=>document.getElementById(id),app=$('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('back').href=MOTO?'/aide-code/permis-moto/':'/aide-code/permis-b/';
-$('back').textContent=MOTO?'← Permis moto':'← Permis B';
+$('back').href='/defi/';
+$('back').textContent='← Changer de permis';
 document.title='Défi du jour — '+(MOTO?'permis moto':'permis B');
 
 // Le jour est celui de Paris : tout le monde change de défi à minuit (heure française).

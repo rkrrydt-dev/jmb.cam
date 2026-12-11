@@ -55,7 +55,14 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
 .c .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;color:#fff}
 </style>
 <style>
-.perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-top:24px}
+.perms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:18px;margin-top:24px}
+@media(max-width:900px){.perms{grid-template-columns:minmax(0,1fr)}}
+.pm.defi{border-color:#e3a008}
+.pm.defi:hover{border-color:#b77d00}
+.pm.defi .big{background:light-dark(#fff4d6,#3a2e0e);display:grid;place-items:center}
+.pm.defi .big svg{width:80%;height:80%}
+.pm.defi .go{background:#b77d00}
+.pm .go{white-space:nowrap}
 .pm{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .pm:hover{border-color:var(--blue);transform:translateY(-3px)}
 .pm .big{width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:var(--tint)}
@@ -69,7 +76,7 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
 .pm .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:600;color:#fff;background:var(--blue);font-size:18px}
 </style><main class="wrap choose">
   <h2>Choisis ton permis</h2>
-  <p class="sub">Clique sur le permis que tu prépares pour accéder à ses cours et à son examen blanc.</p>
+  <p class="sub">Clique sur le permis que tu prépares pour accéder à ses cours et à son examen blanc, ou relève le défi du jour.</p>
   <div class="perms">
     <a class="pm" href="/aide-code/permis-b/">
       <div class="big"><img src="/aide-code/voiture-s.webp" alt="Voiture d'auto-école JMB" width="600" height="400" loading="lazy"></div>
@@ -77,6 +84,13 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
       <p>Pour conduire une voiture.</p>
       <ul><li>11 leçons et un questionnaire de 20 questions</li><li>Examen blanc de 40 questions, comme le vrai code</li></ul>
       <span class="go">Choisir le permis B →</span>
+    </a>
+    <a class="pm defi" href="/defi/">
+      <div class="big"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="38" y="14" width="44" height="52" rx="7" fill="#e3a008"/><rect x="38" y="14" width="44" height="14" rx="6" fill="#b77d00"/><path d="M50 8 V20 M70 8 V20" stroke="#8a5d00" stroke-width="5" stroke-linecap="round"/><path d="M60 34 L63.5 42 L72 42.8 L65.6 48.4 L67.6 56.8 L60 52.4 L52.4 56.8 L54.4 48.4 L48 42.8 L56.5 42Z" fill="#fff"/></svg></div>
+      <h3>Défi du jour</h3>
+      <p>10 questions chaque jour, en voiture ou en moto.</p>
+      <ul><li>Les mêmes pour tout le monde</li><li>Nouvelles chaque jour à minuit</li></ul>
+      <span class="go">Relever le défi →</span>
     </a>
     <a class="pm" href="/aide-code/permis-moto/">
       <div class="big"><img src="/aide-code/moto-s.webp" alt="Moto de moto-école JMB" width="600" height="400" loading="lazy"></div>
