@@ -26,14 +26,10 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 <style>
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .cloud{position:absolute;opacity:.9;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:drift linear infinite}
-.ile{position:absolute;z-index:3;display:block;text-decoration:none;cursor:pointer;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}
+.ile{position:absolute;z-index:3;display:block;text-decoration:none;cursor:default;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}
 @keyframes flotte{50%{transform:translateY(-12px)}}
 .ile:hover img,.ile:focus-visible img{transform:scale(1.06)}.ile img{transition:transform .15s}
-.ile.off{cursor:default}.ile.off img{transform:none}
-.bulle{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);white-space:nowrap;font:10px "Press Start 2P",monospace;color:#1b1b1b;background:var(--gold);padding:7px 9px;box-shadow:3px 3px 0 #8a6d00;opacity:0;transition:opacity .15s;pointer-events:none}
-.ile:hover .bulle,.ile:focus-visible .bulle{opacity:1}.ile.off .bulle{opacity:0}
-@media(hover:none){.bulle{opacity:1;font-size:8px;padding:5px 6px}}
-@media(max-width:720px){.bulle{display:none}}
+.ile.off img{transform:none}
 .soleil{position:absolute;left:max(4vw,calc(50% - 600px));top:118px;width:40px;height:40px;background:#ffd23f;box-shadow:0 0 0 6px #ffe680,0 -22px 0 -14px #ffe680,0 22px 0 -14px #ffe680,22px 0 0 -14px #ffe680,-22px 0 0 -14px #ffe680;animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px #ffe680,0 -26px 0 -14px #ffe680,0 26px 0 -14px #ffe680,26px 0 0 -14px #ffe680,-26px 0 0 -14px #ffe680}}
 .oiseau{position:absolute;left:0;width:44px;height:24px;background:url(deco/oiseau.webp) 0 0/88px 24px no-repeat;image-rendering:pixelated;animation:vol linear infinite,battre steps(1) infinite}
@@ -67,7 +63,7 @@ nav .m a:hover{color:var(--gold)}
   <span class="oiseau" style="top:150px;animation-duration:26s,.36s;animation-delay:-5.2s,-.18s;transform:scale(.75)"></span>
   <span class="oiseau" style="top:260px;animation-duration:38s,.42s;animation-delay:-22s,0s;transform:scale(.6)"></span>
 </div>
-<a class="ile" href="/ncezc/" aria-label="Découvrir la team esport NCEZC"><img src="ile-ncezc.webp?v=3" alt="Île flottante NCEZC avec son château" width="264" height="301"><span class="bulle">TEAM NCEZC ▶</span></a>
+<a class="ile" href="/ncezc/" aria-label="Découvrir la team esport NCEZC"><img src="ile-ncezc.webp?v=3" alt="Île flottante NCEZC avec son château" width="264" height="301"></a>
 <nav><a class="logo" href="/">JMB<span>.</span></a><div class="m"><a href="#mondes">&gt; Projets</a><a href="#joueur">&gt; Joueur</a></div></nav>
 
 <style>
