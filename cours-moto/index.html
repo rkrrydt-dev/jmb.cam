@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours du code moto — permis A1, A2, A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0d1520);--card:light-dark(#fff,#16212f);--ink:light-dark(#111a26,#e9eef5);--mut:light-dark(#566275,#9aa8ba);--blue:#0b4ea2;--red:#d7141a;--ok:#0f8a4b;--line:light-dark(#d5dbe4,#2a3748);--tint:light-dark(#e8f0fb,#14294a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+a{color:light-dark(var(--blue),#7fb2ff)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 22px}
+.top .in{max-width:900px;margin:auto;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.top a.back{color:#fff;opacity:.85;font-size:15px;text-decoration:none}
+.top h1{font-size:clamp(30px,5vw,42px);margin-top:4px}
+.top p{margin:4px 0 0;opacity:.9;font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue);border-radius:10px;padding:6px 12px;font-weight:600;white-space:nowrap}
+.tag svg{width:26px;height:16px}
+main{max-width:900px;margin:auto;padding:24px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.note{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.les{text-decoration:none;display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);min-height:76px;transition:border-color .15s}
+.les:hover{border-color:var(--blue)}
+.les b{flex:none;width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed";font-size:20px}
+.les span small{display:block;color:var(--mut);font-size:14px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;font-size:17px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.quizcta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;background:var(--tint);border-radius:16px;padding:18px 20px}
+.quizcta h2{font-size:26px}
+.sit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.sit.nosign{grid-template-columns:minmax(0,1fr)}
+.sit .sg{width:110px;height:110px;display:grid;place-items:center;background:light-dark(#f3f6fa,#0f1926);border-radius:12px}
+.sit .sg svg{width:86px;height:86px}
+.sit h3{font-size:23px;margin-bottom:6px}
+.sit p{margin:6px 0}
+.sit ul{margin:6px 0;padding-left:20px}
+.key{background:light-dark(#fff6d6,#2b2614);border-left:5px solid #f5b400;border-radius:8px;padding:10px 14px;margin-top:10px}
+.lh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.lh b{width:48px;height:48px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed";font-size:24px;flex:none}
+.lh h2{font-size:clamp(30px,5vw,40px)}
+.q{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.q.nosign{grid-template-columns:minmax(0,1fr)}
+.q .sign{width:150px;height:150px;display:grid;place-items:center;background:light-dark(#f3f6fa,#0f1926);border-radius:14px}
+.q .sign svg{width:120px;height:120px}
+.theme{font-size:14px;font-weight:600;color:light-dark(var(--blue),#7fb2ff);margin-bottom:6px}
+.qt{font-size:21px;font-weight:600;line-height:1.35;margin:0}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+.opt b{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:light-dark(#e6ecf4,#243245);font-family:"Barlow Condensed";font-size:19px}
+.opt.on{border-color:var(--blue);background:var(--tint)}.opt.on b{background:var(--blue);color:#fff}
+.pbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.pbar i{display:block;height:100%;background:var(--blue)}
+.res{text-align:center}.big{font-size:clamp(60px,13vw,100px)}.pass{color:var(--ok)}.fail{color:var(--red)}
+.rev{display:grid;gap:12px;margin-top:20px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:14px 16px}
+.item h3{font-size:19px;margin-bottom:4px}.item p{margin:4px 0;font-size:16px}.item .ex{color:var(--mut)}
+@media(max-width:600px){.sit{grid-template-columns:minmax(0,1fr)}.sit .sg{width:100%;height:110px}.q{grid-template-columns:minmax(0,1fr)}.q .sign{width:100%;height:140px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div><a class="back" href="/aide-code/">← Aide au code</a><h1>Cours du code moto</h1><p>Leçons par thème, puis un questionnaire de 20 questions.</p></div>
+  <div class="tag"><svg viewBox="0 0 26 16" aria-hidden="true"><circle cx="5" cy="11" r="4" fill="none" stroke="#0b4ea2" stroke-width="2"/><circle cx="21" cy="11" r="4" fill="none" stroke="#0b4ea2" stroke-width="2"/><path d="M5 11 L10 6 H15 L21 11 M10 6 L9 3 H6 M15 6 L17 3" stroke="#0b4ea2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Permis moto · A1, A2, A</div>
+</div></header>
+<main id="app"></main>
+<script src="/moto-data.js?v=1"></script>
+<script>
+{
+const S={
+stop:`<svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#d7141a" stroke="#fff" stroke-width="4"/><text x="50" y="62" font-family="Arial" font-weight="700" font-size="28" fill="#fff" text-anchor="middle">STOP</text></svg>`,
+cede:`<svg viewBox="0 0 100 100"><polygon points="6,10 94,10 50,90" fill="#d7141a" stroke-linejoin="round"/><polygon points="22,19 78,19 50,70" fill="#fff"/></svg>`,
+lim:n=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d7141a"/><circle cx="50" cy="50" r="35" fill="#fff"/><text x="50" y="${n>99?63:65}" font-family="Arial" font-weight="700" font-size="${n>99?30:38}" fill="#111" text-anchor="middle">${n}</text></svg>`,
+sens:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d7141a"/><rect x="18" y="42" width="64" height="16" fill="#fff"/></svg>`,
+oblig:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0b4ea2"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#fff"/></svg>`,
+danger:`<svg viewBox="0 0 100 100"><polygon points="50,8 96,90 4,90" fill="#d7141a"/><polygon points="50,25 81,80 19,80" fill="#fff"/><rect x="46" y="40" width="8" height="24" fill="#111"/><rect x="46" y="68" width="8" height="7" fill="#111"/></svg>`,
+ab1:`<svg viewBox="0 0 100 100"><polygon points="50,8 96,90 4,90" fill="#d7141a"/><polygon points="50,25 81,80 19,80" fill="#fff"/><path d="M38 46 L62 74 M62 46 L38 74" stroke="#111" stroke-width="7"/></svg>`,
+prio:`<svg viewBox="0 0 100 100"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#111" stroke-width="2"/><polygon points="50,16 84,50 50,84 16,50" fill="#f6c400"/></svg>`,
+stat:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d7141a"/><circle cx="50" cy="50" r="35" fill="#0b4ea2"/><path d="M26 26 L74 74" stroke="#d7141a" stroke-width="10"/></svg>`,
+feu:`<svg viewBox="0 0 100 100"><rect x="32" y="4" width="36" height="92" rx="10" fill="#222"/><circle cx="50" cy="22" r="11" fill="#4a1414"/><circle cx="50" cy="50" r="11" fill="#ffa500"/><circle cx="50" cy="78" r="11" fill="#123d22"/></svg>`,
+ligne:`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#444"/><rect x="47" y="0" width="6" height="100" fill="#fff"/><rect x="58" y="56" width="16" height="30" rx="4" fill="#0b4ea2"/></svg>`,
+ronds:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0b4ea2"/><g fill="none" stroke="#fff" stroke-width="7"><path d="M50 24 A26 26 0 0 1 76 50"/><path d="M76 50 A26 26 0 0 1 50 76"/><path d="M50 76 A26 26 0 0 1 24 50"/></g><g fill="#fff"><polygon points="79,40 86,54 70,52"/><polygon points="40,79 54,86 52,70"/><polygon points="21,60 14,46 30,48"/></g></svg>`
+};
+const Q=window.MOTO_Q;;
+Object.assign(S,window.MOTO_S||{});
+const L="ABCD",app=document.getElementById('app');
+const sg=(k,n)=>!k?'':(k==='lim'?S.lim(n):S[k]);
+const LES=window.MOTO_LES;
+let ord=[],ans=[],i=0;
+function home(){
+  app.innerHTML=`<div class="card"><h2 style="font-size:32px">Choisis une leçon</h2><p class="note">Ces cours concernent le <strong>permis moto (A1, A2, A)</strong> et l'épreuve théorique moto (ETM). Lis les leçons, puis teste-toi avec le questionnaire.</p>
+  <div class="grid">${LES.map((l,k)=>`<a class="les" href="#lecon-${k+1}"><b>${k+1}</b><span>${l.n}<small>${l.t} · ${l.s.length} situation${l.s.length>1?'s':''}</small></span></a>`).join('')}</div>
+  <div class="quizcta"><div><h2>Questionnaire de 20 questions</h2><p class="note" style="margin:4px 0 0">Sur tous les thèmes, avec l'explication de tes fautes à la fin.</p></div><a class="btn" href="#questionnaire" style="display:inline-flex;align-items:center;text-decoration:none">Commencer</a></div></div>`;
+}
+function lesson(k){
+  const l=LES[k];if(!l)return home();
+  app.innerHTML=`<div class="card"><a href="#">← Toutes les leçons</a><div class="lh" style="margin-top:12px"><b>${k+1}</b><h2>${l.n}</h2></div><p class="note">Thème : ${l.t} · permis moto (A1, A2, A)</p>
+  ${l.s.map(s=>`<div class="sit ${s.k?'':'nosign'}">${s.k?`<div class="sg" aria-hidden="true">${sg(s.k,s.n)}</div>`:''}<div><h3>${s.h}</h3>${s.p}<div class="key"><strong>À retenir :</strong> ${s.c}</div></div></div>`).join('')}
+  <div class="nav">${k>0?`<a class="btn ghost" href="#lecon-${k}" style="display:inline-flex;align-items:center;text-decoration:none">← Leçon ${k}</a>`:'<span></span>'}${k<LES.length-1?`<a class="btn ghost" href="#lecon-${k+2}" style="display:inline-flex;align-items:center;text-decoration:none">Leçon ${k+2} →</a>`:`<a class="btn" href="#questionnaire" style="display:inline-flex;align-items:center;text-decoration:none">Faire le questionnaire</a>`}</div></div>`;
+}
+function quiz(){const a=Q.map((_,k)=>k);for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}ord=a.slice(0,20);ans=ord.map(()=>null);i=0;showQ()}
+function showQ(){
+  const q=Q[ord[i]],s=sg(q.s,q.n);
+  app.innerHTML=`<div class="card"><div class="pbar"><i style="width:${i/20*100}%"></i></div><p class="note" style="margin:0 0 12px">Question ${i+1} / 20</p>
+  <div class="q ${s?'':'nosign'}">${s?`<div class="sign" aria-hidden="true">${s}</div>`:''}<div><div class="theme">${q.t}</div><p class="qt">${q.q}</p></div></div>
+  <div class="opts">${q.o.map((o,k)=>`<button class="opt ${ans[i]===k?'on':''}" data-k="${k}"><b>${L[k]}</b><span>${o}</span></button>`).join('')}</div>
+  <div class="nav">${i?'<button class="btn ghost" id="prev">Précédente</button>':'<span></span>'}<button class="btn" id="next" ${ans[i]===null?'disabled':''}>${i<19?'Suivante':'Voir la correction'}</button></div></div>`;
+}
+function result(){
+  const ko=ord.map((qi,k)=>({q:Q[qi],r:ans[k]})).filter(x=>x.r!==x.q.a[0]);const n=20-ko.length;
+  app.innerHTML=`<div class="card res"><div class="big ${n>=17?'pass':'fail'}">${n}/20</div><h2 style="font-size:30px;margin-top:6px">${n===20?'Parfait, aucune faute !':n>=17?'Très bien, tu maîtrises !':n>=12?'Pas mal, encore un peu de révision':'Relis les leçons et réessaie'}</h2>
+  <div class="nav" style="justify-content:center"><button class="btn" id="again">Nouveau questionnaire</button><a class="btn ghost" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Retour aux leçons</a></div></div>
+  ${ko.length?`<h2 style="font-size:28px;margin-top:26px">Tes ${ko.length} faute${ko.length>1?'s':''} expliquée${ko.length>1?'s':''}</h2><div class="rev">${ko.map(x=>{const li=LES.findIndex(l=>l.t===x.q.t);return `<div class="item"><h3>${x.q.q}</h3><p>✘ Ta réponse : ${x.q.o[x.r]}</p><p><strong>Bonne réponse : ${x.q.o[x.q.a[0]]}</strong></p><p class="ex">${x.q.e}</p>${li>=0?`<p><a href="#lecon-${li+1}">Revoir la leçon ${li+1} : ${LES[li].n}</a></p>`:''}</div>`}).join('')}</div>`:''}`;
+}
+app.addEventListener('click',ev=>{
+  const o=ev.target.closest('.opt');if(o){ans[i]=+o.dataset.k;showQ();return}
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='next'){if(i<19){i++;showQ()}else{result()}window.scrollTo(0,0)}
+  else if(b.id==='prev'){i--;showQ()}
+  else if(b.id==='again'){quiz();window.scrollTo(0,0)}
+});
+function route(){const h=location.hash.slice(1);const m=h.match(/^lecon-(\d+)$/);
+  if(m)lesson(+m[1]-1);else if(h==='questionnaire')quiz();else home();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
