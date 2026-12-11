@@ -4,88 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JMB — projets de Remy</title>
-<meta name="claude:search" content="JMB, le site perso de Remy : une page sobre et moderne qui présente ses projets en grands panneaux avec un aperçu dessiné. On y trouve un aide au code de la route en ligne et La Boutique des Bacs, une vente de doudounes pour un voyage de classe. Style épuré, gros titres, fond clair ou sombre.">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="JMB, le site de Remy, élève au CIFA : choisis ton projet, La Boutique des Bacs ou l'Aide au code de la route.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sobre et sûr de lui, comme une page produit
-   IDEA: une vitrine de lancement produit, un grand panneau par projet
-   PICTURE: dans chaque panneau, un aperçu dessiné du projet (écran de l'examen, doudoune et post Instagram)
-   COLOUR and TYPE: blanc, encre presque noire, vermillon en accent ; Manrope très gras
-   LAYOUT: barre fine, grand titre, panneaux pleine largeur alternés, pied de page */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f12);--soft:light-dark(#f4f4f6,#17181d);--ink:light-dark(#111216,#f2f2f5);--mut:light-dark(#5d606b,#a2a5b1);--acc:#ff4d2e;--line:light-dark(#e6e6ea,#262830)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: un menu de jeu vidéo rétro, fun mais lisible
+   IDEA: l'écran « choisis ton monde » d'un jeu de plateforme
+   PICTURE: ciel bleu, nuages en pixels, sol d'herbe et de terre, deux mondes à choisir
+   COLOUR and TYPE: ciel #6fb8ff, herbe #4caf3d, terre #6b4a2b, encre #1b3a63, jaune #ffd23f ; Press Start 2P + VT323
+   LAYOUT: barre de menu, titre centré, deux cartes « monde », sol en bas */
+:root{--sky:#6fb8ff;--ink:#1b3a63;--grass:#4caf3d;--dirt:#6b4a2b;--gold:#ffd23f;--card:#1b1b1b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.04;text-wrap:balance;margin:0;letter-spacing:-.02em}
-.wrap{max-width:1180px;margin:auto;padding-inline:max(5vw,16px)}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+body{margin:0;background:var(--sky);color:#fff;font:24px/1.25 VT323,ui-monospace,monospace;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;margin:0;line-height:1.45}
+a{color:#fff}
+a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:20px}
-.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
-.logo i{font-style:normal;color:var(--acc)}
-.nav a.l{color:var(--mut);text-decoration:none;font-weight:500;padding:10px 4px}
-.hero{padding-block:clamp(40px,8vw,110px) clamp(30px,5vw,60px)}
-.hero h1{font-size:clamp(44px,8vw,96px);font-weight:800;max-width:11em}
-.hero h1 span{color:var(--acc)}
-.hero p{font-size:clamp(18px,2vw,21px);color:var(--mut);max-width:32em;margin:22px 0 0}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.cloud{position:absolute;opacity:.9;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:drift linear infinite}
+@media(max-width:600px){.cloud{opacity:.55}.cloud:nth-child(2){display:none}}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
+nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px)}
+.logo{font-family:"Press Start 2P";font-size:clamp(18px,2.4vw,24px);text-decoration:none;text-shadow:4px 4px 0 var(--ink)}
+.logo span{color:var(--gold)}
+nav .m{display:flex;gap:24px;font-size:26px}
+nav .m a{text-decoration:none;text-shadow:2px 2px 0 var(--ink)}
+nav .m a:hover{color:var(--gold)}
 </style>
-<div class="wrap">
-  <nav class="nav"><a class="logo" href="#">JMB<i>.</i></a><a class="l" href="#projets">Projets</a></nav>
-  <header class="hero"><h1>Des idées qui deviennent <span>des vrais projets.</span></h1>
-  <p>Moi c'est Remy, élève au CIFA. Voici ce que j'ai créé.</p></header>
+<div class="sky" aria-hidden="true">
+  <div class="cloud" style="top:96px;animation-duration:70s;animation-delay:-20s"></div>
+  <div class="cloud" style="top:190px;animation-duration:95s;animation-delay:-60s;transform:scale(.7)"></div>
+  <div class="cloud" style="top:70px;animation-duration:120s;animation-delay:-95s"></div>
 </div>
+<nav><a class="logo" href="/">JMB<span>.</span></a><div class="m"><a href="#mondes">&gt; Projets</a><a href="#joueur">&gt; Joueur</a></div></nav>
 
 <style>
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,5vw,64px);border-top:1px solid var(--line)}
-.proj.rev .txt{order:2}
-.num{font-weight:700;color:var(--acc);font-size:15px}
-.proj h2{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin-top:8px}
-.proj p{color:var(--mut);margin:16px 0 0;max-width:30em}
-.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
-.pts li{display:flex;gap:10px;align-items:baseline}
-.pts li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translateY(-2px)}
-.go{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;margin-top:26px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;transition:background .2s}
-.go:hover{background:var(--acc);color:#fff}
-.gos{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.gos .go{margin-top:0}.go.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}.go.alt:hover{border-color:var(--acc)}
-.vis{background:var(--soft);border-radius:28px;aspect-ratio:5/4;display:grid;place-items:center;padding:clamp(18px,3vw,36px);overflow:hidden}
-.vis svg{width:100%;height:100%}
-.vis.road{padding:0}
-.vis.photo{background:var(--bg);padding:clamp(10px,2vw,24px)}.vis.photo{position:relative}.vis .hit{position:absolute;top:7%;bottom:10%;left:50%;transform:translateX(-50%);display:block;transition:transform .2s}.vis .hit img{display:block;height:100%;width:auto}.vis .hit::after{content:"";position:absolute;left:50%;bottom:-4%;width:80%;height:6%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);border-radius:50%;z-index:-1}.vis .hit.on{transform:translateX(-50%) scale(1.02)}.vis .hit.off{cursor:default}
-
-@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj .vis{order:-1}.proj.rev .txt{order:0}}
+header{position:relative;z-index:2;text-align:center;padding:clamp(10px,3vw,30px) max(5vw,16px) 0}
+header h1{font-size:clamp(22px,4.2vw,46px);text-shadow:6px 6px 0 var(--ink)}
+header p{margin:16px 0 0;font-size:clamp(24px,2.6vw,30px);color:var(--ink)}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 </style>
-<main class="wrap" id="projets">
-  <section class="proj">
-    <div class="txt"><div class="num">Projet 01</div><h2>La Boutique des Bacs</h2>
-      <p>Un site vitrine pour la vente de doudounes à l'effigie du CIFA.</p>
-      <a class="go" href="/boutique/">Voir la boutique <span aria-hidden="true">→</span></a></div>
-    <div class="vis photo"><a class="hit" href="/boutique/" aria-label="Ouvrir le site de La Boutique des Bacs"><img src="doudoune.webp?v=4" alt="Doudoune sans manches noire avec le logo CIFA" width="390" height="651"></a></div>
-  </section>
-  <section class="proj rev">
-    <div class="txt"><div class="num">Projet 02</div><h2>Aide au code de la route</h2>
-      <p>Un entraînement au code en ligne pour le <strong>permis B (voiture)</strong>, avec un examen blanc et des cours pour réviser.</p>
-      <ul class="pts"><li>40 questions tirées au hasard parmi 103</li><li>30 secondes par question, comme à l'examen</li><li>Note sur 40 et correction détaillée à la fin</li><li>11 leçons par thème et un questionnaire de 20 questions</li></ul>
-      <a class="go" id="codeLink" href="/aide-code/">Découvrir le projet <span aria-hidden="true">→</span></a></div>
-    <div class="vis photo"><a class="hit" href="/aide-code/" aria-label="Découvrir l'aide au code de la route"><img src="code-route.webp" alt="Panneau rond rouge Code de la Route" width="391" height="391"></a></div>
-  </section>
+<header><h1>CHOISIS TON PROJET</h1><p>Remy · élève au CIFA · <span class="blink">▶</span> appuie sur un monde</p></header>
+
+<style>
+main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);max-width:1080px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
+.world{background:var(--card);border:6px solid #fff;box-shadow:10px 10px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .12s}
+.world:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
+.tag{font-family:"Press Start 2P";font-size:12px;color:var(--gold)}
+.world h2{font-size:clamp(15px,1.7vw,19px)}
+.world p{margin:0;color:#d4d4d4}
+.pic{position:relative;height:clamp(220px,26vw,300px);display:flex;justify-content:center;align-items:flex-end;background:repeating-linear-gradient(0deg,#242424 0 8px,#1f1f1f 8px 16px);border:4px solid #333}
+.hit{position:relative;display:block;height:92%;transition:transform .2s}
+.hit img{display:block;height:100%;width:auto;max-width:100%;image-rendering:auto}
+.hit.on{transform:scale(1.04)}.hit.off{cursor:default}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:12px;box-shadow:4px 4px 0 #8a6d00}
+.go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="mondes">
+  <article class="world">
+    <span class="tag">MONDE 1</span>
+    <div class="pic"><a class="hit" href="/boutique/" aria-label="Entrer dans La Boutique des Bacs"><img src="doudoune.webp" alt="Doudoune sans manches noire avec le logo CIFA" width="390" height="651"></a></div>
+    <h2>La Boutique des Bacs</h2>
+    <p>Un site vitrine pour la vente de doudounes à l'effigie du CIFA.</p>
+    <a class="go" href="/boutique/">ENTRER ▶</a>
+  </article>
+  <article class="world">
+    <span class="tag">MONDE 2</span>
+    <div class="pic"><a class="hit" href="/aide-code/" aria-label="Entrer dans l'Aide au code de la route"><img src="code-route.webp" alt="Panneau rond Code de la Route" width="391" height="391" style="height:78%;align-self:center"></a></div>
+    <h2>Aide au code de la route</h2>
+    <p>Des cours et un examen blanc pour le permis B (voiture).</p>
+    <a class="go" href="/aide-code/">ENTRER ▶</a>
+  </article>
 </main>
 
 <style>
-footer{border-top:1px solid var(--line);margin-top:20px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:28px;color:var(--mut);font-size:15px}
-footer b{color:var(--ink)}footer i{font-style:normal;color:var(--acc)}
+.player{position:relative;z-index:2;max-width:1080px;width:100%;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,6vw,60px)}
+.player div{background:rgba(27,58,99,.88);border:6px solid #fff;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.player b{font-family:"Press Start 2P";font-weight:400;font-size:14px;color:var(--gold)}
+.player p{margin:0;flex:1 1 300px}
+.ground{position:relative;z-index:1;margin-top:auto;height:150px;background:
+ linear-gradient(var(--grass) 0 26px,#3d9132 26px 34px,transparent 34px),
+ repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.12) 30px 32px),
+ repeating-linear-gradient(0deg,var(--dirt) 0 28px,#5d3f24 28px 32px)}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,var(--grass) 0 16px,transparent 16px 32px)}
+footer{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:22px;color:#f0e0c8}
+footer a{color:var(--gold)}
 </style>
-<footer><div class="wrap"><span><b>JMB<i>.</i></b> — fait par Remy</span><a href="#" style="color:var(--ink)">Haut de page ↑</a></div></footer>
+<section class="player" id="joueur"><div><b>JOUEUR 1</b><p>Remy, élève au CIFA d'Auxerre. Je crée des sites et des outils pour mes projets de classe.</p></div></section>
+<div class="ground"><footer>© 2026 JMB · fait par Remy</footer></div>
 
 <script>
-{}
-
 {
-for(const a of document.querySelectorAll('.vis .hit')){
+for(const a of document.querySelectorAll('.hit')){
   const img=a.querySelector('img');let data=null,cw=0,ch=0;
   const prep=()=>{try{const c=document.createElement('canvas');cw=c.width=img.naturalWidth;ch=c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);data=x.getImageData(0,0,cw,ch).data}catch(e){data=null}};
   if(img.complete)prep();else img.addEventListener('load',prep);
