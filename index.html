@@ -54,7 +54,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .vis{background:var(--soft);border-radius:28px;aspect-ratio:5/4;display:grid;place-items:center;padding:clamp(18px,3vw,36px);overflow:hidden}
 .vis svg{width:100%;height:100%}
 .vis.road{padding:0}
-.vis.photo{background:var(--bg);padding:clamp(10px,2vw,24px)}.vis .hit{display:block;width:55%;max-height:70%;margin:auto;transition:transform .2s}.vis .hit img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}.vis .hit.on{transform:scale(1.02)}.vis .hit.off{cursor:default}
+.vis.photo{background:var(--bg);padding:clamp(10px,2vw,24px)}.vis.photo{position:relative}.vis .hit{position:absolute;top:7%;bottom:10%;left:50%;transform:translateX(-50%);display:block;transition:transform .2s}.vis .hit img{display:block;height:100%;width:auto}.vis .hit::after{content:"";position:absolute;left:50%;bottom:-4%;width:80%;height:6%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);border-radius:50%;z-index:-1}.vis .hit.on{transform:translateX(-50%) scale(1.02)}.vis .hit.off{cursor:default}
 
 @media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj .vis{order:-1}.proj.rev .txt{order:0}}
 </style>
