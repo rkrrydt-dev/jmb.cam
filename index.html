@@ -169,6 +169,7 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
 #adm{width:44px;height:36px;margin-right:-12px;flex:none;padding:0;border:0;background:none;opacity:0;cursor:default}
 #admbar{margin-left:auto;font:10px "Press Start 2P",monospace;color:#1b1b1b;background:var(--gold);padding:6px 8px;box-shadow:3px 3px 0 #8a6d00}
 #admbar[hidden]{display:none}
+#admtout{background:#8b1d1d!important;color:#fff!important}
 #admbar button{font:inherit;background:#1b1b1b;color:var(--gold);border:0;padding:3px 6px;cursor:pointer}
 .top li .del{border:0;background:#8b1d1d;color:#fff;font:10px "Press Start 2P",monospace;padding:3px 6px;cursor:pointer}
 .top .rst{margin-left:10px;border:0;background:#8b1d1d;color:#fff;font:9px "Press Start 2P",monospace;padding:4px 6px;cursor:pointer;vertical-align:middle}
@@ -200,7 +201,7 @@ footer a{color:var(--gold)}
 <span class="minerai" aria-hidden="true" style="left:9%;top:82%;background:#ffd23f;box-shadow:10px 10px #e0a800,-10px 10px #ffd23f"></span>
 <span class="minerai" aria-hidden="true" style="right:6%;top:62%;background:#222;box-shadow:10px 0 #333,10px 10px #222,20px 0 #2a2a2a"></span>
 <span class="minerai" aria-hidden="true" style="right:12%;top:86%;background:#d9534f;box-shadow:10px 0 #b03a36,0 10px #b03a36"></span>
-<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admout">QUITTER</button></span></div>
+<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admtout">RESET LES 2 JEUX</button> <button id="admout">QUITTER</button></span></div>
 <div class="jeux">
 <section class="snake" aria-label="Mini-jeu Snake">
   <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
@@ -318,8 +319,9 @@ window.JMBScores=(()=>{
   document.addEventListener('click',async e=>{const b=e.target.closest('.top .del');if(!b||!admin)return;const jeu=b.closest('.top').dataset.jeu,nom=b.dataset.nom;if(!confirm('Supprimer '+nom+' du classement '+(jeu==='snake'?'Snake':'Doudoune')+' ?'))return;const d=await call({action:'del',jeu,nom,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')});
   async function reset(jeu){if(!confirm('Vider tout le classement '+(jeu==='snake'?'Snake':'Doudoune')+' ? Les parties de tous les joueurs repartiront de zéro.'))return;const d=await call({action:'reset',jeu,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')}
   async function connexion(){if(admin){if(confirm('Quitter le mode admin ?'))deco();return}const pw=prompt('Mot de passe admin');if(!pw)return;const d=await call({action:'login',cle:pw});if(d&&d.admin){admin=pw;try{localStorage.setItem('jmb-admin',pw)}catch(e){}show(d);window.dispatchEvent(new Event('jmb-admin'))}else alert('Mot de passe incorrect.')}
+  async function resetTout(){if(!confirm('Vider les classements Snake ET Doudoune ? Les parties de tous les joueurs repartiront de zéro.'))return;const a=await call({action:'reset',jeu:'snake',cle:admin}),b=await call({action:'reset',jeu:'doudoune',cle:admin});if(a&&a.admin&&b&&b.admin)show(b);else alert('Action refusée.')}
   function deco(){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}if(dernier)show(dernier);bar.hidden=true;window.dispatchEvent(new Event('jmb-admin'))}
-  document.getElementById('adm').addEventListener('click',connexion);document.getElementById('admout').addEventListener('click',deco);
+  document.getElementById('adm').addEventListener('click',connexion);document.getElementById('admout').addEventListener('click',deco);document.getElementById('admtout').addEventListener('click',resetTout);
   function off(){for(const ol of document.querySelectorAll('.top ol'))ol.innerHTML='<li class="vide">Classement bientôt disponible.</li>'}
   async function call(q,keep){if(!URL_SCORES)return null;try{const r=await fetch(URL_SCORES+'?'+new URLSearchParams(q),{keepalive:!!keep});return await r.json()}catch(e){return null}}
   async function charger(){if(!URL_SCORES)return off();const d=await call(admin?{action:'login',cle:admin}:{action:'top'});if(d){if(admin&&!d.admin){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}}show(d)}}
