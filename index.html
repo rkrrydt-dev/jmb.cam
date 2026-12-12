@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JMB — projets de Remy</title>
-<meta name="description" content="JMB : choisis ton projet, La Boutique des Bacs ou l'Aide au code de la route.">
+<meta name="description" content="JMB : choisis ton projet, La Boutique des Bacs, l'Aide au code de la route, JMB Compta ou le Pixel Art Minecraft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: un menu de jeu vidéo rétro, fun mais lisible
    IDEA: l'écran « choisis ton monde » d'un jeu de plateforme
-   PICTURE: ciel bleu, nuages en pixels, sol d'herbe et de terre, trois mondes à choisir
+   PICTURE: ciel bleu, nuages en pixels, sol d'herbe et de terre, quatre mondes à choisir
    COLOUR and TYPE: ciel #6fb8ff, herbe #4caf3d, terre #6b4a2b, encre #1b3a63, jaune #ffd23f ; Press Start 2P + VT323
    LAYOUT: barre de menu, titre centré, trois cartes « monde », sol en bas */
 :root{--sky:#6fb8ff;--ink:#1b3a63;--grass:#4caf3d;--dirt:#6b4a2b;--gold:#ffd23f;--card:#1b1b1b}
@@ -75,7 +75,7 @@ header p{margin:16px 0 0;font-size:clamp(24px,2.6vw,30px);color:var(--ink)}
 <header><h1>CHOISIS TON PROJET</h1><p><span class="blink">▶</span> appuie sur un monde</p></header>
 
 <style>
-main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);max-width:1180px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
+main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);max-width:1400px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
 .world{background:var(--card);border:6px solid #fff;box-shadow:10px 10px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .12s}
 .world:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
 .tag{font-family:"Press Start 2P";font-size:12px;color:var(--gold)}
@@ -85,11 +85,11 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
 .hit{position:relative;display:block;height:92%;transition:transform .2s}
 .hit img{display:block;height:100%;width:auto;max-width:100%;image-rendering:auto}
 .hit.on{transform:scale(1.04)}.hit.off{cursor:default}
-.go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:12px;box-shadow:4px 4px 0 #8a6d00}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:12px;box-shadow:4px 4px 0 #8a6d00}
 .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
 .go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
-@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main .world:last-child{grid-column:1/-1;max-width:calc(50% - clamp(10px,1.5vw,18px));justify-self:center;width:100%}}
-@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}main .world:last-child{max-width:none}}
+@media(max-width:1180px){main{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="mondes">
   <article class="world">
@@ -112,6 +112,13 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,min
     <h2>JMB Compta</h2>
     <p>Un logiciel de comptabilité pour micro-entrepreneurs et TPE, en ligne ou hors ligne.</p>
     <a class="go" href="/compta/">ENTRER ▶</a>
+  </article>
+  <article class="world">
+    <span class="tag">MONDE 4</span>
+    <div class="pic"><a class="hit" href="/pixel-art/" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%" aria-label="Entrer dans Pixel Art Minecraft"><img src="pixel-art.webp" alt="Tableau en pixel art d'un coucher de soleil" width="384" height="384" style="width:auto;height:84%;max-width:94%;object-fit:contain;image-rendering:pixelated"></a></div>
+    <h2>Pixel Art Minecraft</h2>
+    <p>Transforme une photo en pixel art de blocs, à télécharger pour Minecraft.</p>
+    <a class="go" href="/pixel-art/">ENTRER ▶</a>
   </article>
 </main>
 

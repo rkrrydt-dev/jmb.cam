@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Art Minecraft — JMB</title>
+<meta name="description" content="Transforme une photo en pixel art avec des blocs Minecraft, puis télécharge-la en PNG, en .litematic (Litematica) ou en .schem (WorldEdit).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un atelier de jeu rétro, direct et fun
+   IDEA: une table de craft : la photo entre, le pixel art sort
+   PICTURE: l'aperçu en blocs, grand, au centre
+   COLOUR and TYPE: nuit #1b1b1b, terre #6b4a2b, or #ffd23f, ciel #6fb8ff ; Press Start 2P + VT323
+   LAYOUT: réglages à gauche, aperçu à droite, liste des blocs dessous */
+:root{--ink:#1b3a63;--gold:#ffd23f;--card:#1b1b1b;--dirt:#6b4a2b;--line:#3a3a3a;--mut:#c9c9c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#262019 repeating-linear-gradient(0deg,#2b241c 0 16px,#262019 16px 32px);color:#fff;font:22px/1.25 VT323,ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;margin:0;line-height:1.45}
+a{color:#fff}
+button,input,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:#6fb8ff;border-bottom:8px solid #4caf3d;box-shadow:0 8px 0 var(--dirt);padding:16px max(5vw,16px) 26px}
+.top .in{max-width:1240px;margin:auto}
+.top a.back{color:var(--ink);text-decoration:none;font-size:22px}
+.top h1{color:#fff;font-size:clamp(20px,3.6vw,38px);text-shadow:5px 5px 0 var(--ink);margin-top:10px}
+.top p{color:var(--ink);margin:10px 0 0;font-size:clamp(22px,2.4vw,27px);max-width:46em}
+main{max-width:1240px;margin:auto;padding:32px max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:5px solid #fff;box-shadow:8px 8px 0 #000;padding:18px}
+.box h2{font-size:13px;color:var(--gold);margin-bottom:12px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:4px dashed #777;padding:22px 12px;cursor:pointer;color:var(--mut);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--gold);background:#2a2a1a}
+.drop b{font-family:"Press Start 2P";font-size:11px;color:#fff}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.champ{margin-top:16px}
+.champ>span{display:flex;justify-content:space-between;color:var(--mut)}
+.champ>span output{color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 0}
+.chk{display:flex;gap:10px;align-items:center;margin-top:6px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;border:3px solid var(--line);padding:6px 4px;background:#262626}
+.seg input:checked+span{border-color:var(--gold);background:#3a3410;color:var(--gold)}
+.dl{display:grid;gap:10px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 14px;background:var(--gold);color:#1b1b1b;border:0;cursor:pointer;font-family:"Press Start 2P";font-size:11px;box-shadow:4px 4px 0 #8a6d00;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
+.btn.alt{background:#6fb8ff;box-shadow:4px 4px 0 #2d5f94}
+.btn.alt:hover{box-shadow:6px 6px 0 #2d5f94}
+.btn.alt2{background:#7bd36a;box-shadow:4px 4px 0 #3e7d33}
+.btn.alt2:hover{box-shadow:6px 6px 0 #3e7d33}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.note{color:var(--mut);font-size:19px;margin:8px 0 0}
+.view{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;background:#111 repeating-conic-gradient(#1d1d1d 0 25%,#151515 0 50%) 0 0/24px 24px;border:4px solid #333;min-height:360px;display:grid;place-items:center;overflow:auto;padding:12px}
+.stage canvas{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+.vide{color:#888;text-align:center;padding:30px}
+.vide .px{font-size:12px;color:#aaa;display:block;margin-bottom:10px}
+.info{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut)}
+.info b{color:#fff;font-weight:400}
+.bulle{position:fixed;pointer-events:none;z-index:9;background:#000;border:3px solid var(--gold);padding:2px 10px;font-size:20px;display:none;white-space:nowrap}
+.cmp{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cmp .chk{margin:0}
+.blocs{margin-top:24px;grid-column:1/-1}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
+.liste div{display:flex;gap:10px;align-items:center;border:3px solid var(--line);background:#222;padding:6px 10px}
+.liste i{flex:none;width:26px;height:26px;border:2px solid #000}
+.liste span{flex:1;line-height:1}
+.liste small{display:block;color:#999;font-size:16px}
+.liste em{font-style:normal;color:var(--gold);text-align:right;line-height:1}
+.aide{grid-column:1/-1}
+.aide ol{margin:6px 0 0;padding-left:28px;color:var(--mut)}
+.aide li{margin:4px 0}
+.aide code{color:var(--gold);font-family:VT323,monospace}
+.aide .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.aide h3{font-size:12px;margin-top:6px}
+footer{border-top:4px solid #000;background:#1b1b1b;color:#999;font-size:20px}
+footer .in{max-width:1240px;margin:auto;padding:18px max(5vw,16px)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" href="/">← jmb.cam</a>
+  <h1>PIXEL ART MINECRAFT</h1>
+  <p>Importe une photo, elle devient un pixel art fait de blocs Minecraft. Télécharge-le en image ou en schématique pour le construire dans ton monde.</p>
+</div></header>
+
+<main>
+  <div style="display:grid;gap:24px">
+    <section class="box">
+      <h2>1. TA PHOTO</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="fichier" accept="image/*">
+        <b>CHOISIR UNE PHOTO</b>
+        <span>ou glisse-la ici</span>
+      </label>
+      <p class="note">La photo reste sur ton appareil : rien n'est envoyé sur internet.</p>
+    </section>
+    <section class="box">
+      <h2>2. RÉGLAGES</h2>
+      <div class="champ"><span>Largeur <output id="oLarg">64 blocs</output></span><input type="range" id="larg" min="8" max="256" step="1" value="64"></div>
+      <div class="champ"><span>Luminosité <output id="oLum">0</output></span><input type="range" id="lum" min="-50" max="50" value="0"></div>
+      <div class="champ"><span>Contraste <output id="oCon">0</output></span><input type="range" id="con" min="-50" max="50" value="0"></div>
+      <div class="champ"><span>Saturation <output id="oSat">0</output></span><input type="range" id="sat" min="-100" max="100" value="0"></div>
+      <div class="champ"><span>Blocs utilisés</span>
+        <label class="chk"><input type="checkbox" class="pal" value="beton" checked> Béton</label>
+        <label class="chk"><input type="checkbox" class="pal" value="laine" checked> Laine</label>
+        <label class="chk"><input type="checkbox" class="pal" value="terre" checked> Terre cuite</label>
+        <label class="chk"><input type="checkbox" class="pal" value="autres"> Autres blocs (pierre, bois, minerais…)</label>
+      </div>
+      <div class="champ"><span>Tramage (dégradés plus doux)</span>
+        <label class="chk"><input type="checkbox" id="tram"> Activer le tramage</label>
+      </div>
+      <div class="champ"><span>Sens de construction</span>
+        <div class="seg">
+          <label><input type="radio" name="sens" value="mur" checked><span>Debout (mur)</span></label>
+          <label><input type="radio" name="sens" value="sol"><span>À plat (sol)</span></label>
+        </div>
+      </div>
+    </section>
+    <section class="box">
+      <h2>3. TÉLÉCHARGER</h2>
+      <div class="dl">
+        <button class="btn" id="dLite" disabled>.LITEMATIC</button>
+        <button class="btn alt2" id="dSchem" disabled>.SCHEM</button>
+        <button class="btn alt" id="dPng" disabled>IMAGE PNG</button>
+      </div>
+      <p class="note">.litematic pour Litematica, .schem pour WorldEdit. Compatible Minecraft 1.20 et plus récent.</p>
+    </section>
+  </div>
+
+  <section class="box view">
+    <h2>APERÇU EN BLOCS</h2>
+    <div class="stage" id="stage"><div class="vide" id="vide"><span class="px">AUCUNE PHOTO</span>Choisis une photo à gauche pour voir ton pixel art ici.</div><canvas id="apercu" hidden></canvas></div>
+    <div class="cmp">
+      <label class="chk"><input type="checkbox" id="grille"> Afficher la grille</label>
+      <label class="chk"><input type="checkbox" id="orig"> Voir la photo d'origine</label>
+    </div>
+    <div class="info" id="info"></div>
+  </section>
+
+  <section class="box blocs" id="blocs" hidden>
+    <h2>BLOCS NÉCESSAIRES</h2>
+    <p class="note" id="total"></p>
+    <div class="liste" id="liste"></div>
+  </section>
+
+  <section class="box aide">
+    <h2>COMMENT LE METTRE DANS MINECRAFT</h2>
+    <div class="deux">
+      <div><h3>AVEC LITEMATICA (.litematic)</h3><ol>
+        <li>Mets le fichier dans le dossier <code>.minecraft/schematics</code>.</li>
+        <li>En jeu, ouvre le menu de Litematica (touche <code>M</code>), puis « Load Schematics ».</li>
+        <li>Choisis ton pixel art et clique sur « Load ». Il apparaît en hologramme là où tu es.</li>
+        <li>Place les blocs en suivant l'hologramme. La liste des blocs ci-dessus t'aide à tout préparer.</li>
+      </ol></div>
+      <div><h3>AVEC WORLDEDIT (.schem)</h3><ol>
+        <li>Mets le fichier dans <code>config/worldedit/schematics</code> (Fabric/Forge) ou <code>plugins/WorldEdit/schematics</code> (serveur).</li>
+        <li>En jeu, tape <code>//schem load</code> suivi du nom du fichier.</li>
+        <li>Place-toi où tu veux, puis tape <code>//paste</code>.</li>
+        <li>Le pixel art se construit d'un coup (en créatif ou avec les droits WorldEdit).</li>
+      </ol></div>
+    </div>
+  </section>
+</main>
+<div class="bulle" id="bulle"></div>
+<footer><div class="in">Pixel Art Minecraft · un projet <a href="/">JMB.</a> · Minecraft est une marque de Mojang, ce site n'y est pas affilié.</div></footer>
+
+<script>
+{
+// Couleur moyenne de la face de chaque bloc plein (RVB).
+const COUL={white:'blanc',orange:'orange',magenta:'magenta',light_blue:'bleu clair',yellow:'jaune',lime:'vert clair',pink:'rose',gray:'gris',light_gray:'gris clair',cyan:'cyan',purple:'violet',blue:'bleu',brown:'marron',green:'vert',red:'rouge',black:'noir'};
+const BLOCS=[];
+const add=(groupe,id,nom,r,g,b)=>BLOCS.push({groupe,id,nom,rgb:[r,g,b]});
+[['white',207,213,214],['orange',224,97,1],['magenta',169,48,159],['light_blue',36,137,199],['yellow',241,175,21],['lime',94,169,24],['pink',214,101,143],['gray',55,58,62],['light_gray',125,125,115],['cyan',21,119,136],['purple',100,32,156],['blue',45,47,143],['brown',96,60,32],['green',73,91,36],['red',142,33,33],['black',8,10,15]].forEach(([c,r,g,b])=>add('beton',c+'_concrete','Béton '+COUL[c],r,g,b));
+[['white',234,236,237],['orange',241,118,20],['magenta',190,69,180],['light_blue',58,175,217],['yellow',249,198,40],['lime',112,185,26],['pink',238,141,172],['gray',63,68,72],['light_gray',142,142,135],['cyan',21,138,145],['purple',122,42,173],['blue',53,57,157],['brown',114,72,41],['green',85,110,28],['red',161,39,35],['black',21,21,26]].forEach(([c,r,g,b])=>add('laine',c+'_wool','Laine '+COUL[c],r,g,b));
+add('terre','terracotta','Terre cuite',152,94,68);
+[['white',210,178,161],['orange',162,84,38],['magenta',150,88,109],['light_blue',113,109,138],['yellow',186,133,35],['lime',104,118,53],['pink',162,78,79],['gray',58,42,36],['light_gray',135,107,98],['cyan',87,91,91],['purple',118,70,86],['blue',74,60,91],['brown',77,51,36],['green',76,83,42],['red',143,61,47],['black',37,23,17]].forEach(([c,r,g,b])=>add('terre',c+'_terracotta','Terre cuite '+COUL[c],r,g,b));
+[['stone','Pierre',126,126,126],['smooth_stone','Pierre lisse',159,159,159],['cobblestone','Pierre taillée',128,127,128],['andesite','Andésite',136,136,137],['diorite','Diorite',189,188,189],['granite','Granite',149,103,86],['deepslate','Ardoise des abîmes',80,80,82],['blackstone','Roche noire',42,36,41],['calcite','Calcite',223,224,220],['tuff','Tuf',108,109,102],
+ ['oak_planks','Planches de chêne',162,131,79],['spruce_planks','Planches de sapin',115,85,49],['birch_planks','Planches de bouleau',192,175,121],['jungle_planks','Planches de bois tropical',160,115,81],['acacia_planks','Planches d\'acacia',168,90,50],['dark_oak_planks','Planches de chêne noir',67,43,20],['mangrove_planks','Planches de palétuvier',118,54,49],['cherry_planks','Planches de cerisier',227,179,173],['crimson_planks','Planches carmin',101,48,70],['warped_planks','Planches biscornues',43,105,99],
+ ['bricks','Briques',151,98,83],['sandstone','Grès',216,203,155],['red_sandstone','Grès rouge',186,99,29],['snow_block','Bloc de neige',249,254,254],['quartz_block','Bloc de quartz',236,230,223],['bone_block','Bloc d\'os',229,225,207],['clay','Argile',160,166,179],['mud_bricks','Briques de boue',137,103,79],
+ ['gold_block','Bloc d\'or',246,208,61],['iron_block','Bloc de fer',220,220,220],['diamond_block','Bloc de diamant',98,237,228],['emerald_block','Bloc d\'émeraude',42,203,87],['lapis_block','Bloc de lapis-lazuli',30,67,140],['redstone_block','Bloc de redstone',175,24,5],['coal_block','Bloc de charbon',16,15,15],['copper_block','Bloc de cuivre',192,107,79],['oxidized_copper','Cuivre oxydé',82,162,132],['amethyst_block','Bloc d\'améthyste',133,97,191],
+ ['netherrack','Netherrack',97,38,38],['nether_bricks','Briques du Nether',44,21,26],['nether_wart_block','Bloc de verrues du Nether',114,2,2],['warped_wart_block','Bloc de verrues biscornues',22,119,121],['end_stone','Pierre de l\'End',219,222,158],['purpur_block','Bloc de purpur',169,125,169],['obsidian','Obsidienne',15,10,24],
+ ['prismarine','Prismarine',99,156,151],['dark_prismarine','Prismarine sombre',51,91,75],['packed_ice','Glace compactée',141,180,250],['moss_block','Bloc de mousse',89,109,45],['dried_kelp_block','Bloc d\'algues séchées',50,58,38],['honeycomb_block','Bloc de rayon de miel',229,148,29],['shroomlight','Champilampe',240,146,70],['sea_lantern','Lanterne aquatique',172,199,190],['mushroom_stem','Pied de champignon',203,196,185],['red_mushroom_block','Bloc de champignon rouge',200,46,45],['brown_mushroom_block','Bloc de champignon marron',149,111,81]
+].forEach(([id,nom,r,g,b])=>add('autres',id,nom,r,g,b));
+
+// Conversion RVB -> Lab pour comparer les couleurs comme l'œil.
+function lab([r,g,b]){const f=c=>{c/=255;return c>.04045?((c+.055)/1.055)**2.4:c/12.92};const R=f(r),G=f(g),B=f(b);
+  let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;
+  const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=h(x);y=h(y);z=h(z);return[116*y-16,500*(x-y),200*(y-z)]}
+for(const b of BLOCS)b.lab=lab(b.rgb);
+
+const $=id=>document.getElementById(id);
+const cv=$('apercu'),ctx=cv.getContext('2d');
+let img=null,nom='pixel-art',res=null;
+
+function palette(){const g=[...document.querySelectorAll('.pal:checked')].map(x=>x.value);return BLOCS.filter(b=>g.includes(b.groupe))}
+
+function calculer(){
+  if(!img)return;
+  let W=+$('larg').value,H=Math.max(1,Math.round(W*img.naturalHeight/img.naturalWidth));
+  if(H>256){H=256;W=Math.max(1,Math.round(H*img.naturalWidth/img.naturalHeight))}
+  const pal=palette();if(!pal.length){$('info').textContent='Coche au moins un type de blocs.';return}
+  // Réduction de la photo en plusieurs étapes pour garder un bon rendu.
+  let src=img,sw=img.naturalWidth,sh=img.naturalHeight;
+  while(sw/2>W*2&&sh/2>H*2){const c=document.createElement('canvas');c.width=sw=Math.round(sw/2);c.height=sh=Math.round(sh/2);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,sw,sh);src=c}
+  const t=document.createElement('canvas');t.width=W;t.height=H;const x=t.getContext('2d',{willReadFrequently:true});
+  x.imageSmoothingQuality='high';
+  x.filter=`brightness(${100+ +$('lum').value}%) contrast(${100+ +$('con').value}%) saturate(${100+ +$('sat').value}%)`;
+  x.drawImage(src,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,px=new Float32Array(W*H*3),alpha=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++){px[i*3]=d[i*4];px[i*3+1]=d[i*4+1];px[i*3+2]=d[i*4+2];alpha[i]=d[i*4+3]}
+  const cache=new Map(),tram=$('tram').checked,out=new Int16Array(W*H);
+  const proche=(r,g,b)=>{const k=(r<<16)|(g<<8)|b;let v=cache.get(k);if(v!==undefined)return v;const L=lab([r,g,b]);let best=0,bd=1e9;
+    for(let j=0;j<pal.length;j++){const p=pal[j].lab,dl=L[0]-p[0],da=L[1]-p[1],db=L[2]-p[2],dd=dl*dl+da*da+db*db;if(dd<bd){bd=dd;best=j}}cache.set(k,best);return best};
+  const cl=v=>v<0?0:v>255?255:Math.round(v);
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx;if(alpha[i]<128){out[i]=-1;continue}
+    const r=cl(px[i*3]),g=cl(px[i*3+1]),b=cl(px[i*3+2]),j=proche(r,g,b);out[i]=j;
+    if(tram){const c=pal[j].rgb,er=r-c[0],eg=g-c[1],eb=b-c[2];
+      const spread=(dx,dy,f)=>{const X=xx+dx,Y=y+dy;if(X<0||X>=W||Y>=H)return;const k=(Y*W+X)*3;px[k]+=er*f;px[k+1]+=eg*f;px[k+2]+=eb*f};
+      spread(1,0,7/16);spread(-1,1,3/16);spread(0,1,5/16);spread(1,1,1/16)}}
+  res={W,H,pal,out,src:t};
+  dessiner();lister();
+  for(const b of ['dLite','dSchem','dPng'])$(b).disabled=false;
+}
+
+function dessiner(){
+  if(!res)return;const{W,H,pal,out}=res;
+  const z=Math.max(1,Math.min(16,Math.floor(1100/Math.max(W,H)))),grille=$('grille').checked&&z>=4;
+  cv.width=W*z;cv.height=H*z;ctx.clearRect(0,0,cv.width,cv.height);
+  if($('orig').checked){ctx.imageSmoothingEnabled=true;ctx.drawImage(img,0,0,cv.width,cv.height)}
+  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=out[y*W+x];if(j<0)continue;const c=pal[j].rgb;ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.fillRect(x*z,y*z,z,z)}
+  if(grille&&!$('orig').checked){ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=W;x++){ctx.moveTo(x*z+.5,0);ctx.lineTo(x*z+.5,H*z)}for(let y=0;y<=H;y++){ctx.moveTo(0,y*z+.5);ctx.lineTo(W*z,y*z+.5)}ctx.stroke()}
+  cv.hidden=false;$('vide').hidden=true;
+  const n=out.reduce((s,v)=>s+(v>=0),0);
+  $('info').innerHTML=`<span>Taille : <b>${W} × ${H} blocs</b></span><span>Blocs à poser : <b>${n.toLocaleString('fr-FR')}</b></span><span>Sens : <b>${sens()==='mur'?'debout':'à plat'}</b></span>`;
+}
+
+const piles=n=>{const s=Math.floor(n/64),r=n%64;return s?`${s} stack${s>1?'s':''}${r?' + '+r:''}`:String(r)};
+function lister(){
+  const{pal,out}=res,c=new Map();for(const j of out)if(j>=0)c.set(j,(c.get(j)||0)+1);
+  const l=[...c].sort((a,b)=>b[1]-a[1]);
+  $('liste').innerHTML=l.map(([j,n])=>{const b=pal[j];return`<div><i style="background:rgb(${b.rgb})"></i><span>${b.nom}<small>minecraft:${b.id}</small></span><em>${n.toLocaleString('fr-FR')}<small>${piles(n)}</small></em></div>`}).join('');
+  $('total').textContent=`${l.length} sortes de blocs différentes.`;$('blocs').hidden=false;
+}
+
+function charger(f){
+  if(!f||!f.type.startsWith('image/'))return;
+  nom=(f.name.replace(/\.[^.]+$/,'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40))||'pixel-art';
+  const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{img=im;calculer()};im.onerror=()=>alert('Impossible de lire cette image.');im.src=u;
+}
+$('fichier').addEventListener('change',e=>charger(e.target.files[0]));
+const drop=$('drop');
+for(const ev of ['dragenter','dragover'])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')});
+for(const ev of ['dragleave','drop'])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')});
+drop.addEventListener('drop',e=>charger(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f)charger(f)});
+
+let tm=0;const plus=()=>{clearTimeout(tm);tm=setTimeout(calculer,120)};
+const sortie=()=>{$('oLarg').textContent=$('larg').value+' blocs';$('oLum').textContent=$('lum').value;$('oCon').textContent=$('con').value;$('oSat').textContent=$('sat').value};
+for(const id of ['larg','lum','con','sat'])$(id).addEventListener('input',()=>{sortie();plus()});
+for(const el of document.querySelectorAll('.pal,#tram'))el.addEventListener('change',calculer);
+for(const el of document.querySelectorAll('[name=sens]'))el.addEventListener('change',dessiner);
+$('grille').addEventListener('change',dessiner);$('orig').addEventListener('change',dessiner);
+const sens=()=>document.querySelector('[name=sens]:checked').value;
+
+// Nom du bloc sous la souris.
+const bulle=$('bulle');
+cv.addEventListener('mousemove',e=>{if(!res||$('orig').checked)return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*res.W),y=Math.floor((e.clientY-r.top)/r.height*res.H);const j=res.out[y*res.W+x];
+  if(j===undefined||j<0){bulle.style.display='none';return}bulle.textContent=res.pal[j].nom+` (${x+1}, ${y+1})`;bulle.style.display='block';bulle.style.left=(e.clientX+16)+'px';bulle.style.top=(e.clientY+16)+'px'});
+cv.addEventListener('mouseleave',()=>bulle.style.display='none');
+
+// ---------- Écriture NBT (format des fichiers Minecraft) ----------
+const T={byte:1,short:2,int:3,long:4,bytes:7,str:8,list:9,comp:10,ints:11,longs:12};
+const tag=(t,v,sub)=>({t,v,sub});
+const enc=new TextEncoder();
+function nbt(nomRacine,racine){
+  let buf=new Uint8Array(1<<16),dv=new DataView(buf.buffer),p=0;
+  const place=n=>{if(p+n<=buf.length)return;let m=buf.length*2;while(m<p+n)m*=2;const b=new Uint8Array(m);b.set(buf);buf=b;dv=new DataView(buf.buffer)};
+  const u8=v=>{place(1);dv.setInt8(p,v);p+=1},i16=v=>{place(2);dv.setInt16(p,v);p+=2},i32=v=>{place(4);dv.setInt32(p,v);p+=4},
+        i64=v=>{place(8);dv.setBigUint64(p,BigInt.asUintN(64,BigInt(v)));p+=8},
+        str=s=>{const b=enc.encode(s);i16(b.length);place(b.length);buf.set(b,p);p+=b.length};
+  function val(x){switch(x.t){
+    case T.byte:u8(x.v);break;case T.short:i16(x.v);break;case T.int:i32(x.v);break;case T.long:i64(x.v);break;case T.str:str(x.v);break;
+    case T.bytes:i32(x.v.length);place(x.v.length);buf.set(x.v,p);p+=x.v.length;break;
+    case T.ints:i32(x.v.length);for(const n of x.v)i32(n);break;
+    case T.longs:i32(x.v.length);for(const n of x.v)i64(n);break;
+    case T.list:u8(x.sub);i32(x.v.length);for(const e of x.v)val(e);break;
+    case T.comp:for(const[k,e]of Object.entries(x.v)){u8(e.t);str(k);val(e)}u8(0);break}}
+  u8(T.comp);str(nomRacine);val(racine);return buf.slice(0,p);
+}
+async function gzip(bytes){const s=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+const DATA_VERSION=3465; // Minecraft 1.20.1 : les versions plus récentes convertissent toutes seules
+
+function grilleBlocs(){
+  // Renvoie les dimensions (x,y,z) et l'id de bloc de chaque case, dans le sens choisi.
+  const{W,H,pal,out}=res,mur=sens()==='mur',sx=W,sy=mur?H:1,sz=mur?1:H;
+  const ids=['minecraft:air',...new Set([...out].filter(j=>j>=0).map(j=>'minecraft:'+pal[j].id))],idx=new Map(ids.map((s,i)=>[s,i]));
+  const cell=new Uint16Array(sx*sy*sz); // ordre : y, puis z, puis x
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const j=out[py*W+px];if(j<0)continue;const x=px,y=mur?H-1-py:0,z=mur?0:py;cell[(y*sz+z)*sx+x]=idx.get('minecraft:'+pal[j].id)}
+  return{sx,sy,sz,ids,cell};
+}
+function telecharger(bytes,fichier,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=fichier;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+async function litematic(){
+  const{sx,sy,sz,ids,cell}=grilleBlocs(),n=cell.length,bits=Math.max(2,Math.ceil(Math.log2(ids.length)));
+  const longs=new BigUint64Array(Math.ceil(n*bits/64)),B=BigInt(bits);
+  for(let i=0;i<n;i++){const v=BigInt(cell[i]);if(!v)continue;const bi=i*bits,l=bi>>6,o=bi&63;longs[l]|=BigInt.asUintN(64,v<<BigInt(o));if(o+bits>64)longs[l+1]|=v>>BigInt(64-o)}
+  const now=Date.now(),poses=cell.reduce((s,v)=>s+(v>0),0),xyz=(x,y,z)=>tag(T.comp,{x:tag(T.int,x),y:tag(T.int,y),z:tag(T.int,z)});
+  const racine=tag(T.comp,{
+    MinecraftDataVersion:tag(T.int,DATA_VERSION),Version:tag(T.int,6),SubVersion:tag(T.int,1),
+    Metadata:tag(T.comp,{Name:tag(T.str,nom),Author:tag(T.str,'jmb.cam'),Description:tag(T.str,'Pixel art créé sur jmb.cam/pixel-art'),RegionCount:tag(T.int,1),
+      TotalVolume:tag(T.int,n),TotalBlocks:tag(T.int,poses),TimeCreated:tag(T.long,now),TimeModified:tag(T.long,now),EnclosingSize:xyz(sx,sy,sz)}),
+    Regions:tag(T.comp,{[nom]:tag(T.comp,{
+      Position:xyz(0,0,0),Size:xyz(sx,sy,sz),
+      BlockStatePalette:tag(T.list,ids.map(s=>tag(T.comp,{Name:tag(T.str,s)})),T.comp),
+      BlockStates:tag(T.longs,longs),
+      Entities:tag(T.list,[],T.comp),TileEntities:tag(T.list,[],T.comp),PendingBlockTicks:tag(T.list,[],T.comp),PendingFluidTicks:tag(T.list,[],T.comp)})})
+  });
+  telecharger(await gzip(nbt('',racine)),nom+'.litematic','application/octet-stream');
+}
+
+async function schem(){
+  const{sx,sy,sz,ids,cell}=grilleBlocs(),data=[];
+  for(const v of cell){let x=v;while(x>=128){data.push((x&127)|128);x>>>=7}data.push(x)} // même ordre que Sponge : x + z*largeur + y*largeur*longueur
+  const P={};ids.forEach((s,i)=>P[s]=tag(T.int,i));
+  const racine=tag(T.comp,{
+    Version:tag(T.int,2),DataVersion:tag(T.int,DATA_VERSION),
+    Width:tag(T.short,sx),Height:tag(T.short,sy),Length:tag(T.short,sz),Offset:tag(T.ints,[0,0,0]),
+    PaletteMax:tag(T.int,ids.length),Palette:tag(T.comp,P),BlockData:tag(T.bytes,new Uint8Array(data)),
+    BlockEntities:tag(T.list,[],T.comp),Metadata:tag(T.comp,{Name:tag(T.str,nom),Author:tag(T.str,'jmb.cam')})
+  });
+  telecharger(await gzip(nbt('Schematic',racine)),nom+'.schem','application/octet-stream');
+}
+
+function png(){
+  const{W,H,pal,out}=res,z=Math.max(1,Math.floor(1024/Math.max(W,H))),c=document.createElement('canvas');c.width=W*z;c.height=H*z;const x=c.getContext('2d');
+  for(let y=0;y<H;y++)for(let i=0;i<W;i++){const j=out[y*W+i];if(j<0)continue;x.fillStyle=`rgb(${pal[j].rgb})`;x.fillRect(i*z,y*z,z,z)}
+  c.toBlob(b=>telecharger(b,nom+'-pixel-art.png','image/png'),'image/png');
+}
+const sur=f=>async()=>{if(!res)return;try{await f()}catch(e){alert('Le téléchargement a échoué : '+e.message)}};
+$('dLite').onclick=sur(litematic);$('dSchem').onclick=sur(schem);$('dPng').onclick=sur(png);
+window.JMBPixel={calculer,grilleBlocs,nbt,tag,T,litematic,schem,charger,get res(){return res}};
+}
+</script>
+</body>
+</html>
