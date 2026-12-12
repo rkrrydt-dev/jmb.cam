@@ -356,18 +356,27 @@ window.JMBScores=(()=>{
   async function call(q,keep){if(!URL_SCORES)return null;try{const r=await fetch(URL_SCORES+'?'+new URLSearchParams(q),{keepalive:!!keep});return await r.json()}catch(e){return null}}
   async function charger(){if(!URL_SCORES)return off();const d=await call(admin?{action:'login',cle:admin}:{action:'top'});if(d){if(admin&&!d.admin){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}}show(d)}}
   const cle=j=>'jmb-envoye-'+j+'-'+((dernier&&dernier.saison&&dernier.saison[j])||0)+'-'+pseudo.toLowerCase();
+  // Jeton de partie demandé au serveur : sans lui, aucun score n'est accepté (anti-triche).
+  let jeton=null;
+  async function prendreJeton(){const d=await call({action:'jeton'});jeton=d&&d.jeton||null;return jeton}
+  async function ajouter(jeu,score,keep){
+    if(!jeton)await prendreJeton();
+    let d=await call({action:'add',jeu,nom:pseudo,score,jeton:jeton||''},keep);
+    if(d&&d.refus==='jeton'){await prendreJeton();d=await call({action:'add',jeu,nom:pseudo,score,jeton:jeton||''},keep)}
+    return d;
+  }
   async function envoyer(jeu,score,keep){
     const exact=jeu==='doudoune';score=Math.floor(score);if(!(score>0)&&!(exact&&score===0))return;
-    if(exact){if(!pseudo)return;const d=await call({action:'add',jeu,nom:pseudo,score},keep);if(d)show(d);return}
+    if(exact){if(!pseudo)return;const d=await ajouter(jeu,score,keep);if(d)show(d);return}
     try{const k='jmb-best-'+jeu;if(score>(+localStorage.getItem(k)||0))localStorage.setItem(k,score)}catch(e){}
     if(!pseudo){msg.textContent='Entre un pseudo pour apparaître au classement !';return}
     let prev=0;try{prev=+localStorage.getItem(cle(jeu))||0}catch(e){}
     if(score<=prev)return;
-    const d=await call({action:'add',jeu,nom:pseudo,score},keep);
-    if(d){try{localStorage.setItem(cle(jeu),score)}catch(e){}show(d)}
+    const d=await ajouter(jeu,score,keep);
+    if(d){if(!d.refus){try{localStorage.setItem(cle(jeu),score)}catch(e){}}show(d)}
   }
   function rattraper(){for(const j of ['snake']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
-  charger();setInterval(()=>{if(!document.hidden)charger()},4000);
+  prendreJeton();  charger();setInterval(()=>{if(!document.hidden)charger()},4000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
   return{envoyer,charger,live,estAdmin:()=>!!admin};
 })();
