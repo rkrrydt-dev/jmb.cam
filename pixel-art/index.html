@@ -127,6 +127,7 @@ footer .in{max-width:1400px;margin:auto;padding:18px max(4vw,16px)}
       <b>CHOISIR UNE PHOTO</b>
       <span>ou glisse-la ici, ou colle-la avec Ctrl+V</span>
     </label>
+    <button class="mini" id="suppr" hidden style="margin-top:10px;border-color:#8b1d1d">🗑 Supprimer la photo</button>
     <p class="note">La photo reste sur ton appareil : rien n'est envoyé sur internet.</p>
   </section>
 
@@ -284,10 +285,16 @@ function charger(f){
   nom=(f.name.replace(/\.[^.]+$/,'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40))||'pixel-art';
   if(nom==='image')nom='pixel-art';
   const im=new Image();im.onload=()=>{orig=im;rot=0;flip=false;construireBase();crop={x:0,y:0,w:base.width,h:base.height};
-    $('atelier').hidden=false;$('drop').classList.add('petit');$('drop').querySelector('b').textContent='CHANGER DE PHOTO';
+    $('atelier').hidden=false;$('suppr').hidden=false;$('drop').classList.add('petit');$('drop').querySelector('b').textContent='CHANGER DE PHOTO';
     majHauteur();majCadre();calculer();$('atelier').scrollIntoView({behavior:'smooth',block:'start'})};
   im.onerror=()=>alert('Impossible de lire cette image.');im.src=URL.createObjectURL(f);
 }
+$('suppr').onclick=()=>{
+  if(orig)URL.revokeObjectURL(orig.src);
+  orig=null;base=null;res=null;nom='pixel-art';$('fichier').value='';$('photo').removeAttribute('src');
+  cv.width=cv.height=0;$('liste').innerHTML='';$('bannis').innerHTML='';$('info').textContent='';$('total').textContent='';
+  $('atelier').hidden=true;$('suppr').hidden=true;$('drop').classList.remove('petit');$('drop').querySelector('b').textContent='CHOISIR UNE PHOTO';
+};
 function construireBase(){
   const w=orig.naturalWidth,h=orig.naturalHeight,c=document.createElement('canvas'),q=rot%2;c.width=q?h:w;c.height=q?w:h;
   const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/2);if(flip)x.scale(-1,1);x.drawImage(orig,-w/2,-h/2);base=c;
