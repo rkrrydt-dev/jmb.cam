@@ -159,7 +159,8 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .pseudo input{font:22px VT323,monospace;background:#2b1b0e;color:#fff;border:4px solid #fff;padding:4px 10px;width:220px;outline:none}
 .pseudo input:focus{border-color:var(--gold)}
 #pmsg{color:#f0e0c8}
-.pinfo{font-size:19px;color:var(--ink)}.pinfo a{color:var(--ink)}
+.pchamp{display:flex;flex-direction:column;gap:2px}
+.pinfo{font-size:17px;line-height:1;color:#f0e0c8}
 .jeux{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
 .jeux .snake{max-width:none;margin:0}
 @media(max-width:900px){.jeux{grid-template-columns:minmax(0,1fr)}}
@@ -221,7 +222,7 @@ footer a{color:var(--gold)}
 <span class="minerai" aria-hidden="true" style="left:9%;top:82%;background:#ffd23f;box-shadow:10px 10px #e0a800,-10px 10px #ffd23f"></span>
 <span class="minerai" aria-hidden="true" style="right:6%;top:62%;background:#222;box-shadow:10px 0 #333,10px 10px #222,20px 0 #2a2a2a"></span>
 <span class="minerai" aria-hidden="true" style="right:12%;top:86%;background:#d9534f;box-shadow:10px 0 #b03a36,0 10px #b03a36"></span>
-<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><span class="pinfo">S'affiche dans le top 5 public · <a href="/mentions-legales/#donnees">tes données</a></span><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admtout">RESET LES 2 JEUX</button> <button id="admout">QUITTER</button></span></div>
+<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><span class="pchamp"><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><small class="pinfo">S'affiche dans le top 5 public</small></span><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admtout">RESET LES 2 JEUX</button> <button id="admout">QUITTER</button></span></div>
 <div class="jeux">
 <section class="snake" aria-label="Mini-jeu Snake">
   <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
@@ -236,7 +237,7 @@ footer a{color:var(--gold)}
   <div class="shop" id="shop"></div></div>
   <div class="top" data-jeu="doudoune"><b>TOP 5 DOUDOUNES</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
-</div><footer>© 2026 JMB · <a href="/mentions-legales/">Mentions légales</a></footer></div>
+</div><footer>© 2026 JMB · <a href="/mentions-legales/">Mentions légales</a> · <a href="/mentions-legales/#donnees">Tes données</a> · <a href="/mentions-legales/#cookies">Cookies</a></footer></div>
 
 <script>
 {
@@ -426,5 +427,6 @@ const opaque=e=>{if(!ctx)return true;const r=im.getBoundingClientRect();const x=
 a.addEventListener('mousemove',e=>a.classList.toggle('off',!opaque(e)));a.addEventListener('mouseleave',()=>a.classList.remove('off'));
 a.addEventListener('click',e=>{if(e.clientX&&!opaque(e))e.preventDefault()});})();
 </script>
+<script src="/cookies.js" defer></script>
 </body>
 </html>
