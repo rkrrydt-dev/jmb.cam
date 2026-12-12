@@ -138,7 +138,9 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 <style>
 .player{position:relative;z-index:2;max-width:1080px;width:100%;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,6vw,60px)}
 .player div{background:rgba(27,58,99,.88);border:6px solid #fff;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.player b{font-family:"Press Start 2P";font-weight:400;font-size:14px;color:var(--gold)}
+.player .cv{font-family:"Press Start 2P";font-weight:400;font-size:14px;color:var(--gold);text-decoration:none;padding:10px 12px;border:3px solid var(--gold);box-shadow:4px 4px 0 #8a6d00;background:rgba(0,0,0,.25)}
+.player .cv:hover{background:var(--gold);color:#1b1b1b}
+.player .cv span{font-size:10px}
 .player p{margin:0;flex:1 1 300px}
 .ground{position:relative;z-index:1;margin-top:auto;padding:64px max(5vw,16px) 70px;background:
  linear-gradient(var(--grass) 0 26px,#3d9132 26px 34px,transparent 34px),
@@ -209,7 +211,7 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 footer{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:16px;text-align:left;font-size:22px;color:#f0e0c8}
 footer a{color:var(--gold)}
 </style>
-<section class="player" id="joueur"><div><b aria-label="Créateur">CREATEUR</b><p>Remy. Je crée des sites, des bots et plein d'autres projets.</p></div></section>
+<section class="player" id="joueur"><div><a class="cv" href="/createur/" aria-label="Créateur : voir mon CV">CREATEUR <span aria-hidden="true">▶</span></a><p>Remy. Je crée des sites, des bots et plein d'autres projets.</p></div></section>
 <div class="ground"><div class="fleurs" aria-hidden="true"></div>
 <div class="deco" aria-hidden="true">
   <img src="deco/sapin.webp" alt="" style="left:1.5%;width:100px">

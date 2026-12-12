@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remy — CV du créateur de JMB</title>
+<meta name="description" content="Le CV de Remy, créateur de jmb.cam : Bac Pro Métiers du commerce et de la vente au CIFA d'Auxerre, alternance, sites web, outils et projets.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1b3a63">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="JMB">
+<meta property="og:title" content="Remy — CV du créateur de JMB">
+<meta property="og:description" content="Bac Pro Métiers du commerce et de la vente au CIFA d'Auxerre, alternance, sites web, outils et projets.">
+<meta property="og:url" content="https://jmb.cam/createur/">
+<meta property="og:image" content="https://jmb.cam/og/accueil.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/fonts/polices.css" rel="stylesheet">
+<style>
+/* VOICE: direct, motivé, concret : ce que j'ai fait plutôt que des adjectifs
+   IDEA: la « fiche du joueur » d'un jeu, version CV
+   PICTURE: le logo JMB en tête, les projets comme des niveaux débloqués
+   COLOUR and TYPE: ciel #6fb8ff, encre #1b3a63, or #ffd23f ; titres Press Start 2P, texte Barlow
+   LAYOUT: bandeau ciel, une feuille de CV blanche à deux colonnes, imprimable sur une page A4 */
+:root{--sky:#6fb8ff;--ink:#1b3a63;--gold:#ffd23f;--line:#dfe5ee;--mut:#56637a;--fond:#eef3f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:#14202f;font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;line-height:1.5;margin:0}
+a{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid #e0a800;outline-offset:3px}
+.top{background:var(--sky);border-bottom:8px solid #4caf3d;box-shadow:0 8px 0 #6b4a2b;padding:16px max(5vw,16px) 22px}
+.top .in{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.top nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;background:var(--gold);color:#1b1b1b;border:0;cursor:pointer;font:400 11px "Press Start 2P",monospace;box-shadow:4px 4px 0 #8a6d00;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
+.btn.alt{background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.jmb-home{display:inline-block;line-height:0}.jmb-home img{height:52px;width:auto;display:block}.jmb-home:hover img{transform:rotate(-4deg)}
+main{max-width:980px;margin:auto;padding:34px max(4vw,14px) 60px}
+.feuille{background:#fff;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+@media(max-width:780px){.feuille{grid-template-columns:minmax(0,1fr)}}
+.cote{background:var(--ink);color:#e9eef7;padding:28px 24px;display:flex;flex-direction:column;gap:24px}
+.ident{text-align:center}
+.ident img{width:150px;height:auto;filter:invert(1)}
+.ident h1{font-size:22px;color:var(--gold);margin-top:12px;text-shadow:3px 3px 0 #000}
+.ident p{margin:8px 0 0;color:#cdd8ea;font-size:16px}
+.cote h2{font-size:10px;color:var(--gold);letter-spacing:.06em;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:3px 9px;font-size:15px}
+.cote ul{margin:0;padding-left:18px}
+.cote li{margin:3px 0}
+.cote a{color:var(--gold)}
+.corps{padding:30px 32px 34px}
+@media(max-width:560px){.corps{padding:24px 18px}}
+.corps h2{font-size:12px;color:var(--ink);padding-bottom:8px;border-bottom:3px solid var(--gold);margin:30px 0 14px}
+.corps h2:first-child{margin-top:0}
+.profil{font-size:18px;margin:0}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ligne:last-child{border-bottom:0}
+.ligne b{font-size:18px}
+.ligne em{font-style:normal;color:var(--mut);font-size:15px;text-align:right}
+.ligne p{grid-column:1/-1;margin:2px 0 0;color:#2c3a4f}
+.projets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.projet{display:block;border:2px solid var(--line);padding:12px 14px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.projet:hover{border-color:var(--ink);transform:translate(-2px,-2px)}
+.projet small{display:block;font:400 9px "Press Start 2P",monospace;color:#b07d00;margin-bottom:6px}
+.projet b{display:block;font-size:17px}
+.projet span{display:block;color:var(--mut);font-size:15px;line-height:1.4;margin-top:2px}
+.note{color:var(--mut);font-size:15px;margin-top:22px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer .in{max-width:980px;margin:auto;padding:20px max(4vw,14px)}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;font-size:12.5px}
+  .top,footer,.note,.jmb-ck{display:none!important}
+  main{padding:0;max-width:none}
+  .feuille{box-shadow:none;border:0;grid-template-columns:62mm 1fr}
+  .cote{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 12px;gap:14px}
+  .ident img{width:90px}.ident h1{font-size:16px}
+  .corps{padding:6px 0 0 16px}.corps h2{margin:14px 0 8px;font-size:10px}
+  .ligne{padding:5px 0}.ligne b{font-size:14px}
+  .projets{grid-template-columns:1fr 1fr;gap:6px}.projet{padding:6px 8px;break-inside:avoid}.projet b{font-size:13px}.projet span{font-size:11.5px}
+  a{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="jmb-home" href="/" aria-label="Retour à l'accueil de jmb.cam"><img src="/logo-jmb.webp" alt="" width="640" height="501"></a>
+  <nav><button class="btn" onclick="print()">TELECHARGER EN PDF</button><a class="btn alt" href="/mentions-legales/#contact">ME CONTACTER</a></nav>
+</div></header>
+
+<main>
+  <article class="feuille">
+    <aside class="cote">
+      <div class="ident">
+        <img src="/logo-jmb.webp" alt="Logo JMB" width="640" height="501">
+        <h1>REMY</h1>
+        <p>Élève en Bac Pro Métiers du commerce et de la vente · créateur de jmb.cam</p>
+      </div>
+      <div>
+        <h2 aria-label="Compétences">COMPETENCES</h2>
+        <div class="tags"><span>Vente et conseil client</span><span>Relation client</span><span>Gestion de projet</span><span>Création de sites web</span><span>HTML, CSS, JavaScript</span><span>GitHub</span><span>Google Sheets et Apps Script</span><span>Bots</span><span>Canva</span><span>Visuels et réseaux sociaux</span></div>
+      </div>
+      <div>
+        <h2 aria-label="Qualités">QUALITES</h2>
+        <ul><li>Autonome et curieux</li><li>Je vais au bout de mes projets</li><li>À l'aise avec l'informatique</li><li>Esprit d'équipe</li></ul>
+      </div>
+      <div>
+        <h2 aria-label="Centres d'intérêt">CENTRES D'INTERET</h2>
+        <ul><li>Minecraft : constructions et pixel arts</li><li>Esport : Valorant avec la team NCEZC</li><li>Informatique et création web</li></ul>
+      </div>
+      <div>
+        <h2>CONTACT</h2>
+        <p style="margin:0">Par le <a href="/mentions-legales/#contact">formulaire de contact</a> du site.</p>
+      </div>
+    </aside>
+
+    <div class="corps">
+      <h2>PROFIL</h2>
+      <p class="profil">En formation commerce en alternance, je crée aussi des sites web, des bots et des outils pratiques. Tous mes projets sont réunis sur <a href="/">jmb.cam</a>, un site que j'ai mis en ligne avec mon propre nom de domaine.</p>
+
+      <h2>FORMATION</h2>
+      <div class="ligne"><b>Bac Pro Métiers du commerce et de la vente</b><em>En cours</em><p>CIFA d'Auxerre, en alternance.</p></div>
+
+      <h2 aria-label="Expérience">EXPERIENCE</h2>
+      <div class="ligne"><b>Alternance — Intermarché</b><em>En cours</em><p>Expérience en magasin dans le cadre du Bac Pro, au contact des clients et des rayons.</p></div>
+      <div class="ligne"><b>La Boutique des Bacs — projet de classe</b><em>CIFA d'Auxerre</em><p>Vente de doudounes aux couleurs du CIFA pour financer un voyage pédagogique à la Monnaie de Paris. J'ai géré l'administratif, le site vitrine, le compte Instagram et les visuels, en binôme avec un camarade chargé du fournisseur.</p></div>
+
+      <h2>PROJETS</h2>
+      <div class="projets">
+        <a class="projet" href="/"><small>SITE PERSO</small><b>jmb.cam</b><span>Mon site de projets : nom de domaine, hébergement, mini-jeux et classements en ligne.</span></a>
+        <a class="projet" href="/boutique/"><small>MONDE 1</small><b>La Boutique des Bacs</b><span>Site vitrine du projet de vente de doudounes du CIFA.</span></a>
+        <a class="projet" href="/aide-code/"><small>MONDE 2</small><b>Aide au code de la route</b><span>Cours, examens blancs, défi du jour et méga questionnaire, permis B et moto.</span></a>
+        <a class="projet" href="/compta/"><small>MONDE 3</small><b>JMB Compta</b><span>Logiciel de comptabilité pour micro-entrepreneurs et TPE, en ligne ou hors ligne.</span></a>
+        <a class="projet" href="/pixel-art/"><small>MONDE 4</small><b>Pixel Art Minecraft</b><span>Transforme une photo en pixel art de blocs, à télécharger pour Minecraft.</span></a>
+        <a class="projet" href="/ncezc/"><small>ESPORT</small><b>NCEZC</b><span>Page de la team Valorant : joueurs, rangs et matchs.</span></a>
+      </div>
+
+      <p class="note">Le bouton « Télécharger en PDF » ouvre l'impression : choisis « Enregistrer au format PDF » pour garder le CV sur une page.</p>
+    </div>
+  </article>
+</main>
+<footer><div class="in">JMB · <a href="/">jmb.cam</a> · <a href="/mentions-legales/">Mentions légales</a></div></footer>
+<script src="/cookies.js" defer></script>
+</body>
+</html>
