@@ -42,7 +42,6 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 .cloud{position:absolute;opacity:.9;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:drift linear infinite}
 .ile{position:absolute;z-index:3;display:block;text-decoration:none;cursor:default;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}
 @keyframes flotte{50%{transform:translateY(-12px)}}
-.ile:hover img,.ile:focus-visible img{transform:scale(1.06)}.ile img{transition:transform .15s}
 .ile.off img{transform:none}
 .soleil{position:absolute;left:max(4vw,calc(50% - 600px));top:118px;width:40px;height:40px;background:#ffd23f;box-shadow:0 0 0 6px #ffe680,0 -22px 0 -14px #ffe680,0 22px 0 -14px #ffe680,22px 0 0 -14px #ffe680,-22px 0 0 -14px #ffe680;animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px #ffe680,0 -26px 0 -14px #ffe680,0 26px 0 -14px #ffe680,26px 0 0 -14px #ffe680,-26px 0 0 -14px #ffe680}}
@@ -96,9 +95,9 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .world h2{font-size:clamp(15px,1.7vw,19px)}
 .world p{margin:0;color:#d4d4d4}
 .pic{position:relative;height:clamp(220px,26vw,300px);display:flex;justify-content:center;align-items:flex-end;background:repeating-linear-gradient(0deg,#242424 0 8px,#1f1f1f 8px 16px);border:4px solid #333}
-.hit{position:relative;display:block;height:92%;transition:transform .2s}
+.hit{position:relative;display:block;height:92%}
 .hit img{display:block;height:100%;width:auto;max-width:100%;image-rendering:auto}
-.hit.on{transform:scale(1.04)}.hit.off{cursor:default}
+.hit.off{cursor:default}
 .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:12px;box-shadow:4px 4px 0 #8a6d00}
 .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
 .go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
