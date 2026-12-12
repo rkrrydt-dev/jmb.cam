@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monde introuvable — JMB</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1b3a63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un écran de jeu « tu t'es perdu », drôle et rassurant
+   IDEA: le personnage tombé hors de la carte, sous un ciel de jeu
+   PICTURE: un bloc « ? » qui flotte et un nuage, le sol en bas
+   COLOUR and TYPE: ciel #6fb8ff, herbe #4caf3d, terre #6b4a2b, encre #1b3a63, or #ffd23f ; Press Start 2P + VT323
+   LAYOUT: tout centré, un gros bouton pour revenir */
+:root{--sky:#6fb8ff;--ink:#1b3a63;--grass:#4caf3d;--dirt:#6b4a2b;--gold:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--sky);color:#fff;font:24px/1.3 VT323,ui-monospace,monospace;overflow-x:clip}
+h1,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;margin:0;line-height:1.45}
+a{color:#fff}
+a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ciel{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.nuage{position:absolute;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:file linear infinite}
+@keyframes file{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+nav{position:relative;z-index:2;padding:24px max(5vw,16px)}
+.logo{font-family:"Press Start 2P";font-size:22px;color:#fff;text-decoration:none;text-shadow:4px 4px 0 var(--ink)}
+.logo span{color:var(--gold)}
+main{position:relative;z-index:2;flex:1;display:grid;place-items:center;text-align:center;padding:10px max(5vw,16px) 40px}
+.bloc{width:96px;height:96px;margin:0 auto 26px;background:var(--gold);border:6px solid #8a6d00;box-shadow:inset -8px -8px 0 #d9a800,inset 8px 8px 0 #ffe680,8px 8px 0 var(--ink);display:grid;place-items:center;font-family:"Press Start 2P";font-size:44px;color:#8a6d00;animation:saute 1.4s steps(2) infinite}
+@keyframes saute{50%{transform:translateY(-10px)}}
+.code{font-size:clamp(16px,2.4vw,20px);color:var(--ink)}
+h1{font-size:clamp(24px,5vw,48px);text-shadow:6px 6px 0 var(--ink);margin-top:12px}
+p{margin:16px auto 0;max-width:30em;color:var(--ink);font-size:clamp(24px,2.6vw,30px)}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:56px;padding:0 24px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:13px;box-shadow:5px 5px 0 #8a6d00}
+.go:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #8a6d00}
+.go:active{transform:translate(2px,2px);box-shadow:3px 3px 0 #8a6d00}
+.mondes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:28px;font-size:24px}
+.mondes a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--ink)}
+.mondes a:hover{color:#fff;border-color:#fff}
+.sol{position:relative;z-index:1;height:90px;background:linear-gradient(var(--grass) 0 22px,#3d9131 22px 28px,var(--dirt) 28px);box-shadow:inset 0 -40px 0 #5a3e24}
+</style>
+</head>
+<body>
+<div class="ciel" aria-hidden="true">
+  <div class="nuage" style="top:110px;animation-duration:70s;animation-delay:-20s"></div>
+  <div class="nuage" style="top:220px;animation-duration:95s;animation-delay:-60s;opacity:.85"></div>
+  <div class="nuage" style="top:60px;animation-duration:120s;animation-delay:-90s;opacity:.7"></div>
+</div>
+<nav><a class="logo" href="/">JMB<span>.</span></a></nav>
+<main>
+  <div>
+    <div class="bloc" aria-hidden="true">?</div>
+    <span class="px code">ERREUR 404</span>
+    <h1>MONDE INTROUVABLE</h1>
+    <p>Tu es tombé hors de la carte : cette page n'existe pas, ou elle a changé d'adresse.</p>
+    <a class="go" href="/">◀ RETOUR AUX MONDES</a>
+    <div class="mondes"><a href="/boutique/">La Boutique des Bacs</a><a href="/aide-code/">Aide au code</a><a href="/compta/">JMB Compta</a><a href="/pixel-art/">Pixel Art Minecraft</a><a href="/ncezc/">NCEZC</a></div>
+  </div>
+</main>
+<div class="sol" aria-hidden="true"></div>
+</body>
+</html>
