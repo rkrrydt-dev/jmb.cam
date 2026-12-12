@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /compta/app.html
+
+Sitemap: https://jmb.cam/sitemap.xml
