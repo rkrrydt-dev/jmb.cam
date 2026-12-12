@@ -200,6 +200,7 @@ footer .in{max-width:1400px;margin:auto;padding:18px max(4vw,16px)}
       <section class="box">
         <h2>BLOCS NÉCESSAIRES</h2>
         <p class="note" id="total" style="margin-top:0"></p>
+        <button class="btn" id="dListe" style="margin:12px 0 14px;width:100%">☑ TÉLÉCHARGER LA LISTE À COCHER</button>
         <div class="liste" id="liste"></div>
         <div class="bannis" id="bannis"></div>
       </section>
@@ -208,7 +209,7 @@ footer .in{max-width:1400px;margin:auto;padding:18px max(4vw,16px)}
 
 </main>
 <div class="bulle" id="bulle"></div>
-<footer><div class="in">Pixel Art Minecraft · un projet <a href="/">JMB.</a> · Minecraft est une marque de Mojang, ce site n'y est pas affilié.</div></footer>
+<footer><div class="in">Pixel Art Minecraft · un projet <a href="/">JMB.</a></div></footer>
 
 <script>
 {
@@ -520,6 +521,45 @@ function png(){
   c.toBlob(b=>telecharger(b,nom+'-pixel-art.png','image/png'),'image/png');
 }
 const sur=f=>async()=>{if(!res)return;try{await f()}catch(e){alert('Le téléchargement a échoué : '+e.message)}};
+function listeACocher(){
+  const{W,H,pal,out}=res,c=new Map();for(const j of out)if(j>=0)c.set(j,(c.get(j)||0)+1);
+  const l=[...c].sort((a,b)=>b[1]-a[1]),tot=l.reduce((s,x)=>s+x[1],0);
+  const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const lignes=l.map(([j,n],i)=>{const b=pal[j],p=piles(n);return`<label class="b"><input type="checkbox" data-i="${i}"><i style="background:rgb(${b.rgb})"></i><span><b>${esc(b.nom)}</b><small>minecraft:${b.id}</small></span><em>${n.toLocaleString('fr-FR')}<small>${p}</small></em></label>`}).join('');
+  const date=new Date().toLocaleDateString('fr-FR');
+  const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocs à réunir — ${esc(nom)}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1b1b;color:#fff;font:18px/1.3 ui-monospace,Consolas,monospace}
+.in{max-width:900px;margin:auto;padding:24px 16px 50px}h1{font-size:26px;margin:0;color:#ffd23f}p{color:#bbb;margin:6px 0 0}
+.barre{position:sticky;top:0;background:#1b1b1b;padding:14px 0;z-index:2;border-bottom:3px solid #333;margin-top:14px}
+.prog{height:16px;background:#333;margin-top:8px}.prog i{display:block;height:100%;background:#7bd36a;width:0;transition:width .2s}
+.outils{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}button{font:inherit;background:#2c2c2c;color:#fff;border:2px solid #555;padding:6px 14px;cursor:pointer}button:hover{border-color:#ffd23f}
+.liste{display:grid;gap:6px;margin-top:14px}
+.b{display:flex;gap:12px;align-items:center;background:#262626;border:2px solid #3a3a3a;padding:8px 12px;cursor:pointer}
+.b input{width:24px;height:24px;accent-color:#7bd36a;flex:none}.b i{flex:none;width:28px;height:28px;border:2px solid #000}
+.b span{flex:1;min-width:0}.b small{display:block;color:#999;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b em{font-style:normal;color:#ffd23f;text-align:right}.b em small{color:#bba04a}
+.b:has(input:checked){opacity:.45}.b:has(input:checked) b{text-decoration:line-through}
+.fini{display:none;margin-top:12px;background:#24401f;border:2px solid #7bd36a;padding:10px 14px;color:#c9f5bf}
+@media print{body{background:#fff;color:#000}.barre{position:static;background:#fff}.outils,.prog{display:none}.b{background:#fff;border-color:#bbb;break-inside:avoid}.b em,h1{color:#000}p,.b small,.b em small{color:#444}.b:has(input:checked){opacity:1}}
+</style></head><body><div class="in">
+<h1>Blocs à réunir : ${esc(nom)}</h1>
+<p>Pixel art de ${W} × ${H} · ${tot.toLocaleString('fr-FR')} blocs à poser · ${l.length} sortes de blocs · créé le ${date} sur jmb.cam</p>
+<div class="barre"><b id="txt"></b><div class="prog"><i id="pr"></i></div>
+<div class="outils"><button id="tout">Tout cocher</button><button id="rien">Tout décocher</button><button onclick="print()">Imprimer</button></div></div>
+<div class="fini" id="fini">Tu as tous les blocs, place à la construction !</div>
+<div class="liste">${lignes}</div></div>
+<script>
+const K='jmb-liste-${nom}-${W}x${H}-${l.length}',cases=[...document.querySelectorAll('input[data-i]')];
+let etat={};try{etat=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+cases.forEach(c=>{c.checked=!!etat[c.dataset.i];c.onchange=maj});
+function maj(){const n=cases.filter(c=>c.checked).length;cases.forEach(c=>etat[c.dataset.i]=c.checked);try{localStorage.setItem(K,JSON.stringify(etat))}catch(e){}
+document.getElementById('txt').textContent=n+' / '+cases.length+' blocs réunis';document.getElementById('pr').style.width=(n/cases.length*100)+'%';document.getElementById('fini').style.display=n===cases.length?'block':'none'}
+document.getElementById('tout').onclick=()=>{cases.forEach(c=>c.checked=true);maj()};document.getElementById('rien').onclick=()=>{cases.forEach(c=>c.checked=false);maj()};maj();
+<\/script></body></html>`;
+  telecharger(new TextEncoder().encode(html),nom+'-liste-des-blocs.html','text/html');
+}
+$('dListe').onclick=sur(async()=>listeACocher());
 $('dLite').onclick=sur(litematic);$('dSchem').onclick=sur(schem);$('dPng').onclick=sur(png);
 }
 </script>
