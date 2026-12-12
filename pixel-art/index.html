@@ -4,254 +4,293 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixel Art Minecraft — JMB</title>
-<meta name="description" content="Transforme une photo en pixel art avec des blocs Minecraft, puis télécharge-la en PNG, en .litematic (Litematica) ou en .schem (WorldEdit).">
+<meta name="description" content="Transforme une photo en pixel art avec tous les blocs de construction de Minecraft, règle la taille et le cadrage, puis télécharge-la en PNG, en .litematic (Litematica) ou en .schem (WorldEdit).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* VOICE: un atelier de jeu rétro, direct et fun
    IDEA: une table de craft : la photo entre, le pixel art sort
-   PICTURE: l'aperçu en blocs, grand, au centre
+   PICTURE: la photo à recadrer à gauche, le résultat en blocs à droite
    COLOUR and TYPE: nuit #1b1b1b, terre #6b4a2b, or #ffd23f, ciel #6fb8ff ; Press Start 2P + VT323
-   LAYOUT: réglages à gauche, aperçu à droite, liste des blocs dessous */
+   LAYOUT: import en grand, puis atelier : recadrage + réglages, résultat, liste des blocs */
 :root{--ink:#1b3a63;--gold:#ffd23f;--card:#1b1b1b;--dirt:#6b4a2b;--line:#3a3a3a;--mut:#c9c9c9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#262019 repeating-linear-gradient(0deg,#2b241c 0 16px,#262019 16px 32px);color:#fff;font:22px/1.25 VT323,ui-monospace,monospace;overflow-x:clip}
 h1,h2,h3,.px{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;margin:0;line-height:1.45}
 a{color:#fff}
 button,input,select{font:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:4px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top{background:#6fb8ff;border-bottom:8px solid #4caf3d;box-shadow:0 8px 0 var(--dirt);padding:16px max(5vw,16px) 26px}
-.top .in{max-width:1240px;margin:auto}
+.top .in{max-width:1400px;margin:auto}
 .top a.back{color:var(--ink);text-decoration:none;font-size:22px}
 .top h1{color:#fff;font-size:clamp(20px,3.6vw,38px);text-shadow:5px 5px 0 var(--ink);margin-top:10px}
 .top p{color:var(--ink);margin:10px 0 0;font-size:clamp(22px,2.4vw,27px);max-width:46em}
-main{max-width:1240px;margin:auto;padding:32px max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1400px;margin:auto;padding:32px max(4vw,16px) 60px;display:grid;gap:24px}
 .box{background:var(--card);border:5px solid #fff;box-shadow:8px 8px 0 #000;padding:18px}
 .box h2{font-size:13px;color:var(--gold);margin-bottom:12px}
-.drop{display:grid;place-items:center;text-align:center;gap:6px;border:4px dashed #777;padding:22px 12px;cursor:pointer;color:var(--mut);transition:border-color .15s,background .15s}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:8px;border:4px dashed #777;padding:46px 16px;cursor:pointer;color:var(--mut);transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--gold);background:#2a2a1a}
-.drop b{font-family:"Press Start 2P";font-size:11px;color:#fff}
+.drop b{font-family:"Press Start 2P";font-size:14px;color:#fff}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop.petit{padding:12px;grid-auto-flow:column;gap:14px}
+.drop.petit b{font-size:10px}
+.note{color:var(--mut);font-size:19px;margin:8px 0 0}
+.atelier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.atelier{grid-template-columns:minmax(0,1fr)}}
+.colonne{display:grid;gap:24px}
+/* Recadrage */
+.cadre{position:relative;display:inline-block;max-width:100%;line-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.cadre img{max-width:100%;max-height:62vh;display:block}
+.zone{position:absolute;border:3px solid var(--gold);box-shadow:0 0 0 9999px rgba(0,0,0,.6);cursor:move}
+.zone::before,.zone::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px))}
+.poignee{position:absolute;width:22px;height:22px;background:var(--gold);border:3px solid #000}
+.poignee[data-h=nw]{left:-3px;top:-3px;cursor:nwse-resize}.poignee[data-h=ne]{right:-3px;top:-3px;cursor:nesw-resize}
+.poignee[data-h=sw]{left:-3px;bottom:-3px;cursor:nesw-resize}.poignee[data-h=se]{right:-3px;bottom:-3px;cursor:nwse-resize}
+.outils{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mini{min-height:40px;padding:0 12px;background:#2c2c2c;color:#fff;border:3px solid var(--line);cursor:pointer}
+.mini:hover{border-color:var(--gold)}
+/* Réglages */
+.taille{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.taille label{display:grid;gap:4px;color:var(--mut)}
+.taille input{width:100%;background:#111;color:#fff;border:3px solid var(--line);padding:6px 10px;font-size:26px}
+.taille input:focus{border-color:var(--gold);outline:none}
+.lien{height:48px;width:48px;display:grid;place-items:center;background:#2c2c2c;border:3px solid var(--line);color:var(--mut);cursor:pointer;font-size:24px}
+.lien[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#3a3410}
+.vite{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.vite button{min-height:36px;padding:0 10px;background:#222;color:var(--mut);border:2px solid var(--line);cursor:pointer}
+.vite button:hover{border-color:var(--gold);color:#fff}
+.alerte{margin-top:10px;border-left:4px solid #ff8a3d;background:#2e1f12;padding:6px 12px;color:#ffd2b0;font-size:19px}
 .champ{margin-top:16px}
 .champ>span{display:flex;justify-content:space-between;color:var(--mut)}
 .champ>span output{color:var(--gold)}
 input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 0}
 .chk{display:flex;gap:10px;align-items:center;margin-top:6px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.groupes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.seg label{display:block;cursor:pointer}
+.seg label{display:block;cursor:pointer;position:relative}
 .seg input{position:absolute;opacity:0}
 .seg span{display:block;text-align:center;border:3px solid var(--line);padding:6px 4px;background:#262626}
 .seg input:checked+span{border-color:var(--gold);background:#3a3410;color:var(--gold)}
-.dl{display:grid;gap:10px;margin-top:6px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 14px;background:var(--gold);color:#1b1b1b;border:0;cursor:pointer;font-family:"Press Start 2P";font-size:11px;box-shadow:4px 4px 0 #8a6d00;text-decoration:none}
+select{width:100%;background:#111;color:#fff;border:3px solid var(--line);padding:6px 8px;margin-top:6px}
+/* Résultat */
+.stage{position:relative;background:#111 repeating-conic-gradient(#1d1d1d 0 25%,#151515 0 50%) 0 0/24px 24px;border:4px solid #333;min-height:300px;display:grid;place-items:center;overflow:auto;padding:12px;max-height:75vh}
+.stage canvas{image-rendering:pixelated;display:block}
+.info{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--mut);margin-top:10px}
+.info b{color:#fff;font-weight:400}
+.cmp{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.cmp .chk{margin:0}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:560px){.dl{grid-template-columns:minmax(0,1fr)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 12px;background:var(--gold);color:#1b1b1b;border:0;cursor:pointer;font-family:"Press Start 2P";font-size:11px;box-shadow:4px 4px 0 #8a6d00;text-decoration:none}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
 .btn.alt{background:#6fb8ff;box-shadow:4px 4px 0 #2d5f94}
-.btn.alt:hover{box-shadow:6px 6px 0 #2d5f94}
 .btn.alt2{background:#7bd36a;box-shadow:4px 4px 0 #3e7d33}
-.btn.alt2:hover{box-shadow:6px 6px 0 #3e7d33}
 .btn:disabled{opacity:.4;cursor:default;transform:none}
-.note{color:var(--mut);font-size:19px;margin:8px 0 0}
-.view{display:flex;flex-direction:column;gap:12px}
-.stage{position:relative;background:#111 repeating-conic-gradient(#1d1d1d 0 25%,#151515 0 50%) 0 0/24px 24px;border:4px solid #333;min-height:360px;display:grid;place-items:center;overflow:auto;padding:12px}
-.stage canvas{image-rendering:pixelated;max-width:100%;height:auto;display:block}
-.vide{color:#888;text-align:center;padding:30px}
-.vide .px{font-size:12px;color:#aaa;display:block;margin-bottom:10px}
-.info{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut)}
-.info b{color:#fff;font-weight:400}
 .bulle{position:fixed;pointer-events:none;z-index:9;background:#000;border:3px solid var(--gold);padding:2px 10px;font-size:20px;display:none;white-space:nowrap}
-.cmp{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.cmp .chk{margin:0}
-.blocs{margin-top:24px;grid-column:1/-1}
-.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:6px}
-.liste div{display:flex;gap:10px;align-items:center;border:3px solid var(--line);background:#222;padding:6px 10px}
+.calc{position:absolute;top:10px;right:10px;background:#000;border:2px solid var(--gold);color:var(--gold);padding:0 8px;font-size:18px;display:none}
+.calc.on{display:block}
+/* Blocs */
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin-top:6px}
+.liste>div{display:flex;gap:10px;align-items:center;border:3px solid var(--line);background:#222;padding:6px 6px 6px 10px}
 .liste i{flex:none;width:26px;height:26px;border:2px solid #000}
-.liste span{flex:1;line-height:1}
-.liste small{display:block;color:#999;font-size:16px}
-.liste em{font-style:normal;color:var(--gold);text-align:right;line-height:1}
-.aide{grid-column:1/-1}
-.aide ol{margin:6px 0 0;padding-left:28px;color:var(--mut)}
-.aide li{margin:4px 0}
-.aide code{color:var(--gold);font-family:VT323,monospace}
-.aide .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-.aide h3{font-size:12px;margin-top:6px}
+.liste span{flex:1;min-width:0;line-height:1.05}
+.liste small{display:block;color:#999;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liste em{flex:none;font-style:normal;color:var(--gold);text-align:right;line-height:1.05}
+.liste em small{color:#bba04a}
+.liste button{flex:none;width:30px;height:30px;border:0;background:#5a1d1d;color:#fff;cursor:pointer;font-size:18px}
+.liste button:hover{background:#8b1d1d}
+.bannis{margin-top:14px;color:var(--mut)}
+.bannis button{margin:4px 6px 0 0;background:#2c2c2c;border:2px solid var(--line);color:#fff;padding:2px 10px;cursor:pointer}
+.bannis button:hover{border-color:var(--gold)}
+.reset{width:100%;margin-top:0;min-height:46px;background:#2c2c2c;color:#fff;border:3px solid #fff;font-family:"Press Start 2P";font-size:10px;cursor:pointer;box-shadow:4px 4px 0 #000}
+.reset:hover{border-color:var(--gold);color:var(--gold)}
 footer{border-top:4px solid #000;background:#1b1b1b;color:#999;font-size:20px}
-footer .in{max-width:1240px;margin:auto;padding:18px max(5vw,16px)}
+footer .in{max-width:1400px;margin:auto;padding:18px max(4vw,16px)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="back" href="/">← jmb.cam</a>
   <h1>PIXEL ART MINECRAFT</h1>
-  <p>Importe une photo, elle devient un pixel art fait de blocs Minecraft. Télécharge-le en image ou en schématique pour le construire dans ton monde.</p>
+  <p>Importe une photo, recadre-la, choisis la taille que tu veux, et elle devient un pixel art fait avec tous les blocs de construction de Minecraft.</p>
 </div></header>
 
 <main>
-  <div style="display:grid;gap:24px">
-    <section class="box">
-      <h2>1. TA PHOTO</h2>
-      <label class="drop" id="drop">
-        <input type="file" id="fichier" accept="image/*">
-        <b>CHOISIR UNE PHOTO</b>
-        <span>ou glisse-la ici</span>
-      </label>
-      <p class="note">La photo reste sur ton appareil : rien n'est envoyé sur internet.</p>
-    </section>
-    <section class="box">
-      <h2>2. RÉGLAGES</h2>
-      <div class="champ"><span>Largeur <output id="oLarg">64 blocs</output></span><input type="range" id="larg" min="8" max="256" step="1" value="64"></div>
-      <div class="champ"><span>Luminosité <output id="oLum">0</output></span><input type="range" id="lum" min="-50" max="50" value="0"></div>
-      <div class="champ"><span>Contraste <output id="oCon">0</output></span><input type="range" id="con" min="-50" max="50" value="0"></div>
-      <div class="champ"><span>Saturation <output id="oSat">0</output></span><input type="range" id="sat" min="-100" max="100" value="0"></div>
-      <div class="champ"><span>Blocs utilisés</span>
-        <label class="chk"><input type="checkbox" class="pal" value="beton" checked> Béton</label>
-        <label class="chk"><input type="checkbox" class="pal" value="laine" checked> Laine</label>
-        <label class="chk"><input type="checkbox" class="pal" value="terre" checked> Terre cuite</label>
-        <label class="chk"><input type="checkbox" class="pal" value="autres"> Autres blocs (pierre, bois, minerais…)</label>
-      </div>
-      <div class="champ"><span>Tramage (dégradés plus doux)</span>
-        <label class="chk"><input type="checkbox" id="tram"> Activer le tramage</label>
-      </div>
-      <div class="champ"><span>Sens de construction</span>
-        <div class="seg">
-          <label><input type="radio" name="sens" value="mur" checked><span>Debout (mur)</span></label>
-          <label><input type="radio" name="sens" value="sol"><span>À plat (sol)</span></label>
+  <section class="box" id="import">
+    <h2>1. IMPORTE TA PHOTO</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="fichier" accept="image/*">
+      <b>CHOISIR UNE PHOTO</b>
+      <span>ou glisse-la ici, ou colle-la avec Ctrl+V</span>
+    </label>
+    <p class="note">La photo reste sur ton appareil : rien n'est envoyé sur internet.</p>
+  </section>
+
+  <div class="atelier" id="atelier" hidden>
+    <div class="colonne">
+      <button class="reset" id="reset">↺ REMETTRE LES PARAMÈTRES DE BASE</button>
+      <section class="box">
+        <h2>2. RECADRE TA PHOTO</h2>
+        <div style="text-align:center"><div class="cadre" id="cadre"><img id="photo" alt="Ta photo à recadrer"><div class="zone" id="zone"><span class="poignee" data-h="nw"></span><span class="poignee" data-h="ne"></span><span class="poignee" data-h="sw"></span><span class="poignee" data-h="se"></span></div></div></div>
+        <div class="outils">
+          <button class="mini" id="tout">Toute la photo</button>
+          <button class="mini" id="carre">Carré</button>
+          <button class="mini" id="rot">↻ Tourner</button>
+          <button class="mini" id="miroir">⇋ Miroir</button>
         </div>
-      </div>
-    </section>
-    <section class="box">
-      <h2>3. TÉLÉCHARGER</h2>
-      <div class="dl">
-        <button class="btn" id="dLite" disabled>.LITEMATIC</button>
-        <button class="btn alt2" id="dSchem" disabled>.SCHEM</button>
-        <button class="btn alt" id="dPng" disabled>IMAGE PNG</button>
-      </div>
-      <p class="note">.litematic pour Litematica, .schem pour WorldEdit. Compatible Minecraft 1.20 et plus récent.</p>
-    </section>
+        <p class="note">Déplace le cadre jaune et tire sur ses coins pour choisir la partie de la photo à garder.</p>
+      </section>
+
+      <section class="box">
+        <h2>3. TAILLE EN BLOCS</h2>
+        <div class="taille">
+          <label>Largeur<input type="number" id="w" min="1" step="1" value="64" inputmode="numeric"></label>
+          <button class="lien" id="lien" aria-pressed="true" title="Garder les proportions du cadre" aria-label="Garder les proportions du cadre">🔗</button>
+          <label>Hauteur<input type="number" id="h" min="1" step="1" value="64" inputmode="numeric"></label>
+        </div>
+        <div class="vite"><span style="color:var(--mut)">Largeur :</span><button data-w="32">32</button><button data-w="64">64</button><button data-w="128">128</button><button data-w="256">256</button><button data-w="512">512</button></div>
+        <div class="vite"><span style="color:var(--mut)">Hauteur :</span><button data-h="32">32</button><button data-h="64">64</button><button data-h="128">128</button><button data-h="256">256</button><button data-h="384">384</button></div>
+        <p class="note">🔗 allumé : la hauteur suit la photo. Clique dessus pour régler la largeur et la hauteur chacune comme tu veux (le cadre prend la forme choisie).</p>
+        <p class="note" id="tailleInfo"></p>
+        <div class="alerte" id="alerte" hidden></div>
+        <div class="champ"><span>Sens de construction</span>
+          <div class="seg">
+            <label><input type="radio" name="sens" value="mur" checked><span>Debout (mur)</span></label>
+            <label><input type="radio" name="sens" value="sol"><span>À plat (sol)</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>4. COULEURS ET BLOCS</h2>
+        <div class="champ" style="margin-top:0"><span>Luminosité <output id="oLum">0</output></span><input type="range" id="lum" min="-60" max="60" value="0"></div>
+        <div class="champ"><span>Contraste <output id="oCon">0</output></span><input type="range" id="con" min="-60" max="60" value="0"></div>
+        <div class="champ"><span>Saturation <output id="oSat">0</output></span><input type="range" id="sat" min="-100" max="100" value="0"></div>
+        <div class="champ"><label class="chk"><input type="checkbox" id="tram"> Tramage (dégradés plus doux)</label></div>
+        <div class="champ"><span>Version de Minecraft</span>
+          <select id="version"><option value="1.20">1.20</option><option value="1.21" selected>1.21 à 1.21.3</option><option value="1.21.4">1.21.4 et plus récent</option></select>
+        </div>
+        <div class="champ"><span>Familles de blocs <output id="nbBlocs"></output></span><div class="groupes" id="groupes"></div></div>
+        <p class="note">Tous les blocs pleins qu'on peut obtenir en survie. Pas de blocs à commande (/give), pas de verre, ni de blocs qui tombent ou qui changent tout seuls.</p>
+      </section>
+    </div>
+
+    <div class="colonne">
+      <section class="box">
+        <h2>5. TON PIXEL ART</h2>
+        <div class="stage" id="stage"><canvas id="apercu"></canvas><span class="calc" id="calc">calcul…</span></div>
+        <div class="cmp">
+          <label class="chk"><input type="checkbox" id="grille"> Grille</label>
+          <label class="chk"><input type="checkbox" id="orig"> Photo d'origine</label>
+          <span style="color:var(--mut)">Zoom <input type="range" id="zoom" min="1" max="24" value="0" style="width:140px;vertical-align:middle"></span>
+        </div>
+        <div class="info" id="info"></div>
+        <div class="dl">
+          <button class="btn" id="dLite">.LITEMATIC</button>
+          <button class="btn alt2" id="dSchem">.SCHEM</button>
+          <button class="btn alt" id="dPng">PNG</button>
+        </div>
+        <p class="note">.litematic pour Litematica, .schem pour WorldEdit (dossier schematics).</p>
+      </section>
+
+      <section class="box">
+        <h2>BLOCS NÉCESSAIRES</h2>
+        <p class="note" id="total" style="margin-top:0"></p>
+        <div class="liste" id="liste"></div>
+        <div class="bannis" id="bannis"></div>
+      </section>
+    </div>
   </div>
 
-  <section class="box view">
-    <h2>APERÇU EN BLOCS</h2>
-    <div class="stage" id="stage"><div class="vide" id="vide"><span class="px">AUCUNE PHOTO</span>Choisis une photo à gauche pour voir ton pixel art ici.</div><canvas id="apercu" hidden></canvas></div>
-    <div class="cmp">
-      <label class="chk"><input type="checkbox" id="grille"> Afficher la grille</label>
-      <label class="chk"><input type="checkbox" id="orig"> Voir la photo d'origine</label>
-    </div>
-    <div class="info" id="info"></div>
-  </section>
-
-  <section class="box blocs" id="blocs" hidden>
-    <h2>BLOCS NÉCESSAIRES</h2>
-    <p class="note" id="total"></p>
-    <div class="liste" id="liste"></div>
-  </section>
-
-  <section class="box aide">
-    <h2>COMMENT LE METTRE DANS MINECRAFT</h2>
-    <div class="deux">
-      <div><h3>AVEC LITEMATICA (.litematic)</h3><ol>
-        <li>Mets le fichier dans le dossier <code>.minecraft/schematics</code>.</li>
-        <li>En jeu, ouvre le menu de Litematica (touche <code>M</code>), puis « Load Schematics ».</li>
-        <li>Choisis ton pixel art et clique sur « Load ». Il apparaît en hologramme là où tu es.</li>
-        <li>Place les blocs en suivant l'hologramme. La liste des blocs ci-dessus t'aide à tout préparer.</li>
-      </ol></div>
-      <div><h3>AVEC WORLDEDIT (.schem)</h3><ol>
-        <li>Mets le fichier dans <code>config/worldedit/schematics</code> (Fabric/Forge) ou <code>plugins/WorldEdit/schematics</code> (serveur).</li>
-        <li>En jeu, tape <code>//schem load</code> suivi du nom du fichier.</li>
-        <li>Place-toi où tu veux, puis tape <code>//paste</code>.</li>
-        <li>Le pixel art se construit d'un coup (en créatif ou avec les droits WorldEdit).</li>
-      </ol></div>
-    </div>
-  </section>
 </main>
 <div class="bulle" id="bulle"></div>
 <footer><div class="in">Pixel Art Minecraft · un projet <a href="/">JMB.</a> · Minecraft est une marque de Mojang, ce site n'y est pas affilié.</div></footer>
 
 <script>
 {
-// Couleur moyenne de la face de chaque bloc plein (RVB).
+// ---------- Les blocs : couleur moyenne de la face visible (RVB) ----------
+// Blocs pleins et opaques, obtenables en survie, qui ne tombent pas et ne changent pas tout seuls.
 const COUL={white:'blanc',orange:'orange',magenta:'magenta',light_blue:'bleu clair',yellow:'jaune',lime:'vert clair',pink:'rose',gray:'gris',light_gray:'gris clair',cyan:'cyan',purple:'violet',blue:'bleu',brown:'marron',green:'vert',red:'rouge',black:'noir'};
+const GROUPES={beton:'Béton',laine:'Laine',terre:'Terre cuite',pierre:'Pierres',bois:'Bois',metal:'Minerais et métaux',nether:'Nether et End',divers:'Divers'};
 const BLOCS=[];
-const add=(groupe,id,nom,r,g,b)=>BLOCS.push({groupe,id,nom,rgb:[r,g,b]});
-[['white',207,213,214],['orange',224,97,1],['magenta',169,48,159],['light_blue',36,137,199],['yellow',241,175,21],['lime',94,169,24],['pink',214,101,143],['gray',55,58,62],['light_gray',125,125,115],['cyan',21,119,136],['purple',100,32,156],['blue',45,47,143],['brown',96,60,32],['green',73,91,36],['red',142,33,33],['black',8,10,15]].forEach(([c,r,g,b])=>add('beton',c+'_concrete','Béton '+COUL[c],r,g,b));
-[['white',234,236,237],['orange',241,118,20],['magenta',190,69,180],['light_blue',58,175,217],['yellow',249,198,40],['lime',112,185,26],['pink',238,141,172],['gray',63,68,72],['light_gray',142,142,135],['cyan',21,138,145],['purple',122,42,173],['blue',53,57,157],['brown',114,72,41],['green',85,110,28],['red',161,39,35],['black',21,21,26]].forEach(([c,r,g,b])=>add('laine',c+'_wool','Laine '+COUL[c],r,g,b));
+const add=(groupe,id,nom,r,g,b,v='1.20')=>BLOCS.push({groupe,id,nom,rgb:[r,g,b],v});
+const couleurs=(groupe,suffixe,mot,l)=>l.forEach(([c,r,g,b])=>add(groupe,c+suffixe,mot+' '+COUL[c],r,g,b));
+couleurs('beton','_concrete','Béton',[['white',207,213,214],['orange',224,97,1],['magenta',169,48,159],['light_blue',36,137,199],['yellow',241,175,21],['lime',94,169,24],['pink',214,101,143],['gray',55,58,62],['light_gray',125,125,115],['cyan',21,119,136],['purple',100,32,156],['blue',45,47,143],['brown',96,60,32],['green',73,91,36],['red',142,33,33],['black',8,10,15]]);
+couleurs('laine','_wool','Laine',[['white',234,236,237],['orange',241,118,20],['magenta',190,69,180],['light_blue',58,175,217],['yellow',249,198,40],['lime',112,185,26],['pink',238,141,172],['gray',63,68,72],['light_gray',142,142,135],['cyan',21,138,145],['purple',122,42,173],['blue',53,57,157],['brown',114,72,41],['green',85,110,28],['red',161,39,35],['black',21,21,26]]);
 add('terre','terracotta','Terre cuite',152,94,68);
-[['white',210,178,161],['orange',162,84,38],['magenta',150,88,109],['light_blue',113,109,138],['yellow',186,133,35],['lime',104,118,53],['pink',162,78,79],['gray',58,42,36],['light_gray',135,107,98],['cyan',87,91,91],['purple',118,70,86],['blue',74,60,91],['brown',77,51,36],['green',76,83,42],['red',143,61,47],['black',37,23,17]].forEach(([c,r,g,b])=>add('terre',c+'_terracotta','Terre cuite '+COUL[c],r,g,b));
-[['stone','Pierre',126,126,126],['smooth_stone','Pierre lisse',159,159,159],['cobblestone','Pierre taillée',128,127,128],['andesite','Andésite',136,136,137],['diorite','Diorite',189,188,189],['granite','Granite',149,103,86],['deepslate','Ardoise des abîmes',80,80,82],['blackstone','Roche noire',42,36,41],['calcite','Calcite',223,224,220],['tuff','Tuf',108,109,102],
- ['oak_planks','Planches de chêne',162,131,79],['spruce_planks','Planches de sapin',115,85,49],['birch_planks','Planches de bouleau',192,175,121],['jungle_planks','Planches de bois tropical',160,115,81],['acacia_planks','Planches d\'acacia',168,90,50],['dark_oak_planks','Planches de chêne noir',67,43,20],['mangrove_planks','Planches de palétuvier',118,54,49],['cherry_planks','Planches de cerisier',227,179,173],['crimson_planks','Planches carmin',101,48,70],['warped_planks','Planches biscornues',43,105,99],
- ['bricks','Briques',151,98,83],['sandstone','Grès',216,203,155],['red_sandstone','Grès rouge',186,99,29],['snow_block','Bloc de neige',249,254,254],['quartz_block','Bloc de quartz',236,230,223],['bone_block','Bloc d\'os',229,225,207],['clay','Argile',160,166,179],['mud_bricks','Briques de boue',137,103,79],
- ['gold_block','Bloc d\'or',246,208,61],['iron_block','Bloc de fer',220,220,220],['diamond_block','Bloc de diamant',98,237,228],['emerald_block','Bloc d\'émeraude',42,203,87],['lapis_block','Bloc de lapis-lazuli',30,67,140],['redstone_block','Bloc de redstone',175,24,5],['coal_block','Bloc de charbon',16,15,15],['copper_block','Bloc de cuivre',192,107,79],['oxidized_copper','Cuivre oxydé',82,162,132],['amethyst_block','Bloc d\'améthyste',133,97,191],
- ['netherrack','Netherrack',97,38,38],['nether_bricks','Briques du Nether',44,21,26],['nether_wart_block','Bloc de verrues du Nether',114,2,2],['warped_wart_block','Bloc de verrues biscornues',22,119,121],['end_stone','Pierre de l\'End',219,222,158],['purpur_block','Bloc de purpur',169,125,169],['obsidian','Obsidienne',15,10,24],
- ['prismarine','Prismarine',99,156,151],['dark_prismarine','Prismarine sombre',51,91,75],['packed_ice','Glace compactée',141,180,250],['moss_block','Bloc de mousse',89,109,45],['dried_kelp_block','Bloc d\'algues séchées',50,58,38],['honeycomb_block','Bloc de rayon de miel',229,148,29],['shroomlight','Champilampe',240,146,70],['sea_lantern','Lanterne aquatique',172,199,190],['mushroom_stem','Pied de champignon',203,196,185],['red_mushroom_block','Bloc de champignon rouge',200,46,45],['brown_mushroom_block','Bloc de champignon marron',149,111,81]
-].forEach(([id,nom,r,g,b])=>add('autres',id,nom,r,g,b));
+couleurs('terre','_terracotta','Terre cuite',[['white',210,178,161],['orange',162,84,38],['magenta',150,88,109],['light_blue',113,109,138],['yellow',186,133,35],['lime',104,118,53],['pink',162,78,79],['gray',58,42,36],['light_gray',135,107,98],['cyan',87,91,91],['purple',118,70,86],['blue',74,60,91],['brown',77,51,36],['green',76,83,42],['red',143,61,47],['black',37,23,17]]);
+const liste=(groupe,l)=>l.forEach(x=>add(groupe,...x));
+liste('pierre',[['stone','Pierre',125,125,125],['cobblestone','Pierre taillée',127,127,127],['mossy_cobblestone','Pierre taillée moussue',110,118,94],['smooth_stone','Pierre lisse',158,158,158],
+ ['stone_bricks','Briques de pierre',122,121,122],['mossy_stone_bricks','Briques de pierre moussues',115,121,105],['cracked_stone_bricks','Briques de pierre craquelées',118,117,118],['chiseled_stone_bricks','Briques de pierre sculptées',119,118,119],
+ ['granite','Granite',149,103,85],['polished_granite','Granite poli',154,106,89],['diorite','Diorite',188,188,188],['polished_diorite','Diorite polie',192,193,194],['andesite','Andésite',136,136,136],['polished_andesite','Andésite polie',132,134,133],
+ ['deepslate','Ardoise des abîmes',80,80,82],['cobbled_deepslate','Pierre d\'ardoise des abîmes',77,77,80],['polished_deepslate','Ardoise des abîmes polie',72,72,73],['deepslate_bricks','Briques d\'ardoise des abîmes',70,70,71],['cracked_deepslate_bricks','Briques d\'ardoise craquelées',64,64,65],['deepslate_tiles','Tuiles d\'ardoise des abîmes',54,54,55],['cracked_deepslate_tiles','Tuiles d\'ardoise craquelées',52,52,52],['chiseled_deepslate','Ardoise des abîmes sculptée',54,54,54],
+ ['calcite','Calcite',223,224,220],['tuff','Tuf',108,109,102],['dripstone_block','Bloc de spéléothème',134,107,92],
+ ['polished_tuff','Tuf poli',97,104,99,'1.21'],['tuff_bricks','Briques de tuf',98,104,95,'1.21'],['chiseled_tuff','Tuf sculpté',89,94,87,'1.21'],['chiseled_tuff_bricks','Briques de tuf sculptées',98,102,95,'1.21'],
+ ['bricks','Briques',150,97,83],['mud_bricks','Briques de boue',137,103,79],['packed_mud','Boue compactée',142,106,79],['mud','Boue',60,57,60],
+ ['sandstone','Grès',216,203,155],['cut_sandstone','Grès taillé',217,206,159],['chiseled_sandstone','Grès sculpté',216,202,154],['smooth_sandstone','Grès lisse',223,214,170],
+ ['red_sandstone','Grès rouge',186,99,29],['cut_red_sandstone','Grès rouge taillé',189,101,31],['chiseled_red_sandstone','Grès rouge sculpté',183,96,27],['smooth_red_sandstone','Grès rouge lisse',181,98,31],
+ ['prismarine','Prismarine',99,156,151],['prismarine_bricks','Briques de prismarine',99,171,158],['dark_prismarine','Prismarine sombre',51,91,75],
+ ['quartz_block','Bloc de quartz',235,229,222],['chiseled_quartz_block','Bloc de quartz sculpté',231,226,218],['quartz_bricks','Briques de quartz',234,229,221],['quartz_pillar','Pilier de quartz',235,230,224],
+ ['clay','Argile',160,166,179],['coarse_dirt','Terre stérile',119,85,59],['rooted_dirt','Terre racinée',144,103,76]]);
+liste('bois',[['oak_planks','Planches de chêne',162,130,78],['spruce_planks','Planches de sapin',114,84,48],['birch_planks','Planches de bouleau',192,175,121],['jungle_planks','Planches de bois tropical',160,115,80],['acacia_planks','Planches d\'acacia',168,90,50],['dark_oak_planks','Planches de chêne noir',66,43,20],['mangrove_planks','Planches de palétuvier',117,54,48],['cherry_planks','Planches de cerisier',226,178,172],['bamboo_planks','Planches de bambou',193,173,80],['bamboo_mosaic','Mosaïque de bambou',190,170,78],['crimson_planks','Planches carmin',101,48,70],['warped_planks','Planches biscornues',43,104,99],
+ ['oak_wood','Bois de chêne',109,85,50],['spruce_wood','Bois de sapin',58,37,16],['birch_wood','Bois de bouleau',216,215,210],['jungle_wood','Bois tropical',85,67,25],['acacia_wood','Bois d\'acacia',103,96,86],['dark_oak_wood','Bois de chêne noir',60,46,26],['mangrove_wood','Bois de palétuvier',84,66,41],['cherry_wood','Bois de cerisier',54,33,44],['crimson_hyphae','Hyphes carmin',92,25,29],['warped_hyphae','Hyphes biscornues',58,58,77],
+ ['stripped_oak_wood','Bois de chêne écorcé',177,144,86],['stripped_spruce_wood','Bois de sapin écorcé',115,89,52],['stripped_birch_wood','Bois de bouleau écorcé',196,176,118],['stripped_jungle_wood','Bois tropical écorcé',171,132,84],['stripped_acacia_wood','Bois d\'acacia écorcé',174,92,59],['stripped_dark_oak_wood','Bois de chêne noir écorcé',96,76,49],['stripped_mangrove_wood','Bois de palétuvier écorcé',119,54,47],['stripped_cherry_wood','Bois de cerisier écorcé',215,145,148],['stripped_crimson_hyphae','Hyphes carmin écorcées',137,57,90],['stripped_warped_hyphae','Hyphes biscornues écorcées',57,150,147],
+ ['pale_oak_planks','Planches de chêne pâle',228,217,216,'1.21.4'],['pale_oak_wood','Bois de chêne pâle',87,77,75,'1.21.4'],['stripped_pale_oak_wood','Bois de chêne pâle écorcé',245,238,236,'1.21.4']]);
+liste('metal',[['coal_block','Bloc de charbon',16,15,15],['iron_block','Bloc de fer',220,220,220],['gold_block','Bloc d\'or',246,208,61],['diamond_block','Bloc de diamant',98,237,228],['emerald_block','Bloc d\'émeraude',42,203,87],['lapis_block','Bloc de lapis-lazuli',30,67,140],['redstone_block','Bloc de redstone',175,24,5],['netherite_block','Bloc de netherite',66,61,63],['amethyst_block','Bloc d\'améthyste',133,97,191],
+ ['raw_iron_block','Bloc de fer brut',166,135,107],['raw_copper_block','Bloc de cuivre brut',154,105,79],['raw_gold_block','Bloc d\'or brut',221,169,46],
+ ['waxed_copper_block','Bloc de cuivre ciré',192,107,79],['waxed_exposed_copper','Cuivre exposé ciré',161,125,103],['waxed_weathered_copper','Cuivre érodé ciré',108,153,110],['waxed_oxidized_copper','Cuivre oxydé ciré',82,162,132],
+ ['waxed_cut_copper','Cuivre taillé ciré',191,106,80],['waxed_exposed_cut_copper','Cuivre taillé exposé ciré',154,121,101],['waxed_weathered_cut_copper','Cuivre taillé érodé ciré',109,145,107],['waxed_oxidized_cut_copper','Cuivre taillé oxydé ciré',79,153,126],
+ ['waxed_chiseled_copper','Cuivre sculpté ciré',184,100,73,'1.21'],['waxed_oxidized_chiseled_copper','Cuivre oxydé sculpté ciré',84,162,131,'1.21'],
+ ['coal_ore','Minerai de charbon',105,105,105],['iron_ore','Minerai de fer',136,129,122],['copper_ore','Minerai de cuivre',124,125,120],['gold_ore','Minerai d\'or',145,133,106],['redstone_ore','Minerai de redstone',140,109,109],['emerald_ore','Minerai d\'émeraude',117,136,124],['lapis_ore','Minerai de lapis-lazuli',107,117,141],['diamond_ore','Minerai de diamant',121,141,140],
+ ['deepslate_coal_ore','Minerai de charbon des abîmes',74,74,76],['deepslate_iron_ore','Minerai de fer des abîmes',106,99,94],['deepslate_copper_ore','Minerai de cuivre des abîmes',92,93,89],['deepslate_gold_ore','Minerai d\'or des abîmes',115,102,78],['deepslate_redstone_ore','Minerai de redstone des abîmes',104,73,74],['deepslate_emerald_ore','Minerai d\'émeraude des abîmes',78,104,87],['deepslate_lapis_ore','Minerai de lapis des abîmes',79,90,115],['deepslate_diamond_ore','Minerai de diamant des abîmes',83,106,106]]);
+liste('nether',[['netherrack','Netherrack',97,38,38],['nether_bricks','Briques du Nether',44,21,26],['cracked_nether_bricks','Briques du Nether craquelées',40,20,23],['chiseled_nether_bricks','Briques du Nether sculptées',47,23,28],['red_nether_bricks','Briques rouges du Nether',69,7,9],
+ ['nether_wart_block','Bloc de verrues du Nether',114,2,2],['warped_wart_block','Bloc de verrues biscornues',22,119,121],['soul_soil','Terre des âmes',75,57,46],['magma_block','Bloc de magma',142,63,31],['glowstone','Pierre lumineuse',171,131,84],['shroomlight','Champilampe',240,146,70],
+ ['blackstone','Roche noire',42,36,41],['polished_blackstone','Roche noire polie',53,48,56],['polished_blackstone_bricks','Briques de roche noire polie',48,42,49],['cracked_polished_blackstone_bricks','Briques de roche noire craquelées',44,37,43],['chiseled_polished_blackstone','Roche noire polie sculptée',53,48,56],['gilded_blackstone','Roche noire dorée',55,42,38],
+ ['basalt','Basalte',80,81,86],['polished_basalt','Basalte poli',99,98,100],['smooth_basalt','Basalte lisse',72,72,78],['nether_gold_ore','Minerai d\'or du Nether',115,54,42],['nether_quartz_ore','Minerai de quartz du Nether',117,65,62],['ancient_debris','Débris antiques',96,63,55],
+ ['obsidian','Obsidienne',15,10,24],['crying_obsidian','Obsidienne pleureuse',32,10,60],['end_stone','Pierre de l\'End',219,222,158],['end_stone_bricks','Briques de pierre de l\'End',218,224,162],['purpur_block','Bloc de purpur',169,125,169],['purpur_pillar','Pilier de purpur',171,129,171]]);
+liste('divers',[['snow_block','Bloc de neige',249,254,254],['packed_ice','Glace compactée',141,180,250],['blue_ice','Glace bleue',116,167,253],['bone_block','Bloc d\'os',229,225,207],['hay_block','Botte de foin',166,136,38],['dried_kelp_block','Bloc d\'algues séchées',50,58,38],['honeycomb_block','Bloc de rayon de miel',229,148,29],
+ ['sponge','Éponge',195,192,74],['wet_sponge','Éponge mouillée',171,181,70],['melon','Pastèque',111,145,30],['pumpkin','Citrouille',198,118,24],['moss_block','Bloc de mousse',89,109,45],['sculk','Sculk',12,29,36],
+ ['mushroom_stem','Pied de champignon',203,196,185],['red_mushroom_block','Bloc de champignon rouge',200,46,45],['brown_mushroom_block','Bloc de champignon marron',149,111,81],
+ ['note_block','Bloc musical',88,58,40],['redstone_lamp','Lampe à redstone',95,54,30],['sea_lantern','Lanterne aquatique',172,199,190],
+ ['ochre_froglight','Grenouillampe ocre',250,245,206],['verdant_froglight','Grenouillampe verdoyante',229,244,228],['pearlescent_froglight','Grenouillampe perle',245,240,239],
+ ['pale_moss_block','Bloc de mousse pâle',106,113,105,'1.21.4'],['resin_block','Bloc de résine',217,99,25,'1.21.4'],['resin_bricks','Briques de résine',206,88,23,'1.21.4'],['chiseled_resin_bricks','Briques de résine sculptées',200,84,24,'1.21.4']]);
 
-// Conversion RVB -> Lab pour comparer les couleurs comme l'œil.
+const VERSIONS={'1.20':{rang:0,data:3465},'1.21':{rang:1,data:3955},'1.21.4':{rang:2,data:4189}};
 function lab([r,g,b]){const f=c=>{c/=255;return c>.04045?((c+.055)/1.055)**2.4:c/12.92};const R=f(r),G=f(g),B=f(b);
   let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;
   const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=h(x);y=h(y);z=h(z);return[116*y-16,500*(x-y),200*(y-z)]}
 for(const b of BLOCS)b.lab=lab(b.rgb);
 
 const $=id=>document.getElementById(id);
-const cv=$('apercu'),ctx=cv.getContext('2d');
-let img=null,nom='pixel-art',res=null;
+const lireLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},ecrireLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let bannis=new Set(lireLS('jmb-pixel-bannis',[]));
+$('groupes').innerHTML=Object.entries(GROUPES).map(([k,n])=>`<label class="chk"><input type="checkbox" class="pal" value="${k}" checked> ${n}</label>`).join('');
 
-function palette(){const g=[...document.querySelectorAll('.pal:checked')].map(x=>x.value);return BLOCS.filter(b=>g.includes(b.groupe))}
+// ---------- État ----------
+let orig=null,base=null,nom='pixel-art',rot=0,flip=false;
+let crop={x:0,y:0,w:1,h:1}; // en pixels de "base"
+let res=null;
+const sens=()=>document.querySelector('[name=sens]:checked').value;
+const lie=()=>$('lien').getAttribute('aria-pressed')==='true';
 
-function calculer(){
-  if(!img)return;
-  let W=+$('larg').value,H=Math.max(1,Math.round(W*img.naturalHeight/img.naturalWidth));
-  if(H>256){H=256;W=Math.max(1,Math.round(H*img.naturalWidth/img.naturalHeight))}
-  const pal=palette();if(!pal.length){$('info').textContent='Coche au moins un type de blocs.';return}
-  // Réduction de la photo en plusieurs étapes pour garder un bon rendu.
-  let src=img,sw=img.naturalWidth,sh=img.naturalHeight;
-  while(sw/2>W*2&&sh/2>H*2){const c=document.createElement('canvas');c.width=sw=Math.round(sw/2);c.height=sh=Math.round(sh/2);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,sw,sh);src=c}
-  const t=document.createElement('canvas');t.width=W;t.height=H;const x=t.getContext('2d',{willReadFrequently:true});
-  x.imageSmoothingQuality='high';
-  x.filter=`brightness(${100+ +$('lum').value}%) contrast(${100+ +$('con').value}%) saturate(${100+ +$('sat').value}%)`;
-  x.drawImage(src,0,0,W,H);
-  const d=x.getImageData(0,0,W,H).data,px=new Float32Array(W*H*3),alpha=new Uint8Array(W*H);
-  for(let i=0;i<W*H;i++){px[i*3]=d[i*4];px[i*3+1]=d[i*4+1];px[i*3+2]=d[i*4+2];alpha[i]=d[i*4+3]}
-  const cache=new Map(),tram=$('tram').checked,out=new Int16Array(W*H);
-  const proche=(r,g,b)=>{const k=(r<<16)|(g<<8)|b;let v=cache.get(k);if(v!==undefined)return v;const L=lab([r,g,b]);let best=0,bd=1e9;
-    for(let j=0;j<pal.length;j++){const p=pal[j].lab,dl=L[0]-p[0],da=L[1]-p[1],db=L[2]-p[2],dd=dl*dl+da*da+db*db;if(dd<bd){bd=dd;best=j}}cache.set(k,best);return best};
-  const cl=v=>v<0?0:v>255?255:Math.round(v);
-  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx;if(alpha[i]<128){out[i]=-1;continue}
-    const r=cl(px[i*3]),g=cl(px[i*3+1]),b=cl(px[i*3+2]),j=proche(r,g,b);out[i]=j;
-    if(tram){const c=pal[j].rgb,er=r-c[0],eg=g-c[1],eb=b-c[2];
-      const spread=(dx,dy,f)=>{const X=xx+dx,Y=y+dy;if(X<0||X>=W||Y>=H)return;const k=(Y*W+X)*3;px[k]+=er*f;px[k+1]+=eg*f;px[k+2]+=eb*f};
-      spread(1,0,7/16);spread(-1,1,3/16);spread(0,1,5/16);spread(1,1,1/16)}}
-  res={W,H,pal,out,src:t};
-  dessiner();lister();
-  for(const b of ['dLite','dSchem','dPng'])$(b).disabled=false;
-}
-
-function dessiner(){
-  if(!res)return;const{W,H,pal,out}=res;
-  const z=Math.max(1,Math.min(16,Math.floor(1100/Math.max(W,H)))),grille=$('grille').checked&&z>=4;
-  cv.width=W*z;cv.height=H*z;ctx.clearRect(0,0,cv.width,cv.height);
-  if($('orig').checked){ctx.imageSmoothingEnabled=true;ctx.drawImage(img,0,0,cv.width,cv.height)}
-  else for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=out[y*W+x];if(j<0)continue;const c=pal[j].rgb;ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.fillRect(x*z,y*z,z,z)}
-  if(grille&&!$('orig').checked){ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=W;x++){ctx.moveTo(x*z+.5,0);ctx.lineTo(x*z+.5,H*z)}for(let y=0;y<=H;y++){ctx.moveTo(0,y*z+.5);ctx.lineTo(W*z,y*z+.5)}ctx.stroke()}
-  cv.hidden=false;$('vide').hidden=true;
-  const n=out.reduce((s,v)=>s+(v>=0),0);
-  $('info').innerHTML=`<span>Taille : <b>${W} × ${H} blocs</b></span><span>Blocs à poser : <b>${n.toLocaleString('fr-FR')}</b></span><span>Sens : <b>${sens()==='mur'?'debout':'à plat'}</b></span>`;
-}
-
-const piles=n=>{const s=Math.floor(n/64),r=n%64;return s?`${s} stack${s>1?'s':''}${r?' + '+r:''}`:String(r)};
-function lister(){
-  const{pal,out}=res,c=new Map();for(const j of out)if(j>=0)c.set(j,(c.get(j)||0)+1);
-  const l=[...c].sort((a,b)=>b[1]-a[1]);
-  $('liste').innerHTML=l.map(([j,n])=>{const b=pal[j];return`<div><i style="background:rgb(${b.rgb})"></i><span>${b.nom}<small>minecraft:${b.id}</small></span><em>${n.toLocaleString('fr-FR')}<small>${piles(n)}</small></em></div>`}).join('');
-  $('total').textContent=`${l.length} sortes de blocs différentes.`;$('blocs').hidden=false;
-}
-
+// ---------- Import ----------
 function charger(f){
   if(!f||!f.type.startsWith('image/'))return;
   nom=(f.name.replace(/\.[^.]+$/,'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40))||'pixel-art';
-  const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{img=im;calculer()};im.onerror=()=>alert('Impossible de lire cette image.');im.src=u;
+  if(nom==='image')nom='pixel-art';
+  const im=new Image();im.onload=()=>{orig=im;rot=0;flip=false;construireBase();crop={x:0,y:0,w:base.width,h:base.height};
+    $('atelier').hidden=false;$('drop').classList.add('petit');$('drop').querySelector('b').textContent='CHANGER DE PHOTO';
+    majHauteur();majCadre();calculer();$('atelier').scrollIntoView({behavior:'smooth',block:'start'})};
+  im.onerror=()=>alert('Impossible de lire cette image.');im.src=URL.createObjectURL(f);
+}
+function construireBase(){
+  const w=orig.naturalWidth,h=orig.naturalHeight,c=document.createElement('canvas'),q=rot%2;c.width=q?h:w;c.height=q?w:h;
+  const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/2);if(flip)x.scale(-1,1);x.drawImage(orig,-w/2,-h/2);base=c;
+  $('photo').src=c.toDataURL('image/jpeg',.92);
 }
 $('fichier').addEventListener('change',e=>charger(e.target.files[0]));
 const drop=$('drop');
@@ -260,15 +299,154 @@ for(const ev of ['dragleave','drop'])drop.addEventListener(ev,e=>{e.preventDefau
 drop.addEventListener('drop',e=>charger(e.dataTransfer.files[0]));
 document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f)charger(f)});
 
-let tm=0;const plus=()=>{clearTimeout(tm);tm=setTimeout(calculer,120)};
-const sortie=()=>{$('oLarg').textContent=$('larg').value+' blocs';$('oLum').textContent=$('lum').value;$('oCon').textContent=$('con').value;$('oSat').textContent=$('sat').value};
-for(const id of ['larg','lum','con','sat'])$(id).addEventListener('input',()=>{sortie();plus()});
-for(const el of document.querySelectorAll('.pal,#tram'))el.addEventListener('change',calculer);
-for(const el of document.querySelectorAll('[name=sens]'))el.addEventListener('change',dessiner);
-$('grille').addEventListener('change',dessiner);$('orig').addEventListener('change',dessiner);
-const sens=()=>document.querySelector('[name=sens]:checked').value;
+// ---------- Recadrage ----------
+const zone=$('zone'),photo=$('photo');
+function majCadre(){
+  if(!base)return;const s=photo.clientWidth/base.width||0;
+  zone.style.left=crop.x*s+'px';zone.style.top=crop.y*s+'px';zone.style.width=crop.w*s+'px';zone.style.height=crop.h*s+'px';
+}
+photo.addEventListener('load',majCadre);addEventListener('resize',majCadre);
+let drag=null;
+zone.addEventListener('pointerdown',e=>{e.preventDefault();zone.setPointerCapture(e.pointerId);drag={h:e.target.dataset.h||'move',x:e.clientX,y:e.clientY,c:{...crop},s:photo.clientWidth/base.width}});
+zone.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=(e.clientX-drag.x)/drag.s,dy=(e.clientY-drag.y)/drag.s,c={...drag.c},W=base.width,H=base.height,min=8;
+  if(drag.h==='move'){c.x=Math.min(Math.max(0,c.x+dx),W-c.w);c.y=Math.min(Math.max(0,c.y+dy),H-c.h)}
+  else{let x0=c.x,y0=c.y,x1=c.x+c.w,y1=c.y+c.h;
+    if(drag.h.includes('w'))x0=Math.min(Math.max(0,x0+dx),x1-min);if(drag.h.includes('e'))x1=Math.max(Math.min(W,x1+dx),x0+min);
+    if(drag.h.includes('n'))y0=Math.min(Math.max(0,y0+dy),y1-min);if(drag.h.includes('s'))y1=Math.max(Math.min(H,y1+dy),y0+min);
+    if(!lie()){ // proportions libres côté blocs : le cadre suit la forme largeur × hauteur choisie
+      const r=(+$('w').value)/(+$('h').value);let w=x1-x0,h=y1-y0;
+      if(Math.abs(dx)>Math.abs(dy))h=w/r;else w=h*r;
+      if(drag.h.includes('w'))x0=x1-w;else x1=x0+w;if(drag.h.includes('n'))y0=y1-h;else y1=y0+h;
+      if(x0<0||y0<0||x1>W||y1>H)return}
+    c.x=x0;c.y=y0;c.w=x1-x0;c.h=y1-y0}
+  crop=c;majCadre();majHauteur();plus();
+});
+zone.addEventListener('pointerup',()=>drag=null);zone.addEventListener('pointercancel',()=>drag=null);
+$('tout').onclick=()=>{crop={x:0,y:0,w:base.width,h:base.height};if(!lie())ajusterCadre();majCadre();majHauteur();calculer()};
+$('carre').onclick=()=>{const m=Math.min(base.width,base.height);crop={x:(base.width-m)/2,y:(base.height-m)/2,w:m,h:m};
+  if(!lie()){$('h').value=$('w').value}majCadre();majHauteur();calculer()};
+$('rot').onclick=()=>{rot=(rot+1)%4;construireBase();crop={x:0,y:0,w:base.width,h:base.height};if(!lie())ajusterCadre();majHauteur();calculer()};
+$('miroir').onclick=()=>{flip=!flip;construireBase();crop={x:base.width-crop.x-crop.w,y:crop.y,w:crop.w,h:crop.h};calculer()};
+function ajusterCadre(){ // cadre le plus grand possible à la forme largeur × hauteur, centré
+  const r=(+$('w').value)/(+$('h').value);let w=base.width,h=w/r;if(h>base.height){h=base.height;w=h*r}
+  crop={x:(base.width-w)/2,y:(base.height-h)/2,w,h};majCadre();
+}
 
-// Nom du bloc sous la souris.
+// ---------- Taille ----------
+const ent=v=>Math.max(1,Math.round(+v||1));
+function majHauteur(){if(lie()&&base)$('h').value=ent(+$('w').value*crop.h/crop.w);infoTaille()}
+function infoTaille(){
+  const W=ent($('w').value),H=ent($('h').value),n=W*H,mur=sens()==='mur';
+  $('tailleInfo').textContent=`${W} × ${H} = ${n.toLocaleString('fr-FR')} blocs`;
+  const a=[];if(mur&&H>384)a.push(`En mur, ${H} blocs de haut dépassent la hauteur d'un monde Minecraft (384 blocs, de -64 à 320).`);
+  if(n>1e6)a.push('Très grand pixel art : le calcul et les fichiers peuvent prendre un moment.');
+  $('alerte').hidden=!a.length;$('alerte').textContent=a.join(' ');
+}
+$('w').addEventListener('input',()=>{if(lie())majHauteur();else{ajusterCadre();infoTaille()}plus()});
+$('h').addEventListener('input',()=>{if(lie()&&base)$('w').value=ent(+$('h').value*crop.w/crop.h);else if(base)ajusterCadre();infoTaille();plus()});
+for(const b of document.querySelectorAll('.vite button'))b.onclick=()=>{const k=b.dataset.w?'w':'h';$(k).value=b.dataset[k];$(k).dispatchEvent(new Event('input'))};
+$('lien').onclick=()=>{const on=!lie();$('lien').setAttribute('aria-pressed',on);if(on)majHauteur();else ajusterCadre();calculer()};
+for(const el of document.querySelectorAll('[name=sens]'))el.addEventListener('change',()=>{infoTaille();afficherInfo()});
+
+// ---------- Palette ----------
+function palette(){
+  const g=new Set([...document.querySelectorAll('.pal:checked')].map(x=>x.value)),v=VERSIONS[$('version').value].rang;
+  return BLOCS.filter(b=>g.has(b.groupe)&&VERSIONS[b.v].rang<=v&&!bannis.has(b.id));
+}
+function majCompte(){$('nbBlocs').textContent=palette().length+' blocs'}
+
+// ---------- Calcul ----------
+let tm=0;const plus=()=>{clearTimeout(tm);$('calc').classList.add('on');tm=setTimeout(calculer,140)};
+function calculer(){
+  clearTimeout(tm);if(!base)return;majCompte();
+  const W=ent($('w').value),H=ent($('h').value),pal=palette();
+  if(!pal.length){$('info').textContent='Coche au moins une famille de blocs.';$('calc').classList.remove('on');return}
+  $('calc').classList.add('on');
+  setTimeout(()=>{
+    // Réduction progressive de la zone choisie pour un rendu propre.
+    let src=base,sx=crop.x,sy=crop.y,sw=crop.w,sh=crop.h;
+    while(sw/2>W*2&&sh/2>H*2){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw/2));c.height=Math.max(1,Math.round(sh/2));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);src=c;sx=0;sy=0;sw=c.width;sh=c.height}
+    const t=document.createElement('canvas');t.width=W;t.height=H;const x=t.getContext('2d',{willReadFrequently:true});
+    x.imageSmoothingQuality='high';x.filter=`brightness(${100+ +$('lum').value}%) contrast(${100+ +$('con').value}%) saturate(${100+ +$('sat').value}%)`;
+    x.drawImage(src,sx,sy,sw,sh,0,0,W,H);
+    const d=x.getImageData(0,0,W,H).data,n=W*H,px=new Float32Array(n*3),out=new Int16Array(n),tram=$('tram').checked;
+    for(let i=0;i<n;i++){px[i*3]=d[i*4];px[i*3+1]=d[i*4+1];px[i*3+2]=d[i*4+2]}
+    const P=pal.map(b=>b.lab),cache=new Map();
+    const proche=(r,g,b)=>{const k=((r>>1)<<14)|((g>>1)<<7)|(b>>1);let v=cache.get(k);if(v!==undefined)return v;const L=lab([r,g,b]);let best=0,bd=1e9;
+      for(let j=0;j<P.length;j++){const p=P[j],a=L[0]-p[0],bb=L[1]-p[1],c=L[2]-p[2],dd=a*a+bb*bb+c*c;if(dd<bd){bd=dd;best=j}}cache.set(k,best);return best};
+    const cl=v=>v<0?0:v>255?255:Math.round(v);
+    for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx;if(d[i*4+3]<128){out[i]=-1;continue}
+      const r=cl(px[i*3]),g=cl(px[i*3+1]),b=cl(px[i*3+2]),j=proche(r,g,b);out[i]=j;
+      if(tram){const c=pal[j].rgb,er=r-c[0],eg=g-c[1],eb=b-c[2];
+        if(xx+1<W){const k=(i+1)*3;px[k]+=er*7/16;px[k+1]+=eg*7/16;px[k+2]+=eb*7/16}
+        if(y+1<H){if(xx>0){const k=(i+W-1)*3;px[k]+=er*3/16;px[k+1]+=eg*3/16;px[k+2]+=eb*3/16}
+          {const k=(i+W)*3;px[k]+=er*5/16;px[k+1]+=eg*5/16;px[k+2]+=eb*5/16}
+          if(xx+1<W){const k=(i+W+1)*3;px[k]+=er/16;px[k+1]+=eg/16;px[k+2]+=eb/16}}}}
+    res={W,H,pal,out,photo:t};
+    dessiner();lister();$('calc').classList.remove('on');
+  },10);
+}
+
+// ---------- Affichage ----------
+const cv=$('apercu'),ctx=cv.getContext('2d');
+let zoomAuto=true;
+function dessiner(){
+  if(!res)return;const{W,H,pal,out}=res;
+  const stage=$('stage'),place=Math.max(200,stage.clientWidth-32);
+  let z=zoomAuto?Math.max(.05,Math.min(24,place/W)):+$('zoom').value;
+  if(zoomAuto)$('zoom').value=Math.max(1,Math.round(z));
+  const img=new ImageData(W,H),q=img.data;
+  if($('orig').checked){const o=res.photo.getContext('2d').getImageData(0,0,W,H).data;q.set(o)}
+  else for(let i=0;i<W*H;i++){const j=out[i];if(j<0)continue;const c=pal[j].rgb;q[i*4]=c[0];q[i*4+1]=c[1];q[i*4+2]=c[2];q[i*4+3]=255}
+  const grille=$('grille').checked&&z>=5&&W*z<=6000&&H*z<=6000;
+  if(grille){const k=Math.floor(z);cv.width=W*k;cv.height=H*k;const t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').putImageData(img,0,0);
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(t,0,0,W*k,H*k);ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;ctx.beginPath();
+    for(let x=0;x<=W;x++){ctx.moveTo(x*k+.5,0);ctx.lineTo(x*k+.5,H*k)}for(let y=0;y<=H;y++){ctx.moveTo(0,y*k+.5);ctx.lineTo(W*k,y*k+.5)}ctx.stroke()}
+  else{cv.width=W;cv.height=H;ctx.putImageData(img,0,0)}
+  cv.style.width=W*z+'px';cv.style.height=H*z+'px';
+  afficherInfo();
+}
+function afficherInfo(){
+  if(!res)return;const{W,H,out}=res,n=out.reduce((s,v)=>s+(v>=0),0),mur=sens()==='mur';
+  $('info').innerHTML=`<span>Taille : <b>${W} × ${H}</b></span><span>Blocs à poser : <b>${n.toLocaleString('fr-FR')}</b></span><span>Sens : <b>${mur?'debout':'à plat'}</b></span><span>${mur?'Hauteur':'Profondeur'} : <b>${H} blocs</b></span>`;
+}
+$('grille').onchange=dessiner;$('orig').onchange=dessiner;
+$('zoom').addEventListener('input',()=>{zoomAuto=false;dessiner()});
+$('stage').addEventListener('dblclick',()=>{zoomAuto=true;dessiner()});
+addEventListener('resize',()=>{if(zoomAuto)dessiner()});
+
+const piles=n=>{const s=Math.floor(n/64),r=n%64;return s?`${s} stack${s>1?'s':''}${r?' + '+r:''}`:''};
+function lister(){
+  const{pal,out}=res,c=new Map();for(const j of out)if(j>=0)c.set(j,(c.get(j)||0)+1);
+  const l=[...c].sort((a,b)=>b[1]-a[1]);
+  $('liste').innerHTML=l.map(([j,n])=>{const b=pal[j];return`<div><i style="background:rgb(${b.rgb})"></i><span>${b.nom}<small>minecraft:${b.id}</small></span><em>${n.toLocaleString('fr-FR')}<small>${piles(n)}</small></em><button data-id="${b.id}" title="Ne plus utiliser ce bloc" aria-label="Ne plus utiliser ${b.nom}">✕</button></div>`}).join('');
+  $('total').textContent=`${l.length} sortes de blocs. Clique sur ✕ pour retirer un bloc que tu n'as pas : il sera remplacé par le plus proche.`;
+  const ban=BLOCS.filter(b=>bannis.has(b.id));
+  $('bannis').innerHTML=ban.length?`Blocs retirés : ${ban.map(b=>`<button data-remet="${b.id}" title="Remettre ce bloc">${b.nom} ↺</button>`).join('')} <button data-remet="*">Tout remettre</button>`:'';
+}
+$('liste').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;bannis.add(b.dataset.id);ecrireLS('jmb-pixel-bannis',[...bannis]);calculer()});
+$('bannis').addEventListener('click',e=>{const b=e.target.closest('button[data-remet]');if(!b)return;if(b.dataset.remet==='*')bannis.clear();else bannis.delete(b.dataset.remet);ecrireLS('jmb-pixel-bannis',[...bannis]);calculer()});
+
+// Réglages qui relancent le calcul
+const sorties=()=>{$('oLum').textContent=$('lum').value;$('oCon').textContent=$('con').value;$('oSat').textContent=$('sat').value};
+for(const id of ['lum','con','sat'])$(id).addEventListener('input',()=>{sorties();plus()});
+for(const el of document.querySelectorAll('.pal,#tram,#version'))el.addEventListener('change',calculer);
+majCompte();
+
+// Remettre les paramètres de base (on garde la photo)
+$('reset').onclick=()=>{
+  for(const[id,v]of[['lum',0],['con',0],['sat',0]])$(id).value=v;sorties();
+  $('tram').checked=false;$('grille').checked=false;$('orig').checked=false;$('version').value='1.21';
+  for(const c of document.querySelectorAll('.pal'))c.checked=true;
+  document.querySelector('[name=sens][value=mur]').checked=true;
+  bannis.clear();ecrireLS('jmb-pixel-bannis',[]);zoomAuto=true;
+  $('lien').setAttribute('aria-pressed','true');$('w').value=64;
+  if(orig){rot=0;flip=false;construireBase();crop={x:0,y:0,w:base.width,h:base.height};majCadre()}
+  majHauteur();calculer();
+};
+
+// Nom du bloc sous la souris
 const bulle=$('bulle');
 cv.addEventListener('mousemove',e=>{if(!res||$('orig').checked)return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*res.W),y=Math.floor((e.clientY-r.top)/r.height*res.H);const j=res.out[y*res.W+x];
   if(j===undefined||j<0){bulle.style.display='none';return}bulle.textContent=res.pal[j].nom+` (${x+1}, ${y+1})`;bulle.style.display='block';bulle.style.left=(e.clientX+16)+'px';bulle.style.top=(e.clientY+16)+'px'});
@@ -288,31 +466,31 @@ function nbt(nomRacine,racine){
     case T.byte:u8(x.v);break;case T.short:i16(x.v);break;case T.int:i32(x.v);break;case T.long:i64(x.v);break;case T.str:str(x.v);break;
     case T.bytes:i32(x.v.length);place(x.v.length);buf.set(x.v,p);p+=x.v.length;break;
     case T.ints:i32(x.v.length);for(const n of x.v)i32(n);break;
-    case T.longs:i32(x.v.length);for(const n of x.v)i64(n);break;
+    case T.longs:i32(x.v.length);place(x.v.length*8);for(const n of x.v){dv.setBigUint64(p,n);p+=8}break;
     case T.list:u8(x.sub);i32(x.v.length);for(const e of x.v)val(e);break;
     case T.comp:for(const[k,e]of Object.entries(x.v)){u8(e.t);str(k);val(e)}u8(0);break}}
   u8(T.comp);str(nomRacine);val(racine);return buf.slice(0,p);
 }
 async function gzip(bytes){const s=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
-const DATA_VERSION=3465; // Minecraft 1.20.1 : les versions plus récentes convertissent toutes seules
+const dataVersion=()=>VERSIONS[$('version').value].data;
 
 function grilleBlocs(){
-  // Renvoie les dimensions (x,y,z) et l'id de bloc de chaque case, dans le sens choisi.
+  // Dimensions (x,y,z) et numéro de bloc de chaque case, ordre : y, puis z, puis x.
   const{W,H,pal,out}=res,mur=sens()==='mur',sx=W,sy=mur?H:1,sz=mur?1:H;
   const ids=['minecraft:air',...new Set([...out].filter(j=>j>=0).map(j=>'minecraft:'+pal[j].id))],idx=new Map(ids.map((s,i)=>[s,i]));
-  const cell=new Uint16Array(sx*sy*sz); // ordre : y, puis z, puis x
-  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const j=out[py*W+px];if(j<0)continue;const x=px,y=mur?H-1-py:0,z=mur?0:py;cell[(y*sz+z)*sx+x]=idx.get('minecraft:'+pal[j].id)}
+  const pj=pal.map(b=>idx.get('minecraft:'+b.id)),cell=new Uint16Array(sx*sy*sz);
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const j=out[py*W+px];if(j<0)continue;const y=mur?H-1-py:0,z=mur?0:py;cell[(y*sz+z)*sx+px]=pj[j]}
   return{sx,sy,sz,ids,cell};
 }
 function telecharger(bytes,fichier,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=fichier;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
 async function litematic(){
   const{sx,sy,sz,ids,cell}=grilleBlocs(),n=cell.length,bits=Math.max(2,Math.ceil(Math.log2(ids.length)));
-  const longs=new BigUint64Array(Math.ceil(n*bits/64)),B=BigInt(bits);
-  for(let i=0;i<n;i++){const v=BigInt(cell[i]);if(!v)continue;const bi=i*bits,l=bi>>6,o=bi&63;longs[l]|=BigInt.asUintN(64,v<<BigInt(o));if(o+bits>64)longs[l+1]|=v>>BigInt(64-o)}
+  const longs=new BigUint64Array(Math.ceil(n*bits/64));
+  for(let i=0;i<n;i++){const v=cell[i];if(!v)continue;const bi=i*bits,l=Math.floor(bi/64),o=bi%64,V=BigInt(v);longs[l]|=BigInt.asUintN(64,V<<BigInt(o));if(o+bits>64)longs[l+1]|=V>>BigInt(64-o)}
   const now=Date.now(),poses=cell.reduce((s,v)=>s+(v>0),0),xyz=(x,y,z)=>tag(T.comp,{x:tag(T.int,x),y:tag(T.int,y),z:tag(T.int,z)});
   const racine=tag(T.comp,{
-    MinecraftDataVersion:tag(T.int,DATA_VERSION),Version:tag(T.int,6),SubVersion:tag(T.int,1),
+    MinecraftDataVersion:tag(T.int,dataVersion()),Version:tag(T.int,6),SubVersion:tag(T.int,1),
     Metadata:tag(T.comp,{Name:tag(T.str,nom),Author:tag(T.str,'jmb.cam'),Description:tag(T.str,'Pixel art créé sur jmb.cam/pixel-art'),RegionCount:tag(T.int,1),
       TotalVolume:tag(T.int,n),TotalBlocks:tag(T.int,poses),TimeCreated:tag(T.long,now),TimeModified:tag(T.long,now),EnclosingSize:xyz(sx,sy,sz)}),
     Regions:tag(T.comp,{[nom]:tag(T.comp,{
@@ -323,28 +501,26 @@ async function litematic(){
   });
   telecharger(await gzip(nbt('',racine)),nom+'.litematic','application/octet-stream');
 }
-
 async function schem(){
-  const{sx,sy,sz,ids,cell}=grilleBlocs(),data=[];
-  for(const v of cell){let x=v;while(x>=128){data.push((x&127)|128);x>>>=7}data.push(x)} // même ordre que Sponge : x + z*largeur + y*largeur*longueur
+  const{sx,sy,sz,ids,cell}=grilleBlocs();let data=new Uint8Array(cell.length*2),p=0;
+  for(const v of cell){let x=v;while(x>=128){data[p++]=(x&127)|128;x>>>=7}data[p++]=x}
   const P={};ids.forEach((s,i)=>P[s]=tag(T.int,i));
   const racine=tag(T.comp,{
-    Version:tag(T.int,2),DataVersion:tag(T.int,DATA_VERSION),
+    Version:tag(T.int,2),DataVersion:tag(T.int,dataVersion()),
     Width:tag(T.short,sx),Height:tag(T.short,sy),Length:tag(T.short,sz),Offset:tag(T.ints,[0,0,0]),
-    PaletteMax:tag(T.int,ids.length),Palette:tag(T.comp,P),BlockData:tag(T.bytes,new Uint8Array(data)),
+    PaletteMax:tag(T.int,ids.length),Palette:tag(T.comp,P),BlockData:tag(T.bytes,data.slice(0,p)),
     BlockEntities:tag(T.list,[],T.comp),Metadata:tag(T.comp,{Name:tag(T.str,nom),Author:tag(T.str,'jmb.cam')})
   });
   telecharger(await gzip(nbt('Schematic',racine)),nom+'.schem','application/octet-stream');
 }
-
 function png(){
-  const{W,H,pal,out}=res,z=Math.max(1,Math.floor(1024/Math.max(W,H))),c=document.createElement('canvas');c.width=W*z;c.height=H*z;const x=c.getContext('2d');
-  for(let y=0;y<H;y++)for(let i=0;i<W;i++){const j=out[y*W+i];if(j<0)continue;x.fillStyle=`rgb(${pal[j].rgb})`;x.fillRect(i*z,y*z,z,z)}
+  const{W,H,pal,out}=res,z=Math.max(1,Math.floor(2048/Math.max(W,H))),t=document.createElement('canvas');t.width=W;t.height=H;
+  const img=new ImageData(W,H);for(let i=0;i<W*H;i++){const j=out[i];if(j<0)continue;const c=pal[j].rgb;img.data.set([c[0],c[1],c[2],255],i*4)}t.getContext('2d').putImageData(img,0,0);
+  const c=document.createElement('canvas');c.width=W*z;c.height=H*z;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(t,0,0,c.width,c.height);
   c.toBlob(b=>telecharger(b,nom+'-pixel-art.png','image/png'),'image/png');
 }
 const sur=f=>async()=>{if(!res)return;try{await f()}catch(e){alert('Le téléchargement a échoué : '+e.message)}};
 $('dLite').onclick=sur(litematic);$('dSchem').onclick=sur(schem);$('dPng').onclick=sur(png);
-window.JMBPixel={calculer,grilleBlocs,nbt,tag,T,litematic,schem,charger,get res(){return res}};
 }
 </script>
 </body>
