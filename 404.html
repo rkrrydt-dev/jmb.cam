@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monde introuvable — JMB</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1b3a63">
@@ -27,8 +27,8 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 .nuage{position:absolute;width:120px;height:32px;background:#fff;box-shadow:32px -24px 0 #fff,64px -24px 0 #fff,96px 0 0 #fff,24px 16px 0 #f1f6ff,72px 16px 0 #f1f6ff;animation:file linear infinite}
 @keyframes file{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
 nav{position:relative;z-index:2;padding:24px max(5vw,16px)}
-.logo{font-family:"Press Start 2P";font-size:22px;color:#fff;text-decoration:none;text-shadow:4px 4px 0 var(--ink)}
-.logo span{color:var(--gold)}
+.logo{display:inline-block;line-height:0;text-decoration:none}
+.logo img{display:block;width:auto;height:72px;filter:drop-shadow(3px 3px 0 rgba(255,255,255,.55))}
 main{position:relative;z-index:2;flex:1;display:grid;place-items:center;text-align:center;padding:10px max(5vw,16px) 40px}
 .bloc{width:96px;height:96px;margin:0 auto 26px;background:var(--gold);border:6px solid #8a6d00;box-shadow:inset -8px -8px 0 #d9a800,inset 8px 8px 0 #ffe680,8px 8px 0 var(--ink);display:grid;place-items:center;font-family:"Press Start 2P";font-size:44px;color:#8a6d00;animation:saute 1.4s steps(2) infinite}
 @keyframes saute{50%{transform:translateY(-10px)}}
@@ -50,7 +50,7 @@ p{margin:16px auto 0;max-width:30em;color:var(--ink);font-size:clamp(24px,2.6vw,
   <div class="nuage" style="top:220px;animation-duration:95s;animation-delay:-60s;opacity:.85"></div>
   <div class="nuage" style="top:60px;animation-duration:120s;animation-delay:-90s;opacity:.7"></div>
 </div>
-<nav><a class="logo" href="/">JMB<span>.</span></a></nav>
+<nav><a class="logo" href="/" aria-label="JMB, accueil"><img src="/logo-jmb.webp" alt="JMB" width="640" height="501"></a></nav>
 <main>
   <div>
     <div class="bloc" aria-hidden="true">?</div>

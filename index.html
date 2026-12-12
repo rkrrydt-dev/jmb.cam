@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JMB — projets de Remy</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1b3a63">
@@ -42,7 +42,7 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 .ile{position:absolute;z-index:3;display:block;text-decoration:none;cursor:default;right:max(2vw,calc(50% - 690px));top:96px;width:clamp(115px,11vw,150px);animation:flotte 6s ease-in-out infinite}.ile img{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(6px 8px 0 rgba(27,58,99,.22))}
 @keyframes flotte{50%{transform:translateY(-12px)}}
 .ile.off img{transform:none}
-.soleil{position:absolute;left:max(4vw,calc(50% - 600px));top:118px;width:40px;height:40px;background:#ffd23f;box-shadow:0 0 0 6px #ffe680,0 -22px 0 -14px #ffe680,0 22px 0 -14px #ffe680,22px 0 0 -14px #ffe680,-22px 0 0 -14px #ffe680;animation:pulse 4s ease-in-out infinite}
+.soleil{position:absolute;left:max(4vw,calc(50% - 600px));top:170px;width:40px;height:40px;background:#ffd23f;box-shadow:0 0 0 6px #ffe680,0 -22px 0 -14px #ffe680,0 22px 0 -14px #ffe680,22px 0 0 -14px #ffe680,-22px 0 0 -14px #ffe680;animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px #ffe680,0 -26px 0 -14px #ffe680,0 26px 0 -14px #ffe680,26px 0 0 -14px #ffe680,-26px 0 0 -14px #ffe680}}
 .oiseau{position:absolute;left:0;width:44px;height:24px;background:url(deco/oiseau.webp) 0 0/88px 24px no-repeat;image-rendering:pixelated;animation:vol linear infinite,battre steps(1) infinite}
 @keyframes vol{from{left:-60px;margin-top:0}25%{margin-top:-14px}50%{margin-top:6px}75%{margin-top:-8px}to{left:calc(100% + 60px);margin-top:0}}
@@ -56,12 +56,12 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
 
 @media(prefers-reduced-motion:reduce){.ile{animation:none}}
 @media(max-width:1000px){.ile{top:64px;width:115px}}
-@media(max-width:720px){.ile{top:4px;right:10px;width:66px}}
+@media(max-width:720px){.ile{top:124px;right:6px;width:64px}}
 @media(max-width:600px){.cloud{opacity:.55}.cloud:nth-child(2){display:none}}
 @keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
 nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px)}
-.logo{font-family:"Press Start 2P";font-size:clamp(24px,3.2vw,34px);text-decoration:none;text-shadow:4px 4px 0 var(--ink)}
-.logo span{color:var(--gold)}
+.logo{display:block;line-height:0;text-decoration:none}
+.logo img{display:block;width:auto;height:clamp(64px,8vw,96px);filter:drop-shadow(3px 3px 0 rgba(255,255,255,.55))}
 nav .m{display:flex;gap:24px;font-size:26px}
 nav .m a{text-decoration:none;text-shadow:2px 2px 0 var(--ink)}
 nav .m a:hover{color:var(--gold)}
@@ -76,7 +76,7 @@ nav .m a:hover{color:var(--gold)}
   <span class="oiseau" style="top:260px;animation-duration:38s,.42s;animation-delay:-22s,0s;transform:scale(.6)"></span>
 </div>
 <a class="ile" href="/ncezc/" aria-label="Découvrir la team esport NCEZC"><img src="ile-ncezc.webp?v=3" alt="Île flottante NCEZC avec son château" width="264" height="301"></a>
-<nav><a class="logo" href="/">JMB<span>.</span></a><div class="m"><a href="#mondes">&gt; Projets</a><a href="#joueur">&gt; Créateur</a></div></nav>
+<nav><a class="logo" href="/" aria-label="JMB, accueil"><img src="/logo-jmb.webp" alt="JMB" width="640" height="501"></a><div class="m"><a href="#mondes">&gt; Projets</a><a href="#joueur">&gt; Créateur</a></div></nav>
 
 <style>
 header{position:relative;z-index:2;text-align:center;padding:clamp(10px,3vw,30px) max(5vw,16px) 0}
