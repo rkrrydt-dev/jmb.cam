@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1b3a63">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JMB">
@@ -38,10 +39,11 @@ a:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
 .sign{display:block;width:min(100%,300px);height:auto;aspect-ratio:1;margin:auto}
 @media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.sign{width:180px;order:-1;margin:0}}
 </style>
+<style>.jmb-home{display:inline-block;line-height:0;margin:0 14px 0 0;vertical-align:middle;text-decoration:none!important}.jmb-home img{display:block;height:var(--jh,46px);width:auto}.jmb-home:hover img{transform:rotate(-4deg)}.jmb-home:focus-visible{outline:3px solid #ffb400;outline-offset:3px}</style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <a class="back" href="/">← jmb.cam</a>
+  <a class="jmb-home" href="/" aria-label="Retour à l'accueil de jmb.cam"><img src="/logo-jmb-blanc.webp" alt="" width="640" height="501"></a>
   <div class="in">
     <div><h1>Aide au code de la route</h1>
     <p>Un site gratuit pour réviser le code : choisis ton permis, apprends avec des cours clairs, puis entraîne-toi dans les conditions de l'examen.</p>

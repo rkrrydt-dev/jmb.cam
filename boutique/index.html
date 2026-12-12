@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1b3a63">
 <meta property="og:image" content="https://jmb.cam/og/boutique.png">
 <meta property="og:image:width" content="1200">
@@ -54,6 +55,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .btn.g{background:transparent;color:var(--ink)}.btn.g:hover{border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>.jmb-home{display:inline-block;line-height:0;margin:0 14px 0 0;vertical-align:middle;text-decoration:none!important}.jmb-home img{display:block;height:var(--jh,46px);width:auto}.jmb-home:hover img{transform:rotate(-4deg)}.jmb-home:focus-visible{outline:3px solid #ffb400;outline-offset:3px}</style>
 </head>
 <body>
 <style>
@@ -67,7 +69,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wra
 .links a:hover{background:var(--soft)}
 @media(max-width:640px){.links{margin-left:0;width:100%;padding-bottom:6px}}
 </style>
-<nav><div class="wrap"><a class="back" href="/">← jmb.cam</a><a class="brand" href="#top"><i></i>La Boutique des Bacs</a>
+<nav><div class="wrap"><a class="jmb-home" href="/" aria-label="Retour à l'accueil de jmb.cam" style="--jh:40px"><img src="/logo-jmb.webp" alt="" width="640" height="501"></a><a class="brand" href="#top"><i></i>La Boutique des Bacs</a>
 <div class="links"><a href="#modeles">Les doudounes</a><a href="#histoire">Notre histoire</a></div></div></nav>
 
 <style>

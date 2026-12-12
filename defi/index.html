@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1b3a63">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JMB">
@@ -86,10 +87,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 footer .in{max-width:860px;margin:auto;padding:22px max(5vw,16px)}
 footer a{color:var(--ink)}
 </style>
+<style>.jmb-home{display:inline-block;line-height:0;margin:0 14px 0 0;vertical-align:middle;text-decoration:none!important}.jmb-home img{display:block;height:var(--jh,46px);width:auto}.jmb-home:hover img{transform:rotate(-4deg)}.jmb-home:focus-visible{outline:3px solid #ffb400;outline-offset:3px}</style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="back" id="back" href="/aide-code/">← Aide au code</a>
+  <a class="jmb-home" href="/" aria-label="Retour à l'accueil de jmb.cam" style="--jh:40px"><img src="/logo-jmb-blanc.webp" alt="" width="640" height="501"></a><a class="back" id="back" href="/aide-code/">← Aide au code</a>
   <div class="row">
     <div><h1 id="titre">Défi du jour</h1><p id="sous"></p></div>
     <div class="chip" id="chip">10 questions</div>

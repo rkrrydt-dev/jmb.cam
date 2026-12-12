@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1b3a63">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JMB">
@@ -84,11 +85,12 @@ footer{position:relative;z-index:1;text-align:left;color:var(--mut);max-width:11
 .retour{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:var(--gold);color:#1b1b1b;text-decoration:none;font:11px "Press Start 2P";box-shadow:4px 4px 0 #8a6d00}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>.jmb-home{display:inline-block;line-height:0;margin:0 14px 0 0;vertical-align:middle;text-decoration:none!important}.jmb-home img{display:block;height:var(--jh,46px);width:auto}.jmb-home:hover img{transform:rotate(-4deg)}.jmb-home:focus-visible{outline:3px solid #ffb400;outline-offset:3px}</style>
 </head>
 <body>
 <div class="etoiles" aria-hidden="true"></div>
 <div class="wrap">
-  <nav><a class="logo" href="/">JMB<span>.</span></a><a href="/">← retour à jmb.cam</a></nav>
+  <nav><a class="jmb-home" href="/" aria-label="Retour à l'accueil de jmb.cam" style="--jh:56px"><img src="/logo-jmb-blanc.webp" alt="" width="640" height="501"></a></nav>
   <header>
     <div>
       <h1>NCEZC</h1>
