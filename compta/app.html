@@ -329,7 +329,7 @@ function render(){
   if(!S){$('#main').innerHTML='';$('#nav').innerHTML='';$('#dossier').innerHTML='';onboarding();return}
   const items=navItems();if(!items.some(x=>x[0]===PAGE))PAGE='dash';
   const back=location.protocol==='file:'?'https://jmb.cam/compta/':'./';
-  $('#nav').innerHTML=`<a href="${back}" class="backlink"><i>←</i>Retour à la présentation</a>`+items.map(x=>x[0]==='g'?`<div class="grp">${x[1]}</div>`:`<a href="#${x[0]}" class="${x[0]===PAGE?'on':''}"><i>${x[2]}</i>${x[1]}</a>`).join('');
+  $('#nav').innerHTML=`<a href="${back}" class="backlink"><i>←</i>Retour à la présentation</a>`+items.map(x=>x[0]==='g'?`<div class="grp">${x[1]}</div>`:`<a href="#${x[0]}" class="${x[0]===PAGE?'on':''}"><i>${x[2]}</i>${x[1]}</a>`).join('')+`<a href="/mentions-legales/" class="backlink" style="margin-top:14px"><i>§</i>Mentions légales</a>`;
   $('#dossier').innerHTML=`<strong>${esc(S.company.nom||'Mon entreprise')}</strong>${isMicro()?'Micro-entreprise':'Régime réel · partie double'} · ${S.tva.franchise?'franchise TVA':'assujetti TVA'}<br>Exercice ${fD(exo().debut)} → ${fD(exo().fin)}`;
   $('#sidefoot').innerHTML=`JMB Compta ${VERSION}<br>Données enregistrées dans ce navigateur.<br><a href="#sauvegarde">Faire une sauvegarde</a>`;
   const fn=PAGES[PAGE]||PAGES.dash;$('#main').innerHTML=fn();
@@ -860,7 +860,7 @@ PAGES.guide=function(){return head('Guide & aide','Tout ce qu\'il faut savoir po
    Démarrage / démo
    ============================================================ */
 function onboarding(){
-  modal(`<div class="steps"><span class="on"></span><span></span></div><h2>Bienvenue dans JMB Compta</h2><p class="mut">Créez votre dossier en une minute. Vos données restent sur cet ordinateur.</p>
+  modal(`<div class="steps"><span class="on"></span><span></span></div><h2>Bienvenue dans JMB Compta</h2><p class="mut">Créez votre dossier en une minute. Vos données restent sur cet ordinateur. <a href="/mentions-legales/" style="color:inherit">Mentions légales</a></p>
   <div class="fg"><div class="wide"><label class="f">Nom de l'entreprise</label><input id="on" placeholder="ex. Atelier Martin"></div><div><label class="f">SIREN (9 chiffres)</label><input id="os" inputmode="numeric"></div><div><label class="f">Forme</label><select id="of"><option>EI</option><option>EURL</option><option>SASU</option><option>SARL</option><option>SAS</option></select></div></div>
   <h3>Votre régime</h3><div class="choice"><label><input type="radio" name="oreg" value="micro" checked onchange="$('#omic').hidden=false"> <b>Micro-entreprise</b><small>Auto-entrepreneur : livre des recettes, URSSAF, seuils.</small></label><label><input type="radio" name="oreg" value="reel" onchange="$('#omic').hidden=true"> <b>Régime réel (TPE)</b><small>Partie double, TVA, bilan, clôture, FEC.</small></label></div>
   <div id="omic" class="fg" style="margin-top:12px"><div class="wide"><label class="f">Activité</label><select id="oa">${Object.keys(MICRO).map(k=>`<option value="${k}" ${k==='bic'?'selected':''}>${MICRO[k].lib}</option>`).join('')}</select></div></div>

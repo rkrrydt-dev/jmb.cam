@@ -19,8 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Transforme une photo en pixel art avec tous les blocs de construction de Minecraft, règle la taille et le cadrage, puis télécharge-la en PNG, en .litematic (Litematica) ou en .schem (WorldEdit).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="/fonts/polices.css" rel="stylesheet">
 <style>
 /* VOICE: un atelier de jeu rétro, direct et fun
    IDEA: une table de craft : la photo entre, le pixel art sort
@@ -224,7 +223,7 @@ footer .in{max-width:1400px;margin:auto;padding:18px max(4vw,16px)}
 
 </main>
 <div class="bulle" id="bulle"></div>
-<footer><div class="in">Pixel Art Minecraft · un projet <a href="/">JMB.</a></div></footer>
+<footer><div class="in">Pixel Art Minecraft · un projet <a href="/">JMB.</a> · <a href="/mentions-legales/">Mentions légales</a></div></footer>
 
 <script>
 {
@@ -542,7 +541,7 @@ function png(){
   c.toBlob(b=>telecharger(b,nom+'-pixel-art.png','image/png'),'image/png');
 }
 const sur=f=>async()=>{if(!res)return;try{await f()}catch(e){alert('Le téléchargement a échoué : '+e.message)}};
-const JSPDF='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+const JSPDF='/pixel-art/jspdf.umd.min.js'; // jsPDF 2.5.1, licence MIT, hébergé sur le site
 function chargerScript(u){return new Promise((ok,ko)=>{if(window.jspdf)return ok();const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=()=>ko(new Error('connexion impossible'));document.head.appendChild(t)})}
 async function listeACocher(){
   await chargerScript(JSPDF);

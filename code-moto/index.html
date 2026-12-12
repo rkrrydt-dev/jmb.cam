@@ -20,8 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Aide au code de la route français en 40 questions, comme l'examen officiel : on répond question par question, puis on voit sa note sur 40 et la correction détaillée. Les questions portent sur les panneaux, la priorité, la vitesse, l'alcool, la sécurité et les premiers secours. Style panneau routier bleu, rouge et blanc, avec des panneaux dessinés.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/fonts/polices.css" rel="stylesheet">
 <style>
 /* VOICE: clair, encourageant, comme un moniteur d'auto-école
    IDEA: le boîtier d'examen du code + un panneau routier
@@ -118,6 +117,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:light-dark(#eef3fa,#1b2a3d)}
 .hist div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
+<footer style="text-align:center;padding:22px 16px;font-size:14px;opacity:.75">Aide au code de la route · un projet <a href="/" style="color:inherit">JMB.</a> · <a href="/mentions-legales/" style="color:inherit">Mentions légales</a></footer>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <script src="/moto-data.js?v=1"></script>
@@ -155,7 +155,7 @@ function accueil(){
   app.innerHTML=`<form class="card form" id="id"><h2>Identifie-toi</h2><p>Entre ton prénom pour commencer. 40 questions, 30 secondes par question, il faut <strong>35 bonnes réponses</strong> pour réussir.</p>
   <label for="pr">Ton prénom</label><input id="pr" maxlength="40" autocomplete="off" required>
   <p class="err" id="er"></p><div class="nav"><span></span><button class="btn" type="submit" id="sub">Commencer l'examen</button></div>
-  <p class="note">À la fin, ton prénom, ta note et tes erreurs sont envoyés à l'organisateur de l'examen.</p>
+  <p class="note">À la fin, ton prénom, ta note et tes erreurs sont envoyés à l'organisateur de l'examen (<a href="/mentions-legales/#donnees">en savoir plus</a>).</p>
   ${ess.length?`<h3 style="margin:26px 0 0">Mes derniers essais</h3><div class="hist">${ess.map(e=>`<div><span>${fmt(e.date)}</span><span class="pill ${e.score>=35?'':'ko'}">${e.score}/40</span></div>`).join('')}</div><p class="note">Tes essais sont gardés sur cet appareil.</p>`:''}</form>`;
   const inp=document.getElementById('pr');inp.value='';inp.focus();
   document.getElementById('id').addEventListener('submit',ev=>{
