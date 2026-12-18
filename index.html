@@ -150,6 +150,13 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,var(--grass) 0 16px,transparent 16px 32px)}
 .snake{max-width:720px;margin:0 auto;background:#2b1b0e;border:6px solid #fff;box-shadow:8px 8px 0 #3a2714;padding:14px}
 .sbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:24px}
+.onoff{min-width:74px;height:36px;padding:0 12px;border:0;cursor:pointer;font:12px "Press Start 2P",monospace;background:#4caf3d;color:#fff;box-shadow:3px 3px 0 #2c6b23}
+.onoff[aria-pressed=false]{background:#8b1d1d;box-shadow:3px 3px 0 #4a0f0f}
+.onoff:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.clic.pause #dbtn{cursor:not-allowed}
+.clic.pause #dbtn img{filter:grayscale(1) brightness(.55)}
+.clic.pause #dbtn::after{content:"PAUSE";position:absolute;inset:0;display:grid;place-items:center;font:16px "Press Start 2P",monospace;color:#fff;text-shadow:3px 3px 0 #000;pointer-events:none;z-index:2}
+.clic.pause #dps{opacity:.5;text-decoration:line-through}
 .spd{display:inline-flex;align-items:center;gap:6px}.spd button{width:36px;height:36px;border:0;background:var(--gold);color:#1b1b1b;font:20px "Press Start 2P",monospace;line-height:1;box-shadow:3px 3px 0 #8a6d00;cursor:pointer}.spd button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #8a6d00}.spd button:disabled{opacity:.4;cursor:default}#sv{min-width:44px;text-align:center}
 .sbar .px{font-size:14px;color:var(--gold);margin-right:auto}
 .cvw{position:relative}
@@ -235,7 +242,7 @@ footer a{color:var(--gold)}
   <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 <section class="clic" aria-label="Mini-jeu Doudoune Clicker">
-  <div class="sbar"><span class="px">DOUDOUNE<button id="hack" tabindex="-1" aria-hidden="true"></button>CLICKER</span></div>
+  <div class="sbar"><span class="px">DOUDOUNE<button id="hack" tabindex="-1" aria-hidden="true"></button>CLICKER</span><button id="onoff" class="onoff" aria-pressed="true" aria-label="Mettre le jeu en pause">ON</button></div>
   <div class="cstat"><span id="dn">0</span><small>doudounes</small><em id="dps">0 par seconde</em></div>
   <div class="cmain"><button id="dbtn" aria-label="Fabriquer une doudoune"><img src="doudoune.webp?v=4" alt="" width="390" height="651"></button>
   <div class="shop" id="shop"></div></div>
@@ -403,18 +410,23 @@ const parClic=()=>1+ITEMS.reduce((s,it)=>s+(it.clic||0)*own(it.id),0);
 const parSec=()=>ITEMS.reduce((s,it)=>s+(it.ps||0)*own(it.id),0);
 const f=n=>n<1e6?Math.floor(n).toLocaleString('fr-FR'):(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M';
 function dessinerShop(){shop.innerHTML=ITEMS.map(it=>`<button data-id="${it.id}"><b>${it.n}${own(it.id)?' ×'+own(it.id):''}</b><i>${f(cout(it))}</i><small>${it.d}</small></button>`).join('')}
-function maj(){dn.textContent=f(st.n);const p=parSec();dps.textContent=(p<10?p.toLocaleString('fr-FR',{maximumFractionDigits:1}):f(p))+' par seconde';for(const b of shop.children){const it=ITEMS.find(x=>x.id===b.dataset.id);b.disabled=st.n<cout(it)}}
-shop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=ITEMS.find(x=>x.id===b.dataset.id);const c=cout(it);if(st.n<c)return;st.n-=c;st.own[it.id]=own(it.id)+1;dessinerShop();maj();sauver()});
+function maj(){dn.textContent=f(st.n);const p=parSec();dps.textContent=(p<10?p.toLocaleString('fr-FR',{maximumFractionDigits:1}):f(p))+' par seconde';for(const b of shop.children){const it=ITEMS.find(x=>x.id===b.dataset.id);b.disabled=pause||st.n<cout(it)}}
+shop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pause)return;const it=ITEMS.find(x=>x.id===b.dataset.id);const c=cout(it);if(st.n<c)return;st.n-=c;st.own[it.id]=own(it.id)+1;dessinerShop();maj();sauver()});
+// Bouton ON/OFF : en pause, plus de production, plus de clics ni d'achats.
+let pause=false;try{pause=localStorage.getItem('jmb-doudoune-pause')==='1'}catch(e){}
+const onoff=$('onoff'),clic=document.querySelector('section.clic');
+function majPause(){onoff.textContent=pause?'OFF':'ON';onoff.setAttribute('aria-pressed',String(!pause));onoff.setAttribute('aria-label',pause?'Relancer le jeu':'Mettre le jeu en pause');clic.classList.toggle('pause',pause);btn.disabled=pause}
+onoff.addEventListener('click',()=>{pause=!pause;last=performance.now();try{localStorage.setItem('jmb-doudoune-pause',pause?'1':'0')}catch(e){}majPause();maj();sauver()});
 let clics=[];
 btn.addEventListener('click',e=>{
-  const now=performance.now();clics=clics.filter(t=>now-t<1000);if(clics.length>=20)return;clics.push(now);
+  if(pause)return;const now=performance.now();clics=clics.filter(t=>now-t<1000);if(clics.length>=20)return;clics.push(now);
   const g=parClic();st.n+=g;st.tot+=g;maj();
   btn.classList.add('pop');setTimeout(()=>btn.classList.remove('pop'),80);
   const r=btn.getBoundingClientRect(),s=document.createElement('span');s.className='plus';s.textContent='+'+f(g);
   s.style.left=((e.clientX||r.left+r.width/2)-r.left-10)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-10)+'px';btn.appendChild(s);setTimeout(()=>s.remove(),800);
 });
 let last=performance.now();
-setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}},200);
+setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;if(pause)return;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}},200);
 function sauver(){try{localStorage.setItem('jmb-doudoune',JSON.stringify(st))}catch(e){}}
 setInterval(sauver,5000);
 let envoyeA=-1;
@@ -427,7 +439,7 @@ window.addEventListener('pagehide',()=>{sauver();envoyer(true)});
 document.getElementById('hack').addEventListener('click',()=>{st.n+=1e6;st.tot+=1e6;maj();sauver()});
 window.addEventListener('jmb-admin',()=>{dessinerShop();maj()});
 window.addEventListener('jmb-reset',e=>{if(e.detail==='doudoune'){st={n:0,tot:0,own:{}};envoyeA=-1;sauver();dessinerShop();maj()}if(e.detail==='snake'){try{localStorage.removeItem('jmb-snake');localStorage.removeItem('jmb-best-snake')}catch(_){}const h=document.getElementById('hi');if(h)h.textContent='RECORD 0'}});
-dessinerShop();maj();
+dessinerShop();majPause();maj();
 }
 </script>
 
