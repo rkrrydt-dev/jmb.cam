@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JMB">
 <meta property="og:title" content="JMB — projets de Remy">
-<meta property="og:description" content="JMB : choisis ton projet, La Boutique des Bacs, l&#x27;Aide au code de la route, JMB Compta ou le Pixel Art Minecraft.">
+<meta property="og:description" content="JMB : choisis ton projet, La Boutique des Bacs, l&#x27;Aide au code de la route, JMB Compta, le Pixel Art Minecraft ou les jeux.">
 <meta property="og:url" content="https://jmb.cam/">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://jmb.cam/og/accueil.png">
@@ -25,7 +25,7 @@
 <style>
 /* VOICE: un menu de jeu vidéo rétro, fun mais lisible
    IDEA: l'écran « choisis ton monde » d'un jeu de plateforme
-   PICTURE: ciel bleu, nuages en pixels, sol d'herbe et de terre, quatre mondes à choisir
+   PICTURE: ciel bleu, nuages en pixels, sol d'herbe et de terre, cinq mondes à choisir
    COLOUR and TYPE: ciel #6fb8ff, herbe #4caf3d, terre #6b4a2b, encre #1b3a63, jaune #ffd23f ; Press Start 2P + VT323
    LAYOUT: barre de menu, titre centré, trois cartes « monde », sol en bas */
 :root{--sky:#6fb8ff;--ink:#1b3a63;--grass:#4caf3d;--dirt:#6b4a2b;--gold:#ffd23f;--card:#1b1b1b}
@@ -89,8 +89,8 @@ header p{margin:16px 0 0;font-size:clamp(24px,2.6vw,30px);color:var(--ink)}
 <header><h1>CHOISIS TON PROJET</h1><p><span class="blink">▶</span> appuie sur un monde</p></header>
 
 <style>
-main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);max-width:1400px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
-.world{background:var(--card);border:6px solid #fff;box-shadow:10px 10px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .12s}
+main{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,2.4vw,32px);max-width:1400px;width:100%;margin:0 auto;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(40px,6vw,70px)}
+.world{flex:0 1 calc((100% - 2*clamp(20px,2.4vw,32px))/3);background:var(--card);border:6px solid #fff;box-shadow:10px 10px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .12s}
 .world:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--ink)}
 .tag{font-family:"Press Start 2P";font-size:12px;color:var(--gold)}
 .world h2{font-size:clamp(15px,1.7vw,19px)}
@@ -102,8 +102,8 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:var(--gold);color:#1b1b1b;text-decoration:none;font-family:"Press Start 2P";font-size:12px;box-shadow:4px 4px 0 #8a6d00}
 .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #8a6d00}
 .go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a6d00}
-@media(max-width:1180px){main{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px}}
-@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){main{max-width:1000px}.world{flex-basis:calc((100% - clamp(20px,2.4vw,32px))/2)}}
+@media(max-width:720px){.world{flex-basis:100%}}
 </style>
 <main id="mondes">
   <article class="world">
@@ -134,6 +134,13 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
     <p>Transforme une photo en pixel art de blocs, à télécharger pour Minecraft.</p>
     <a class="go" href="/pixel-art/">ENTRER ▶</a>
   </article>
+  <article class="world">
+    <span class="tag">MONDE 5</span>
+    <div class="pic" style="background:#3b2716"><a class="hit" href="/jeux/" style="display:flex;align-items:center;justify-content:center;height:100%;width:100%" aria-label="Entrer dans le monde Jeux"><img src="jeux.webp" alt="Un serpent pixelisé qui file vers une pomme, à côté de la doudoune CIFA" width="900" height="507" style="width:100%;height:auto;object-fit:contain"></a></div>
+    <h2>Jeux</h2>
+    <p>Le Snake et le Doudoune Clicker, avec leurs classements top 5.</p>
+    <a class="go" href="/jeux/">ENTRER ▶</a>
+  </article>
 </main>
 
 <style>
@@ -143,7 +150,7 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .player .cv:hover{background:var(--gold);color:#1b1b1b}
 .player .cv span{font-size:10px}
 .player p{margin:0;flex:1 1 300px}
-.ground{position:relative;z-index:1;margin-top:auto;padding:64px max(5vw,16px) 70px;background:
+.ground{position:relative;z-index:1;margin-top:auto;padding:64px max(5vw,16px) 70px;min-height:230px;background:
  linear-gradient(var(--grass) 0 26px,#3d9132 26px 34px,transparent 34px),
  repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.12) 30px 32px),
  repeating-linear-gradient(0deg,var(--dirt) 0 28px,#5d3f24 28px 32px)}
@@ -251,23 +258,7 @@ footer a{color:var(--gold)}
 <span class="minerai" aria-hidden="true" style="left:9%;top:82%;background:#ffd23f;box-shadow:10px 10px #e0a800,-10px 10px #ffd23f"></span>
 <span class="minerai" aria-hidden="true" style="right:6%;top:62%;background:#222;box-shadow:10px 0 #333,10px 10px #222,20px 0 #2a2a2a"></span>
 <span class="minerai" aria-hidden="true" style="right:12%;top:86%;background:#d9534f;box-shadow:10px 0 #b03a36,0 10px #b03a36"></span>
-<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><span class="pchamp"><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><small class="pinfo">S'affiche dans le top 5 public</small></span><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admtout">RESET LES 2 JEUX</button> <button id="admout">QUITTER</button></span></div>
-<div class="jeux">
-<section class="snake" aria-label="Mini-jeu Snake">
-  <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
-  <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
-  <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +.</p>
-  <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
-</section>
-<section class="clic" aria-label="Mini-jeu Doudoune Clicker">
-  <div class="sbar"><span class="px">DOUDOUNE<button id="hack" tabindex="-1" aria-hidden="true"></button>CLICKER</span><button id="onoff" class="onoff" aria-pressed="true" aria-label="Mettre le jeu en pause">ON</button></div>
-  <div class="cstat"><span id="dn">0</span><small>doudounes</small><em id="dps">0 par seconde</em></div>
-  <div class="cmain"><button id="dbtn" aria-label="Fabriquer une doudoune"><img src="doudoune.webp?v=4" alt="" width="390" height="651"></button>
-  <div class="shop" id="shop"></div></div>
-  <div class="upg"><b class="upt" aria-label="Améliorations de luxe">AMELIORATIONS<br class="m"> DE LUXE <small>achat unique</small></b><div id="upg"></div></div>
-  <div class="top" data-jeu="doudoune"><b>TOP 5 DOUDOUNES</b><ol><li class="vide">Chargement…</li></ol></div>
-</section>
-</div><footer>© 2026 JMB · <a href="/mentions-legales/">Mentions légales</a> · <a href="/mentions-legales/#donnees">Tes données</a> · <a href="/mentions-legales/#cookies">Cookies</a></footer></div>
+<footer>© 2026 JMB · <a href="/mentions-legales/">Mentions légales</a> · <a href="/mentions-legales/#donnees">Tes données</a> · <a href="/mentions-legales/#cookies">Cookies</a></footer></div>
 
 <script>
 {
@@ -283,207 +274,8 @@ for(const a of document.querySelectorAll('.hit')){
 }
 }
 
-{
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),play=document.getElementById('play'),sc=document.getElementById('sc'),hiEl=document.getElementById('hi');
-const CELL=16,ROWS=14;let COLS=36;
-let snake,dir,queue,food,score,timer=null,alive=false,best=0,auto=false,cyc=[],ord=[];
-try{best=+localStorage.getItem('jmb-snake')||0}catch(e){}
-window.addEventListener('jmb-reset',e=>{if(e.detail==='snake'){best=0}});
-hiEl.textContent='RECORD '+best;
-function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(44,Math.floor(w/CELL)));build();const dpr=Math.min(2,window.devicePixelRatio||1);
-  cv.width=COLS*CELL*dpr;cv.height=ROWS*CELL*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;draw()}
-/* circuit qui passe par toutes les cases : le pilote automatique le suit et ne peut pas perdre */
-function build(){cyc=[];for(let x=0;x<COLS;x++)cyc.push({x,y:0});
-  for(let y=1;y<ROWS;y++){if(y%2)for(let x=COLS-1;x>=1;x--)cyc.push({x,y});else for(let x=1;x<COLS;x++)cyc.push({x,y})}
-  for(let y=ROWS-1;y>=1;y--)cyc.push({x:0,y});ord=new Array(COLS*ROWS);cyc.forEach((c,i)=>ord[c.y*COLS+c.x]=i)}
-function autoNext(){const N=COLS*ROWS,o=c=>ord[c.y*COLS+c.x],d=(a,b)=>(b-a+N)%N,h=snake[0],hi=o(h);
-  let best=cyc[(hi+1)%N];
-  if(snake.length<N*.5&&food){const dT=d(hi,o(snake[snake.length-1])),dF=d(hi,o(food));let bd=1;
-    for(const v of [[1,0],[-1,0],[0,1],[0,-1]]){const n={x:h.x+v[0],y:h.y+v[1]};if(n.x<0||n.y<0||n.x>=COLS||n.y>=ROWS)continue;
-      const dn=d(hi,o(n));if(dn>bd&&dn<=dF&&dn<dT-4){bd=dn;best=n}}}
-  return best}
-function rnd(){if(snake&&snake.length>=COLS*ROWS)return null;let p;do{p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}while(snake&&snake.some(s=>s.x===p.x&&s.y===p.y));return p}
-function reset(){const y=Math.floor(ROWS/2);snake=auto?[cyc[2],cyc[1],cyc[0]].map(c=>({...c})):[{x:6,y},{x:5,y},{x:4,y}];dir={x:1,y:0};queue=[];food=rnd();score=0;sc.textContent='SCORE 0'}
-function block(x,y,c,d){ctx.fillStyle=c;ctx.fillRect(x*CELL,y*CELL,CELL,CELL);ctx.fillStyle=d;ctx.fillRect(x*CELL,y*CELL+CELL-4,CELL,4);ctx.fillRect(x*CELL+CELL-4,y*CELL,4,CELL)}
-function draw(){
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){ctx.fillStyle=(x+y)%2?'#3b2716':'#422c19';ctx.fillRect(x*CELL,y*CELL,CELL,CELL)}
-  if(!snake)return;
-  if(food){const f=food;ctx.fillStyle='#e53935';ctx.fillRect(f.x*CELL+2,f.y*CELL+4,CELL-4,CELL-6);ctx.fillStyle='#ff8a80';ctx.fillRect(f.x*CELL+4,f.y*CELL+6,4,4);ctx.fillStyle='#4caf3d';ctx.fillRect(f.x*CELL+7,f.y*CELL,4,5)}
-  snake.forEach((s,i)=>block(s.x,s.y,i?'#4caf3d':'#7ed957','#2e7d22'));
-  const h=snake[0];ctx.fillStyle='#111';const ex=dir.x?(dir.x>0?10:3):3,ey=dir.y?(dir.y>0?10:3):3;
-  if(dir.x){ctx.fillRect(h.x*CELL+ex,h.y*CELL+3,3,3);ctx.fillRect(h.x*CELL+ex,h.y*CELL+9,3,3)}else{ctx.fillRect(h.x*CELL+3,h.y*CELL+ey,3,3);ctx.fillRect(h.x*CELL+9,h.y*CELL+ey,3,3)}
-}
-const LV=[.5,1,1.5,2,3,5,10];let lv=1;try{const r=localStorage.getItem('jmb-snake-speed');if(r!==null&&LV[+r]!==undefined)lv=+r}catch(e){}
-const sv=document.getElementById('sv'),slow=document.getElementById('slow'),fast=document.getElementById('fast');
-function showSpd(){sv.textContent='x'+String(LV[lv]).replace('.',',');slow.disabled=lv===0;fast.disabled=lv===LV.length-1}
-function setLv(n){lv=Math.max(0,Math.min(LV.length-1,n));showSpd();try{localStorage.setItem('jmb-snake-speed',lv)}catch(e){}if(alive){clearInterval(timer);timer=setInterval(step,speed())}}
-slow.addEventListener('click',()=>setLv(lv-1));fast.addEventListener('click',()=>setLv(lv+1));showSpd();
-function speed(){return Math.max(8,(auto?120:Math.max(60,120-score*3))/LV[lv])}
-function step(){move()}
-function move(){
-  let h;
-  if(auto){h=autoNext();dir={x:h.x-snake[0].x,y:h.y-snake[0].y}}
-  else{if(queue.length){const n=queue.shift();if(n.x!==-dir.x||n.y!==-dir.y)dir=n}h={x:snake[0].x+dir.x,y:snake[0].y+dir.y}}
-  const tl=snake[snake.length-1],eats=food&&h.x===food.x&&h.y===food.y;
-  if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y&&(eats||s!==tl)))return over();
-  snake.unshift(h);
-  if(eats){score++;sc.textContent='SCORE '+score;if(window.JMBScores){JMBScores.live('snake',score);if(score%5===0)JMBScores.envoyer('snake',score)}food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
-  draw();
-}
-function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}}
-function win(){alive=false;clearInterval(timer);rec();if(window.JMBScores)JMBScores.envoyer('snake',score);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P", monospace';ctx.textAlign='center';ctx.fillText('GAGNÉ !',COLS*CELL/2,ROWS*CELL/2-40);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
-function over(){alive=false;clearInterval(timer);if(window.JMBScores)JMBScores.envoyer('snake',score);
-  if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}
-  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
-function start(){if(alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score);size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true})}
-play.addEventListener('click',()=>{auto=false;start()});
-document.getElementById('ap').addEventListener('click',()=>{auto=true;start()});
-const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],z:[0,-1],q:[-1,0]};
-document.addEventListener('keydown',e=>{if(!alive)return;const k=K[e.key]||K[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(queue.length<3)queue.push({x:k[0],y:k[1]})});
-let t0=null;
-cv.addEventListener('pointerdown',e=>{t0={x:e.clientX,y:e.clientY}});
-cv.addEventListener('pointermove',e=>{if(!t0||!alive)return;const dx=e.clientX-t0.x,dy=e.clientY-t0.y;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
-  const n=Math.abs(dx)>Math.abs(dy)?{x:Math.sign(dx),y:0}:{x:0,y:Math.sign(dy)};if(queue.length<3)queue.push(n);t0={x:e.clientX,y:e.clientY}});
-cv.addEventListener('pointerup',()=>{t0=null});
-new ResizeObserver(()=>{if(!alive)size()}).observe(cv.parentElement);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive)over()});
-window.addEventListener('pagehide',()=>{if(alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score,true)});
-size();
-}
-</script>
-<script>
-/* ===== Scores partagés (Google Apps Script) ===== */
-window.JMBScores=(()=>{
-  const URL_SCORES='https://script.google.com/macros/s/AKfycbwjcnunXnnWtmGwHV0Oo2mgJl9XxO6Ruy2MzpttYuH-x--fGv59dZWW9jPOze7Rrz5s/exec';
-  const inp=document.getElementById('pseudo'),msg=document.getElementById('pmsg');
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const clean=v=>String(v||'').replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
-  const fmt=n=>Math.floor(n).toLocaleString('fr-FR');
-  let pseudo='';try{pseudo=clean(localStorage.getItem('jmb-pseudo'))}catch(e){}
-  inp.value=pseudo;
-  inp.addEventListener('change',()=>{pseudo=clean(inp.value);inp.value=pseudo;try{localStorage.setItem('jmb-pseudo',pseudo)}catch(e){}msg.textContent=pseudo?'✔ enregistré':'';setTimeout(()=>msg.textContent='',2500);if(pseudo){rattraper();window.dispatchEvent(new Event('jmb-pseudo'))}});
-  let dernier=null;
-  let admin='';try{admin=localStorage.getItem('jmb-admin')||''}catch(e){}
-  const bar=document.getElementById('admbar');
-  function saison(d){if(!d||!d.saison)return;for(const j of ['snake','doudoune']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
-  const vivant={snake:0,doudoune:0};
-  window.addEventListener('jmb-reset',e=>{vivant[e.detail]=0});
-  function liste(d,jeu){let l=((d&&d[jeu])||[]).slice();const v=Math.floor(vivant[jeu]);if(pseudo&&v>0){const i=l.findIndex(x=>String(x.nom).toLowerCase()===pseudo.toLowerCase());if(i>=0){if(v>l[i].score||jeu==='doudoune')l[i]={nom:l[i].nom,score:v}}else l.push({nom:pseudo,score:v});l.sort((a,b)=>b.score-a.score);l=l.slice(0,5)}return l}
-  function live(jeu,v){if(jeu==='doudoune'?Math.floor(v)===Math.floor(vivant[jeu]):!(v>vivant[jeu]))return;vivant[jeu]=v;if(dernier&&pseudo)show(dernier)}
-  function show(d){dernier=d;saison(d);bar.hidden=!admin;for(const box of document.querySelectorAll('.top')){const jeu=box.dataset.jeu,l=liste(d,jeu);
-    let r=box.querySelector('.rst');if(admin&&!r){r=document.createElement('button');r.className='rst';r.textContent='RESET';r.onclick=()=>reset(jeu);box.querySelector('b').after(r)}if(!admin&&r)r.remove();
-    const ol=box.querySelector('ol'),h=l.length?l.map(x=>`<li class="${x.nom===pseudo?'moi':''}"><span>${esc(x.nom)}</span><em>${fmt(x.score)}</em>${admin?`<button class="del" data-nom="${esc(x.nom)}" title="Supprimer">✕</button>`:''}</li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>';if(ol.innerHTML!==h)ol.innerHTML=h}}
-  document.addEventListener('click',async e=>{const b=e.target.closest('.top .del');if(!b||!admin)return;const jeu=b.closest('.top').dataset.jeu,nom=b.dataset.nom;if(!confirm('Supprimer '+nom+' du classement '+(jeu==='snake'?'Snake':'Doudoune')+' ?'))return;const d=await call({action:'del',jeu,nom,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')});
-  async function reset(jeu){if(!confirm('Vider tout le classement '+(jeu==='snake'?'Snake':'Doudoune')+' ? Les parties de tous les joueurs repartiront de zéro.'))return;const d=await call({action:'reset',jeu,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')}
-  async function connexion(){if(admin){if(confirm('Quitter le mode admin ?'))deco();return}const pw=prompt('Mot de passe admin');if(!pw)return;const d=await call({action:'login',cle:pw});if(d&&d.admin){admin=pw;try{localStorage.setItem('jmb-admin',pw)}catch(e){}show(d);window.dispatchEvent(new Event('jmb-admin'))}else alert('Mot de passe incorrect.')}
-  async function resetTout(){if(!confirm('Vider les classements Snake ET Doudoune ? Les parties de tous les joueurs repartiront de zéro.'))return;const a=await call({action:'reset',jeu:'snake',cle:admin}),b=await call({action:'reset',jeu:'doudoune',cle:admin});if(a&&a.admin&&b&&b.admin)show(b);else alert('Action refusée.')}
-  function deco(){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}if(dernier)show(dernier);bar.hidden=true;window.dispatchEvent(new Event('jmb-admin'))}
-  document.getElementById('adm').addEventListener('click',connexion);document.getElementById('admout').addEventListener('click',deco);document.getElementById('admtout').addEventListener('click',resetTout);
-  function off(){for(const ol of document.querySelectorAll('.top ol'))ol.innerHTML='<li class="vide">Classement bientôt disponible.</li>'}
-  async function call(q,keep){if(!URL_SCORES)return null;try{const r=await fetch(URL_SCORES+'?'+new URLSearchParams(q),{keepalive:!!keep});return await r.json()}catch(e){return null}}
-  async function charger(){if(!URL_SCORES)return off();const d=await call(admin?{action:'login',cle:admin}:{action:'top'});if(d){if(admin&&!d.admin){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}}show(d)}}
-  const cle=j=>'jmb-envoye-'+j+'-'+((dernier&&dernier.saison&&dernier.saison[j])||0)+'-'+pseudo.toLowerCase();
-  // Jeton de partie demandé au serveur : sans lui, aucun score n'est accepté (anti-triche).
-  let jeton=null;
-  async function prendreJeton(){const d=await call({action:'jeton'});jeton=d&&d.jeton||null;return jeton}
-  async function ajouter(jeu,score,keep){
-    if(!jeton)await prendreJeton();
-    let d=await call({action:'add',jeu,nom:pseudo,score,jeton:jeton||''},keep);
-    if(d&&d.refus==='jeton'){await prendreJeton();d=await call({action:'add',jeu,nom:pseudo,score,jeton:jeton||''},keep)}
-    return d;
-  }
-  async function envoyer(jeu,score,keep){
-    const exact=jeu==='doudoune';score=Math.floor(score);if(!(score>0)&&!(exact&&score===0))return;
-    if(exact){if(!pseudo)return;const d=await ajouter(jeu,score,keep);if(d)show(d);return}
-    try{const k='jmb-best-'+jeu;if(score>(+localStorage.getItem(k)||0))localStorage.setItem(k,score)}catch(e){}
-    if(!pseudo){msg.textContent='Entre un pseudo pour apparaître au classement !';return}
-    let prev=0;try{prev=+localStorage.getItem(cle(jeu))||0}catch(e){}
-    if(score<=prev)return;
-    const d=await ajouter(jeu,score,keep);
-    if(d){if(!d.refus){try{localStorage.setItem(cle(jeu),score)}catch(e){}}show(d)}
-  }
-  function rattraper(){for(const j of ['snake']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
-  prendreJeton();  charger();setInterval(()=>{if(!document.hidden)charger()},4000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
-  return{envoyer,charger,live,estAdmin:()=>!!admin};
-})();
-
-/* ===== Doudoune Clicker ===== */
-{
-const ITEMS=[
- {id:'aig',n:'Aiguille dorée',d:'+1 doudoune par clic',c:15,clic:1},
- {id:'cou',n:'Couturier',d:'0,5 doudoune par seconde',c:25,ps:.5},
- {id:'mac',n:'Machine à coudre',d:'3 par seconde',c:150,ps:3},
- {id:'ate',n:'Atelier CIFA',d:'15 par seconde',c:1200,ps:15},
- {id:'bou',n:'Boutique des Bacs',d:'80 par seconde',c:9000,ps:80},
- {id:'usi',n:'Usine de doudounes',d:'400 par seconde',c:70000,ps:400},
- {id:'mon',n:'Monnaie de Paris',d:'2 500 par seconde',c:600000,ps:2500}
-];
-// Améliorations de luxe : achat unique, multiplient les clics et/ou la production.
-const UPG=[
- {id:'cam',e:'🚚',n:'Camion de livraison',d:'Production ×2',c:1e6,ps:2},
- {id:'vit',e:'🏬',n:'Vitrine géante',d:'Clics ×3',c:5e6,clic:3},
- {id:'def',e:'🕺',n:'Défilé de mode',d:'Production ×2',c:25e6,ps:2},
- {id:'voy',e:'🚄',n:'Voyage à Paris',d:'Production ×3',c:1e8,ps:3},
- {id:'lin',e:'🪙',n:'Lingot d\'or',d:'Tout ×2',c:5e8,clic:2,ps:2},
- {id:'dia',e:'💎',n:'Doudoune diamant',d:'Tout ×3',c:1e9,clic:3,ps:3}
-];
-const $=id=>document.getElementById(id);
-const dn=$('dn'),dps=$('dps'),btn=$('dbtn'),shop=$('shop'),upg=$('upg');
-let st={n:0,tot:0,own:{},up:{}};
-try{const r=JSON.parse(localStorage.getItem('jmb-doudoune')||'null');if(r&&typeof r.n==='number')st={n:r.n,tot:r.tot||r.n,own:r.own||{},up:r.up||{}}}catch(e){}
-const own=id=>st.own[id]||0;
-const cout=it=>window.JMBScores&&JMBScores.estAdmin()?0:Math.ceil(it.c*Math.pow(1.15,own(it.id)));
-const mult=k=>UPG.reduce((m,u)=>st.up&&st.up[u.id]&&u[k]?m*u[k]:m,1);
-const coutUp=u=>window.JMBScores&&JMBScores.estAdmin()?0:u.c;
-const parClic=()=>(1+ITEMS.reduce((s,it)=>s+(it.clic||0)*own(it.id),0))*mult('clic');
-const parSec=()=>ITEMS.reduce((s,it)=>s+(it.ps||0)*own(it.id),0)*mult('ps');
-const f=n=>n<1e6?Math.floor(n).toLocaleString('fr-FR'):n<1e9?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M':(n/1e9).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md';
-function dessinerShop(){shop.innerHTML=ITEMS.map(it=>`<button data-id="${it.id}"><b>${it.n}${own(it.id)?' ×'+own(it.id):''}</b><i>${f(cout(it))}</i><small>${it.d}</small></button>`).join('')}
-function dessinerUpg(){upg.innerHTML=UPG.map(u=>{const ok=st.up&&st.up[u.id];return`<button data-u="${u.id}" class="${ok?'ok':''}" aria-label="${u.n}, ${u.d}"><span aria-hidden="true">${u.e}</span><b>${u.n}</b><small>${u.d}</small><i>${ok?'ACHETÉ':f(coutUp(u))}</i></button>`}).join('')}
-upg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pause)return;const u=UPG.find(x=>x.id===b.dataset.u);if(!u||(st.up&&st.up[u.id]))return;const c=coutUp(u);if(st.n<c)return;st.n-=c;st.up=st.up||{};st.up[u.id]=1;dessinerUpg();maj();sauver()});
-function maj(){dn.textContent=f(st.n);const p=parSec();dps.textContent=(p<10?p.toLocaleString('fr-FR',{maximumFractionDigits:1}):f(p))+' par seconde';for(const b of shop.children){const it=ITEMS.find(x=>x.id===b.dataset.id);b.disabled=pause||st.n<cout(it)}for(const b of upg.children){const u=UPG.find(x=>x.id===b.dataset.u);if(!b.classList.contains('ok'))b.disabled=pause||st.n<coutUp(u)}}
-shop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pause)return;const it=ITEMS.find(x=>x.id===b.dataset.id);const c=cout(it);if(st.n<c)return;st.n-=c;st.own[it.id]=own(it.id)+1;dessinerShop();maj();sauver()});
-// Bouton ON/OFF : en pause, plus de production, plus de clics ni d'achats.
-let pause=false;try{pause=localStorage.getItem('jmb-doudoune-pause')==='1'}catch(e){}
-const onoff=$('onoff'),clic=document.querySelector('section.clic');
-function majPause(){onoff.textContent=pause?'OFF':'ON';onoff.setAttribute('aria-pressed',String(!pause));onoff.setAttribute('aria-label',pause?'Relancer le jeu':'Mettre le jeu en pause');clic.classList.toggle('pause',pause);btn.disabled=pause}
-onoff.addEventListener('click',()=>{pause=!pause;last=performance.now();try{localStorage.setItem('jmb-doudoune-pause',pause?'1':'0')}catch(e){}majPause();maj();sauver()});
-let clics=[];
-btn.addEventListener('click',e=>{
-  if(pause)return;const now=performance.now();clics=clics.filter(t=>now-t<1000);if(clics.length>=20)return;clics.push(now);
-  const g=parClic();st.n+=g;st.tot+=g;maj();
-  btn.classList.add('pop');setTimeout(()=>btn.classList.remove('pop'),80);
-  const r=btn.getBoundingClientRect(),s=document.createElement('span');s.className='plus';s.textContent='+'+f(g);
-  s.style.left=((e.clientX||r.left+r.width/2)-r.left-10)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-10)+'px';btn.appendChild(s);setTimeout(()=>s.remove(),800);
-});
-let last=performance.now();
-setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;if(pause)return;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}},200);
-function sauver(){try{localStorage.setItem('jmb-doudoune',JSON.stringify(st))}catch(e){}}
-setInterval(sauver,5000);
-let envoyeA=-1;
-window.addEventListener('jmb-pseudo',()=>{envoyeA=-1;envoyer()});
-function envoyer(keep){const v=Math.floor(st.n);if(v!==envoyeA&&(v>=1||envoyeA>0)){envoyeA=v;window.JMBScores&&JMBScores.envoyer('doudoune',v,keep)}}
-setInterval(()=>{if(!document.hidden)envoyer()},8000);
-setInterval(()=>{if(window.JMBScores)JMBScores.live('doudoune',st.n)},1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){sauver();envoyer(true)}});
-window.addEventListener('pagehide',()=>{sauver();envoyer(true)});
-document.getElementById('hack').addEventListener('click',()=>{st.n+=1e6;st.tot+=1e6;maj();sauver()});
-window.addEventListener('jmb-admin',()=>{dessinerShop();dessinerUpg();maj()});
-window.addEventListener('jmb-reset',e=>{if(e.detail==='doudoune'){st={n:0,tot:0,own:{},up:{}};envoyeA=-1;sauver();dessinerShop();dessinerUpg();maj()}if(e.detail==='snake'){try{localStorage.removeItem('jmb-snake');localStorage.removeItem('jmb-best-snake')}catch(_){}const h=document.getElementById('hi');if(h)h.textContent='RECORD 0'}});
-dessinerShop();dessinerUpg();majPause();maj();
-}
 </script>
 
-
-<script>
-(()=>{const a=document.querySelector('.ile');if(!a)return;const im=a.querySelector('img');const c=document.createElement('canvas');let ctx=null;
-const ready=()=>{try{c.width=im.naturalWidth;c.height=im.naturalHeight;ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0)}catch(e){ctx=null}};
-im.complete?ready():im.addEventListener('load',ready);
-const opaque=e=>{if(!ctx)return true;const r=im.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*c.width),y=Math.floor((e.clientY-r.top)/r.height*c.height);try{return ctx.getImageData(x,y,1,1).data[3]>40}catch(_){return true}};
-a.addEventListener('mousemove',e=>a.classList.toggle('off',!opaque(e)));a.addEventListener('mouseleave',()=>a.classList.remove('off'));
-a.addEventListener('click',e=>{if(e.clientX&&!opaque(e))e.preventDefault()});})();
-</script>
 <script src="/cookies.js" defer></script>
 </body>
 </html>
