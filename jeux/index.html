@@ -125,6 +125,8 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .sbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:24px}
 .onoff{min-width:74px;height:36px;padding:0 12px;border:0;cursor:pointer;font:12px "Press Start 2P",monospace;background:#4caf3d;color:#fff;box-shadow:3px 3px 0 #2c6b23}
 .onoff[aria-pressed=false]{background:#8b1d1d;box-shadow:3px 3px 0 #4a0f0f}
+.onoff.auto{margin-left:auto;font-size:10px}
+.clic .sbar .px{margin-right:0}
 .onoff:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 .clic.pause #dbtn{cursor:not-allowed}
 .clic.pause #dbtn img{filter:grayscale(1) brightness(.55)}
@@ -234,7 +236,7 @@ footer a{color:var(--gold)}
   <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 <section class="clic" aria-label="Mini-jeu Doudoune Clicker">
-  <div class="sbar"><span class="px">DOUDOUNE<button id="hack" tabindex="-1" aria-hidden="true"></button>CLICKER</span><button id="onoff" class="onoff" aria-pressed="true" aria-label="Mettre le jeu en pause">ON</button></div>
+  <div class="sbar"><span class="px">DOUDOUNE<button id="hack" tabindex="-1" aria-hidden="true"></button>CLICKER</span><button id="auto" class="onoff auto" aria-pressed="false" title="Achète tout seul tout ce que tu peux acheter">AUTO ACHAT OFF</button><button id="onoff" class="onoff" aria-pressed="true" aria-label="Mettre le jeu en pause">ON</button></div>
   <div class="cstat"><span id="dn">0</span><small>doudounes</small><em id="dps">0 par seconde</em></div>
   <div class="cmain"><button id="dbtn" aria-label="Fabriquer une doudoune"><img src="/doudoune.webp?v=4" alt="" width="390" height="651"></button>
   <div class="shop" id="shop"></div></div>
@@ -405,6 +407,15 @@ function dessinerUpg(){upg.innerHTML=UPG.map(u=>{const ok=st.up&&st.up[u.id];ret
 upg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pause)return;const u=UPG.find(x=>x.id===b.dataset.u);if(!u||(st.up&&st.up[u.id]))return;const c=coutUp(u);if(st.n<c)return;st.n-=c;st.up=st.up||{};st.up[u.id]=1;dessinerUpg();maj();sauver()});
 function maj(){dn.textContent=f(st.n);const p=parSec();dps.textContent=(p<10?p.toLocaleString('fr-FR',{maximumFractionDigits:1}):f(p))+' par seconde';for(const b of shop.children){const it=ITEMS.find(x=>x.id===b.dataset.id);b.disabled=pause||st.n<cout(it)}for(const b of upg.children){const u=UPG.find(x=>x.id===b.dataset.u);if(!b.classList.contains('ok'))b.disabled=pause||st.n<coutUp(u)}}
 shop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pause)return;const it=ITEMS.find(x=>x.id===b.dataset.id);const c=cout(it);if(st.n<c)return;st.n-=c;st.own[it.id]=own(it.id)+1;dessinerShop();maj();sauver()});
+// Achat automatique : achète d'abord les améliorations de luxe, puis le moins cher de la boutique, tant que c'est possible.
+let auto=false;try{auto=localStorage.getItem('jmb-doudoune-auto')==='1'}catch(e){}
+const autoB=document.getElementById('auto');
+function majAuto(){autoB.textContent='AUTO ACHAT '+(auto?'ON':'OFF');autoB.setAttribute('aria-pressed',String(auto))}
+function autoAchat(){if(!auto||pause||(window.JMBScores&&JMBScores.estAdmin()))return;let fait=false;
+  for(const u of UPG){if(st.up&&st.up[u.id])continue;const c=coutUp(u);if(st.n>=c){st.n-=c;st.up=st.up||{};st.up[u.id]=1;fait=true;dessinerUpg()}}
+  for(let k=0;k<200;k++){let mi=null,mc=Infinity;for(const it of ITEMS){const c=cout(it);if(c<mc){mc=c;mi=it}}if(!mi||st.n<mc)break;st.n-=mc;st.own[mi.id]=own(mi.id)+1;fait=true}
+  if(fait){dessinerShop();maj();sauver()}}
+autoB.addEventListener('click',()=>{auto=!auto;try{localStorage.setItem('jmb-doudoune-auto',auto?'1':'0')}catch(e){}majAuto();autoAchat()});
 // Bouton ON/OFF : en pause, plus de production, plus de clics ni d'achats.
 let pause=false;try{pause=localStorage.getItem('jmb-doudoune-pause')==='1'}catch(e){}
 const onoff=$('onoff'),clic=document.querySelector('section.clic');
@@ -419,7 +430,7 @@ btn.addEventListener('click',e=>{
   s.style.left=((e.clientX||r.left+r.width/2)-r.left-10)+'px';s.style.top=((e.clientY||r.top+r.height/2)-r.top-10)+'px';btn.appendChild(s);setTimeout(()=>s.remove(),800);
 });
 let last=performance.now();
-setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;if(pause)return;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}},200);
+setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-last)/1000);last=now;if(pause)return;const g=parSec()*dt;if(g){st.n+=g;st.tot+=g;maj()}autoAchat()},200);
 function sauver(){try{localStorage.setItem('jmb-doudoune',JSON.stringify(st))}catch(e){}}
 setInterval(sauver,5000);
 let envoyeA=-1;
@@ -432,7 +443,7 @@ window.addEventListener('pagehide',()=>{sauver();envoyer(true)});
 document.getElementById('hack').addEventListener('click',()=>{st.n+=1e6;st.tot+=1e6;maj();sauver()});
 window.addEventListener('jmb-admin',()=>{dessinerShop();dessinerUpg();maj()});
 window.addEventListener('jmb-reset',e=>{if(e.detail==='doudoune'){st={n:0,tot:0,own:{},up:{}};envoyeA=-1;sauver();dessinerShop();dessinerUpg();maj()}if(e.detail==='snake'){try{localStorage.removeItem('jmb-snake');localStorage.removeItem('jmb-best-snake')}catch(_){}const h=document.getElementById('hi');if(h)h.textContent='RECORD 0'}});
-dessinerShop();dessinerUpg();majPause();maj();
+dessinerShop();dessinerUpg();majPause();majAuto();maj();
 }
 </script>
 
