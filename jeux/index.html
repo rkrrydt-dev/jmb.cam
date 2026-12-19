@@ -150,6 +150,7 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 .pinfo{font-size:17px;line-height:1;color:#f0e0c8}
 .jeux{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
 .gcol{display:grid;gap:22px}
+.sbar.ib{gap:8px;font-size:21px}.sbar.ib .px{font-size:12px}.sbar.ib .spd button{width:32px;height:32px}
 #icv{display:block;width:100%;height:auto;background:#3b2716;image-rendering:pixelated;touch-action:none;outline:none}
 #iplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:52px;padding:0 22px;border:0;background:var(--gold);color:#1b1b1b;font-family:"Press Start 2P";font-size:13px;box-shadow:4px 4px 0 #8a6d00;cursor:pointer}
 #iplay[hidden]{display:none}
@@ -232,7 +233,7 @@ footer a{color:var(--gold)}
 <span class="minerai" aria-hidden="true" style="left:9%;top:82%;background:#ffd23f;box-shadow:10px 10px #e0a800,-10px 10px #ffd23f"></span>
 <span class="minerai" aria-hidden="true" style="right:6%;top:62%;background:#222;box-shadow:10px 0 #333,10px 10px #222,20px 0 #2a2a2a"></span>
 <span class="minerai" aria-hidden="true" style="right:12%;top:86%;background:#d9534f;box-shadow:10px 0 #b03a36,0 10px #b03a36"></span>
-<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><span class="pchamp"><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><small class="pinfo">S'affiche dans le top 5 public</small></span><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admtout">RESET LES 2 JEUX</button> <button id="admout">QUITTER</button></span></div>
+<div class="pseudo"><button id="adm" tabindex="-1" aria-hidden="true"></button><label for="pseudo">TON PSEUDO</label><span class="pchamp"><input id="pseudo" maxlength="16" autocomplete="nickname" placeholder="pour le classement"><small class="pinfo">S'affiche dans le top 5 public</small></span><span id="pmsg"></span><span id="admbar" hidden>MODE ADMIN · <button id="admtout">RESET TOUS LES JEUX</button> <button id="admout">QUITTER</button></span></div>
 <div class="jeux">
 <div class="gcol">
 <section class="snake" aria-label="Mini-jeu Snake">
@@ -242,9 +243,10 @@ footer a{color:var(--gold)}
   <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 <section class="snake" aria-label="Mini-jeu Snake infini">
-  <div class="sbar"><span class="px">SNAKE INFINI</span><span id="isc">SCORE 0</span><span id="ihi">RECORD 0</span><span class="spd"><button id="islow" aria-label="Ralentir">−</button><span id="isv">x1</span><button id="ifast" aria-label="Accélérer">+</button></span></div>
+  <div class="sbar ib"><span class="px">SNAKE INFINI</span><span id="isc">SCORE 0</span><span id="imx">MAX 0 s</span><button id="iap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="ihi">RECORD 0 s</span><span class="spd"><button id="islow" aria-label="Ralentir">−</button><span id="isv">x1</span><button id="ifast" aria-label="Accélérer">+</button></span></div>
   <div class="cvw"><canvas id="icv" tabindex="0" aria-label="Snake infini : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="iplay">▶ JOUER</button></div>
-  <p class="shelp">Plus grand et plus rapide, jusqu'à x30. Quand il ne reste que 3 cases libres, le serpent arrête de grandir : tu peux jouer sans fin. Ton record reste sur ton appareil.</p>
+  <p class="shelp">Plus grand et plus rapide, jusqu'à x30. Quand il ne reste que 3 cases libres, le serpent arrête de grandir : tu peux jouer sans fin. Chaque seconde passée à la taille max te fait monter dans le classement.</p>
+  <div class="top" data-jeu="snake-infini"><b>TOP 5 SNAKE INFINI · TEMPS AU MAX</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 </div>
 <section class="clic" aria-label="Mini-jeu Doudoune Clicker">
@@ -263,10 +265,12 @@ let actif='';
 function jeuSnake(P,INF,JEU,REC){
 const $=id=>document.getElementById(P+id);const cv=$('cv'),ctx=cv.getContext('2d'),play=$('play'),sc=$('sc'),hiEl=$('hi');
 const CELL=16;let COLS=36,ROWS=INF?22:14;
-let snake,dir,queue,food,score,timer=null,alive=false,best=0,auto=false,cyc=[],ord=[];
+let snake,dir,queue,food,score,timer=null,alive=false,best=0,auto=false,cyc=[],ord=[],tMax=0,tLast=0,tEnv=0;
+const mxEl=$('mx'),fT=n=>{n=Math.floor(n);return n<60?n+' s':Math.floor(n/60)+' min '+String(n%60).padStart(2,'0')+' s'};const val=()=>INF?Math.floor(tMax):score;
+function majMax(){if(mxEl)mxEl.textContent='MAX '+fT(tMax)}
 try{best=+localStorage.getItem(REC)||0}catch(e){}
 if(JEU)window.addEventListener('jmb-reset',e=>{if(e.detail==='snake'){best=0}});
-hiEl.textContent='RECORD '+best;
+hiEl.textContent='RECORD '+(INF?fT(best):best);
 function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(44,Math.floor(w/CELL)));if(INF)ROWS=COLS>=30?24:20;build();const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=COLS*CELL*dpr;cv.height=ROWS*CELL*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;draw()}
 /* circuit qui passe par toutes les cases : le pilote automatique le suit et ne peut pas perdre */
@@ -280,7 +284,7 @@ function autoNext(){const N=COLS*ROWS,o=c=>ord[c.y*COLS+c.x],d=(a,b)=>(b-a+N)%N,
       const dn=d(hi,o(n));if(dn>bd&&dn<=dF&&dn<dT-4){bd=dn;best=n}}}
   return best}
 function rnd(){if(snake&&snake.length>=COLS*ROWS)return null;let p;do{p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}while(snake&&snake.some(s=>s.x===p.x&&s.y===p.y));return p}
-function reset(){const y=Math.floor(ROWS/2);snake=auto?[cyc[2],cyc[1],cyc[0]].map(c=>({...c})):[{x:6,y},{x:5,y},{x:4,y}];dir={x:1,y:0};queue=[];food=rnd();score=0;sc.textContent='SCORE 0'}
+function reset(){const y=Math.floor(ROWS/2);snake=auto?[cyc[2],cyc[1],cyc[0]].map(c=>({...c})):[{x:6,y},{x:5,y},{x:4,y}];dir={x:1,y:0};queue=[];food=rnd();score=0;sc.textContent='SCORE 0';tMax=0;tLast=0;tEnv=0;majMax()}
 function block(x,y,c,d){ctx.fillStyle=c;ctx.fillRect(x*CELL,y*CELL,CELL,CELL);ctx.fillStyle=d;ctx.fillRect(x*CELL,y*CELL+CELL-4,CELL,4);ctx.fillRect(x*CELL+CELL-4,y*CELL,4,CELL)}
 function draw(){
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){ctx.fillStyle=(x+y)%2?'#3b2716':'#422c19';ctx.fillRect(x*CELL,y*CELL,CELL,CELL)}
@@ -305,14 +309,15 @@ function move(){
   if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y&&(eats||s!==tl)))return over();
   snake.unshift(h);
   if(eats){score++;sc.textContent='SCORE '+score;if(JEU&&window.JMBScores){JMBScores.live('snake',score);if(score%5===0)JMBScores.envoyer('snake',score)}/* snake infini : quand il ne reste que 3 cases libres, il arrête de grandir */if(INF&&snake.length>COLS*ROWS-3)snake.pop();food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
+  if(INF){const now=performance.now();if(snake.length>=COLS*ROWS-3){if(tLast){const av=Math.floor(tMax);tMax+=(now-tLast)/1000;if(Math.floor(tMax)!==av){majMax();if(window.JMBScores){JMBScores.live('snake-infini',tMax);if(tMax-tEnv>=10){tEnv=tMax;JMBScores.envoyer('snake-infini',tMax)}}}}tLast=now}else tLast=0}
   draw();
 }
-function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem(REC,best)}catch(e){}}}
+function rec(){if(INF&&tMax>=1&&window.JMBScores)JMBScores.envoyer('snake-infini',tMax);if(val()>best){best=val();hiEl.textContent='RECORD '+(INF?fT(best):best);try{localStorage.setItem(REC,best)}catch(e){}}}
 function win(){alive=false;clearInterval(timer);rec();if(JEU&&window.JMBScores)JMBScores.envoyer('snake',score);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P", monospace';ctx.textAlign='center';ctx.fillText('GAGNÉ !',COLS*CELL/2,ROWS*CELL/2-40);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
 function over(){alive=false;clearInterval(timer);if(JEU&&window.JMBScores)JMBScores.envoyer('snake',score);
-  if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem(REC,best)}catch(e){}}
+  rec();
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);play.textContent='▶ REJOUER';play.hidden=false;auto=false}
-function start(){if(JEU&&alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score);size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true});actif=P}
+function start(){if(JEU&&alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score);if(INF&&alive)rec();size();reset();alive=true;play.hidden=true;draw();clearInterval(timer);timer=setInterval(step,speed());cv.focus({preventScroll:true});actif=P}
 play.addEventListener('click',()=>{auto=false;start()});
 const apB=$('ap');if(apB)apB.addEventListener('click',()=>{auto=true;start()});
 const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],z:[0,-1],q:[-1,0]};
@@ -324,7 +329,8 @@ cv.addEventListener('pointermove',e=>{if(!t0||!alive)return;const dx=e.clientX-t
 cv.addEventListener('pointerup',()=>{t0=null});
 new ResizeObserver(()=>{if(!alive)size()}).observe(cv.parentElement);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&alive)over()});
-window.addEventListener('pagehide',()=>{if(alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score,true)});
+window.addEventListener('pagehide',()=>{if(JEU&&alive&&score>0&&window.JMBScores)JMBScores.envoyer('snake',score,true);if(INF&&alive&&tMax>=1&&window.JMBScores)JMBScores.envoyer('snake-infini',tMax,true)});
+if(INF)window.addEventListener('jmb-reset',e=>{if(e.detail==='snake-infini'){best=0;hiEl.textContent='RECORD 0 s';try{localStorage.removeItem(REC)}catch(_){}}});
 size();
 
 }
@@ -346,18 +352,20 @@ window.JMBScores=(()=>{
   let dernier=null;
   let admin='';try{admin=localStorage.getItem('jmb-admin')||''}catch(e){}
   const bar=document.getElementById('admbar');
-  function saison(d){if(!d||!d.saison)return;for(const j of ['snake','doudoune']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
-  const vivant={snake:0,doudoune:0};
+  function saison(d){if(!d||!d.saison)return;for(const j of ['snake','snake-infini','doudoune']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
+  const vivant={snake:0,'snake-infini':0,doudoune:0};
+  const NOMS={snake:'Snake','snake-infini':'Snake infini',doudoune:'Doudoune'};
+  const fmtJ=(jeu,n)=>{n=Math.floor(n);if(jeu!=='snake-infini')return fmt(n);return n<60?n+' s':Math.floor(n/60)+' min '+String(n%60).padStart(2,'0')+' s'};
   window.addEventListener('jmb-reset',e=>{vivant[e.detail]=0});
   function liste(d,jeu){let l=((d&&d[jeu])||[]).slice();const v=Math.floor(vivant[jeu]);if(pseudo&&v>0){const i=l.findIndex(x=>String(x.nom).toLowerCase()===pseudo.toLowerCase());if(i>=0){if(v>l[i].score||jeu==='doudoune')l[i]={nom:l[i].nom,score:v}}else l.push({nom:pseudo,score:v});l.sort((a,b)=>b.score-a.score);l=l.slice(0,5)}return l}
   function live(jeu,v){if(jeu==='doudoune'?Math.floor(v)===Math.floor(vivant[jeu]):!(v>vivant[jeu]))return;vivant[jeu]=v;if(dernier&&pseudo)show(dernier)}
   function show(d){dernier=d;saison(d);bar.hidden=!admin;for(const box of document.querySelectorAll('.top')){const jeu=box.dataset.jeu,l=liste(d,jeu);
     let r=box.querySelector('.rst');if(admin&&!r){r=document.createElement('button');r.className='rst';r.textContent='RESET';r.onclick=()=>reset(jeu);box.querySelector('b').after(r)}if(!admin&&r)r.remove();
-    const ol=box.querySelector('ol'),h=l.length?l.map(x=>`<li class="${x.nom===pseudo?'moi':''}"><span>${esc(x.nom)}</span><em>${fmt(x.score)}</em>${admin?`<button class="del" data-nom="${esc(x.nom)}" title="Supprimer">✕</button>`:''}</li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>';if(ol.innerHTML!==h)ol.innerHTML=h}}
-  document.addEventListener('click',async e=>{const b=e.target.closest('.top .del');if(!b||!admin)return;const jeu=b.closest('.top').dataset.jeu,nom=b.dataset.nom;if(!confirm('Supprimer '+nom+' du classement '+(jeu==='snake'?'Snake':'Doudoune')+' ?'))return;const d=await call({action:'del',jeu,nom,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')});
-  async function reset(jeu){if(!confirm('Vider tout le classement '+(jeu==='snake'?'Snake':'Doudoune')+' ? Les parties de tous les joueurs repartiront de zéro.'))return;const d=await call({action:'reset',jeu,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')}
+    const ol=box.querySelector('ol'),h=l.length?l.map(x=>`<li class="${x.nom===pseudo?'moi':''}"><span>${esc(x.nom)}</span><em>${fmtJ(jeu,x.score)}</em>${admin?`<button class="del" data-nom="${esc(x.nom)}" title="Supprimer">✕</button>`:''}</li>`).join(''):'<li class="vide">Personne pour l\'instant : sois le premier !</li>';if(ol.innerHTML!==h)ol.innerHTML=h}}
+  document.addEventListener('click',async e=>{const b=e.target.closest('.top .del');if(!b||!admin)return;const jeu=b.closest('.top').dataset.jeu,nom=b.dataset.nom;if(!confirm('Supprimer '+nom+' du classement '+NOMS[jeu]+' ?'))return;const d=await call({action:'del',jeu,nom,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')});
+  async function reset(jeu){if(!confirm('Vider tout le classement '+NOMS[jeu]+' ? Les parties de tous les joueurs repartiront de zéro.'))return;const d=await call({action:'reset',jeu,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')}
   async function connexion(){if(admin){if(confirm('Quitter le mode admin ?'))deco();return}const pw=prompt('Mot de passe admin');if(!pw)return;const d=await call({action:'login',cle:pw});if(d&&d.admin){admin=pw;try{localStorage.setItem('jmb-admin',pw)}catch(e){}show(d);window.dispatchEvent(new Event('jmb-admin'))}else alert('Mot de passe incorrect.')}
-  async function resetTout(){if(!confirm('Vider les classements Snake ET Doudoune ? Les parties de tous les joueurs repartiront de zéro.'))return;const a=await call({action:'reset',jeu:'snake',cle:admin}),b=await call({action:'reset',jeu:'doudoune',cle:admin});if(a&&a.admin&&b&&b.admin)show(b);else alert('Action refusée.')}
+  async function resetTout(){if(!confirm('Vider les classements Snake, Snake infini ET Doudoune ? Les parties de tous les joueurs repartiront de zéro.'))return;const a=await call({action:'reset',jeu:'snake',cle:admin}),c=await call({action:'reset',jeu:'snake-infini',cle:admin}),b=await call({action:'reset',jeu:'doudoune',cle:admin});if(a&&a.admin&&c&&c.admin&&b&&b.admin)show(b);else alert('Action refusée.')}
   function deco(){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}if(dernier)show(dernier);bar.hidden=true;window.dispatchEvent(new Event('jmb-admin'))}
   document.getElementById('adm').addEventListener('click',connexion);document.getElementById('admout').addEventListener('click',deco);document.getElementById('admtout').addEventListener('click',resetTout);
   function off(){for(const ol of document.querySelectorAll('.top ol'))ol.innerHTML='<li class="vide">Classement bientôt disponible.</li>'}
@@ -383,7 +391,7 @@ window.JMBScores=(()=>{
     const d=await ajouter(jeu,score,keep);
     if(d){if(!d.refus){try{localStorage.setItem(cle(jeu),score)}catch(e){}}show(d)}
   }
-  function rattraper(){for(const j of ['snake']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
+  function rattraper(){for(const j of ['snake','snake-infini']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
   prendreJeton();  charger();setInterval(()=>{if(!document.hidden)charger()},4000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
   return{envoyer,charger,live,estAdmin:()=>!!admin};
