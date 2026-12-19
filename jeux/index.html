@@ -145,7 +145,8 @@ main{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,min
 #pmsg{color:#f0e0c8}
 .pchamp{display:flex;flex-direction:column;gap:2px}
 .pinfo{font-size:17px;line-height:1;color:#f0e0c8}
-.jeux{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.jeux{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.jeux .cmain{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.jeux .shop{grid-template-columns:repeat(2,minmax(0,1fr))}.jeux #upg{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .jeux .snake{max-width:none;margin:0}
 @media(max-width:900px){.jeux{grid-template-columns:minmax(0,1fr)}}
 .clic{background:#2b1b0e;border:6px solid #fff;box-shadow:8px 8px 0 #3a2714;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -229,7 +230,7 @@ footer a{color:var(--gold)}
 <section class="snake" aria-label="Mini-jeu Snake">
   <div class="sbar"><span class="px">SNAKE</span><span id="sc">SCORE 0</span><button id="ap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="hi">RECORD 0</span><span class="spd"><button id="slow" aria-label="Ralentir">−</button><span id="sv">x1</span><button id="fast" aria-label="Accélérer">+</button></span></div>
   <div class="cvw"><canvas id="cv" tabindex="0" aria-label="Mini-jeu Snake : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="play">▶ JOUER</button></div>
-  <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +.</p>
+  <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +. Snake infini : quand il ne reste que 3 cases libres, le serpent arrête de grandir et tu peux jouer sans fin.</p>
   <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 <section class="clic" aria-label="Mini-jeu Doudoune Clicker">
@@ -245,12 +246,12 @@ footer a{color:var(--gold)}
 <script>
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),play=document.getElementById('play'),sc=document.getElementById('sc'),hiEl=document.getElementById('hi');
-const CELL=16,ROWS=14;let COLS=36;
+const CELL=16;let COLS=36,ROWS=22;
 let snake,dir,queue,food,score,timer=null,alive=false,best=0,auto=false,cyc=[],ord=[];
 try{best=+localStorage.getItem('jmb-snake')||0}catch(e){}
 window.addEventListener('jmb-reset',e=>{if(e.detail==='snake'){best=0}});
 hiEl.textContent='RECORD '+best;
-function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(44,Math.floor(w/CELL)));build();const dpr=Math.min(2,window.devicePixelRatio||1);
+function size(){const w=cv.parentElement.clientWidth;COLS=Math.max(14,Math.min(48,Math.floor(w/CELL)));ROWS=COLS>=30?24:20;build();const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=COLS*CELL*dpr;cv.height=ROWS*CELL*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;draw()}
 /* circuit qui passe par toutes les cases : le pilote automatique le suit et ne peut pas perdre */
 function build(){cyc=[];for(let x=0;x<COLS;x++)cyc.push({x,y:0});
@@ -273,12 +274,12 @@ function draw(){
   const h=snake[0];ctx.fillStyle='#111';const ex=dir.x?(dir.x>0?10:3):3,ey=dir.y?(dir.y>0?10:3):3;
   if(dir.x){ctx.fillRect(h.x*CELL+ex,h.y*CELL+3,3,3);ctx.fillRect(h.x*CELL+ex,h.y*CELL+9,3,3)}else{ctx.fillRect(h.x*CELL+3,h.y*CELL+ey,3,3);ctx.fillRect(h.x*CELL+9,h.y*CELL+ey,3,3)}
 }
-const LV=[.5,1,1.5,2,3,5,10];let lv=1;try{const r=localStorage.getItem('jmb-snake-speed');if(r!==null&&LV[+r]!==undefined)lv=+r}catch(e){}
+const LV=[.5,1,1.5,2,3,5,10,15,20,30];let lv=1;try{const r=localStorage.getItem('jmb-snake-speed');if(r!==null&&LV[+r]!==undefined)lv=+r}catch(e){}
 const sv=document.getElementById('sv'),slow=document.getElementById('slow'),fast=document.getElementById('fast');
 function showSpd(){sv.textContent='x'+String(LV[lv]).replace('.',',');slow.disabled=lv===0;fast.disabled=lv===LV.length-1}
 function setLv(n){lv=Math.max(0,Math.min(LV.length-1,n));showSpd();try{localStorage.setItem('jmb-snake-speed',lv)}catch(e){}if(alive){clearInterval(timer);timer=setInterval(step,speed())}}
 slow.addEventListener('click',()=>setLv(lv-1));fast.addEventListener('click',()=>setLv(lv+1));showSpd();
-function speed(){return Math.max(8,(auto?120:Math.max(60,120-score*3))/LV[lv])}
+function speed(){return Math.max(5,(auto?100:Math.max(45,100-score*2))/LV[lv])}
 function step(){move()}
 function move(){
   let h;
@@ -287,7 +288,7 @@ function move(){
   const tl=snake[snake.length-1],eats=food&&h.x===food.x&&h.y===food.y;
   if(h.x<0||h.y<0||h.x>=COLS||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y&&(eats||s!==tl)))return over();
   snake.unshift(h);
-  if(eats){score++;sc.textContent='SCORE '+score;if(window.JMBScores){JMBScores.live('snake',score);if(score%5===0)JMBScores.envoyer('snake',score)}food=rnd();if(!food){draw();return win()}clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
+  if(eats){score++;sc.textContent='SCORE '+score;if(window.JMBScores){JMBScores.live('snake',score);if(score%5===0)JMBScores.envoyer('snake',score)}/* snake infini : quand il ne reste que 3 cases libres, il arrête de grandir */if(snake.length>COLS*ROWS-3)snake.pop();food=rnd();clearInterval(timer);timer=setInterval(step,speed())}else snake.pop();
   draw();
 }
 function rec(){if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-snake',best)}catch(e){}}}
