@@ -246,11 +246,11 @@ footer a{color:var(--gold)}
   <p class="shelp">Flèches du clavier ou glisse le doigt pour diriger. Mange les pommes, évite les murs et ta queue. Règle la vitesse avec − et +.</p>
   <div class="top" data-jeu="snake"><b>TOP 5 SNAKE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
-<section class="snake" aria-label="Mini-jeu Snake infini">
-  <div class="sbar ib"><span class="px">SNAKE INFINI</span><span id="isc">SCORE 0</span><span id="imx">MAX 0 s</span><button id="iap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="ihi">RECORD 0 s</span><span class="spd"><button id="islow" aria-label="Ralentir">−</button><span id="isv">x1</span><button id="ifast" aria-label="Accélérer">+</button></span></div>
-  <div class="cvw"><canvas id="icv" tabindex="0" aria-label="Snake infini : flèches du clavier ou glisse le doigt pour diriger"></canvas><button id="iplay">▶ JOUER</button></div>
-  <p class="shelp">Plus grand et plus rapide, jusqu'à x100. Quand il ne reste que 3 cases libres, le serpent arrête de grandir : tu peux jouer sans fin. Chaque seconde passée à la taille max te fait monter dans le classement.</p>
-  <div class="top" data-jeu="snake-infini"><b>TOP 5 SNAKE INFINI · TEMPS AU MAX</b><ol><li class="vide">Chargement…</li></ol></div>
+<section class="snake flappy" aria-label="Mini-jeu Flappy Doudoune">
+  <div class="sbar"><span class="px">FLAPPY DOUDOUNE</span><span id="fsc">SCORE 0</span><button id="fap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="fhi">RECORD 0</span></div>
+  <div class="cvw"><canvas id="fcv" tabindex="0" aria-label="Flappy Doudoune : clique, touche l'écran ou appuie sur espace pour voler"></canvas><button id="fplay">▶ JOUER</button></div>
+  <p class="shelp">Clique, touche l'écran ou appuie sur espace pour faire voler la doudoune. Passe entre les piliers sans les toucher : chaque pilier passé rapporte 1 point.</p>
+  <div class="top" data-jeu="flappy"><b>TOP 5 FLAPPY DOUDOUNE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 </div>
 <div class="gcol">
@@ -261,12 +261,6 @@ footer a{color:var(--gold)}
   <div class="shop" id="shop"></div></div>
   <div class="upg"><b class="upt" aria-label="Améliorations de luxe">AMELIORATIONS<br class="m"> DE LUXE <small>achat unique</small></b><div id="upg"></div></div>
   <div class="top" data-jeu="doudoune"><b>TOP 5 DOUDOUNES</b><ol><li class="vide">Chargement…</li></ol></div>
-</section>
-<section class="snake flappy" aria-label="Mini-jeu Flappy Doudoune">
-  <div class="sbar"><span class="px">FLAPPY DOUDOUNE</span><span id="fsc">SCORE 0</span><button id="fap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="fhi">RECORD 0</span></div>
-  <div class="cvw"><canvas id="fcv" tabindex="0" aria-label="Flappy Doudoune : clique, touche l'écran ou appuie sur espace pour voler"></canvas><button id="fplay">▶ JOUER</button></div>
-  <p class="shelp">Clique, touche l'écran ou appuie sur espace pour faire voler la doudoune. Passe entre les piliers sans les toucher : chaque pilier passé rapporte 1 point.</p>
-  <div class="top" data-jeu="flappy"><b>TOP 5 FLAPPY DOUDOUNE</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 </div>
 </div><footer>© 2026 JMB · <a href="/mentions-legales/">Mentions légales</a> · <a href="/mentions-legales/#donnees">Tes données</a> · <a href="/mentions-legales/#cookies">Cookies</a></footer></div>
@@ -374,7 +368,6 @@ size();
 
 }
 jeuSnake('','',true,'jmb-snake');
-jeuSnake('i',true,false,'jmb-snake-infini');
 }
 </script>
 <script>
@@ -450,7 +443,7 @@ window.JMBScores=(()=>{
   let dernier=null;
   let admin='';try{admin=localStorage.getItem('jmb-admin')||''}catch(e){}
   const bar=document.getElementById('admbar');
-  function saison(d){if(!d||!d.saison)return;for(const j of ['snake','snake-infini','doudoune','flappy']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
+  function saison(d){if(!d||!d.saison)return;for(const j of ['snake','doudoune','flappy']){const k='jmb-saison-'+j,v=String(d.saison[j]||0);let old=null;try{old=localStorage.getItem(k)}catch(e){}if(old!==null&&old!==v)window.dispatchEvent(new CustomEvent('jmb-reset',{detail:j}));try{localStorage.setItem(k,v)}catch(e){}}}
   const vivant={snake:0,'snake-infini':0,doudoune:0,flappy:0};
   const NOMS={snake:'Snake','snake-infini':'Snake infini',doudoune:'Doudoune',flappy:'Flappy Doudoune'};
   const fmtJ=(jeu,n)=>{n=Math.floor(n);if(jeu!=='snake-infini')return fmt(n);return n<60?n+' s':Math.floor(n/60)+' min '+String(n%60).padStart(2,'0')+' s'};
@@ -463,7 +456,7 @@ window.JMBScores=(()=>{
   document.addEventListener('click',async e=>{const b=e.target.closest('.top .del');if(!b||!admin)return;const jeu=b.closest('.top').dataset.jeu,nom=b.dataset.nom;if(!confirm('Supprimer '+nom+' du classement '+NOMS[jeu]+' ?'))return;const d=await call({action:'del',jeu,nom,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')});
   async function reset(jeu){if(!confirm('Vider tout le classement '+NOMS[jeu]+' ? Les parties de tous les joueurs repartiront de zéro.'))return;const d=await call({action:'reset',jeu,cle:admin});if(d&&d.admin)show(d);else alert('Action refusée.')}
   async function connexion(){if(admin){if(confirm('Quitter le mode admin ?'))deco();return}const pw=prompt('Mot de passe admin');if(!pw)return;const d=await call({action:'login',cle:pw});if(d&&d.admin){admin=pw;try{localStorage.setItem('jmb-admin',pw)}catch(e){}show(d);window.dispatchEvent(new Event('jmb-admin'))}else alert('Mot de passe incorrect.')}
-  async function resetTout(){if(!confirm('Vider les classements Snake, Snake infini, Doudoune ET Flappy ? Les parties de tous les joueurs repartiront de zéro.'))return;const a=await call({action:'reset',jeu:'snake',cle:admin}),c=await call({action:'reset',jeu:'snake-infini',cle:admin}),f=await call({action:'reset',jeu:'flappy',cle:admin}),b=await call({action:'reset',jeu:'doudoune',cle:admin});if(a&&a.admin&&c&&c.admin&&f&&f.admin&&b&&b.admin)show(b);else alert('Action refusée.')}
+  async function resetTout(){if(!confirm('Vider les classements Snake, Doudoune ET Flappy ? Les parties de tous les joueurs repartiront de zéro.'))return;const a=await call({action:'reset',jeu:'snake',cle:admin}),f=await call({action:'reset',jeu:'flappy',cle:admin}),b=await call({action:'reset',jeu:'doudoune',cle:admin});if(a&&a.admin&&f&&f.admin&&b&&b.admin)show(b);else alert('Action refusée.')}
   function deco(){admin='';try{localStorage.removeItem('jmb-admin')}catch(e){}if(dernier)show(dernier);bar.hidden=true;window.dispatchEvent(new Event('jmb-admin'))}
   document.getElementById('adm').addEventListener('click',connexion);document.getElementById('admout').addEventListener('click',deco);document.getElementById('admtout').addEventListener('click',resetTout);
   function off(){for(const ol of document.querySelectorAll('.top ol'))ol.innerHTML='<li class="vide">Classement bientôt disponible.</li>'}
@@ -489,7 +482,7 @@ window.JMBScores=(()=>{
     const d=await ajouter(jeu,score,keep);
     if(d){if(!d.refus){try{localStorage.setItem(cle(jeu),score)}catch(e){}}show(d)}
   }
-  function rattraper(){for(const j of ['snake','snake-infini','flappy']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
+  function rattraper(){for(const j of ['snake','flappy']){let b=0;try{b=+localStorage.getItem('jmb-best-'+j)||0}catch(e){}if(b)envoyer(j,b)}}
   prendreJeton();  charger();setInterval(()=>{if(!document.hidden)charger()},4000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)charger()});
   return{envoyer,charger,live,estAdmin:()=>!!admin};
