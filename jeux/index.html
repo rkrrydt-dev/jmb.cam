@@ -263,7 +263,7 @@ footer a{color:var(--gold)}
   <div class="top" data-jeu="doudoune"><b>TOP 5 DOUDOUNES</b><ol><li class="vide">Chargement…</li></ol></div>
 </section>
 <section class="snake flappy" aria-label="Mini-jeu Flappy Doudoune">
-  <div class="sbar"><span class="px">FLAPPY DOUDOUNE</span><span id="fsc">SCORE 0</span><span id="fhi">RECORD 0</span></div>
+  <div class="sbar"><span class="px">FLAPPY DOUDOUNE</span><span id="fsc">SCORE 0</span><button id="fap" tabindex="-1" aria-label="Pilote automatique" style="width:28px;height:28px;opacity:0;border:0;padding:0;background:none;cursor:default"></button><span id="fhi">RECORD 0</span></div>
   <div class="cvw"><canvas id="fcv" tabindex="0" aria-label="Flappy Doudoune : clique, touche l'écran ou appuie sur espace pour voler"></canvas><button id="fplay">▶ JOUER</button></div>
   <p class="shelp">Clique, touche l'écran ou appuie sur espace pour faire voler la doudoune. Passe entre les piliers sans les toucher : chaque pilier passé rapporte 1 point.</p>
   <div class="top" data-jeu="flappy"><b>TOP 5 FLAPPY DOUDOUNE</b><ol><li class="vide">Chargement…</li></ol></div>
@@ -383,7 +383,7 @@ jeuSnake('i',true,false,'jmb-snake-infini');
 const cv=document.getElementById('fcv'),ctx=cv.getContext('2d'),play=document.getElementById('fplay'),sc=document.getElementById('fsc'),hiEl=document.getElementById('fhi');
 const W=480,H=360,SOL=40,GAP=118,PW=54,VIT=150,ESP=230,GRAV=1500,SAUT=-430;
 const img=new Image();img.src='/doudoune.webp';
-let y,vy,piliers,score,best=0,etat='pret',dist,acc=0,tPrec=0,sol=0,nuages=[];
+let auto=false,y,vy,piliers,score,best=0,etat='pret',dist,acc=0,tPrec=0,sol=0,nuages=[];
 try{best=+localStorage.getItem('jmb-flappy')||0}catch(e){}
 hiEl.textContent='RECORD '+best;
 window.addEventListener('jmb-reset',e=>{if(e.detail==='flappy'){best=0;hiEl.textContent='RECORD 0';try{localStorage.removeItem('jmb-flappy')}catch(_){}}});
@@ -410,6 +410,7 @@ function dessiner(){
   if(etat==='fini'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd23f';ctx.font='20px "Press Start 2P"';ctx.textAlign='center';ctx.fillText('PERDU',W/2,H/2-50);ctx.fillStyle='#fff';ctx.font='12px "Press Start 2P"';ctx.fillText('SCORE '+score,W/2,H/2-20)}
 }
 function pas(dt){
+  if(auto){const p=piliers.find(q=>q.x+PW>110-14);const cible=p?p.top+GAP-30:H*.5;if(y>cible&&vy>0)vy=SAUT}
   vy+=GRAV*dt;y+=vy*dt;if(y<14){y=14;vy=0}
   const dx=VIT*dt*(1+Math.min(score,40)*.006);dist+=dx;sol+=dx;
   for(const n of nuages){n.x-=dx*.25;if(n.x+n.l<0){n.x=W+Math.random()*60;n.y=20+Math.random()*120}}
@@ -421,11 +422,12 @@ function pas(dt){
   for(const p of piliers){if(r.x+r.w>p.x-4&&r.x<p.x+PW+4&&(r.y<p.top||r.y+r.h>p.top+GAP))return fin()}
 }
 function boucle(t){if(etat!=='jeu')return;const dt=Math.min(.05,(t-(tPrec||t))/1000);tPrec=t;acc+=dt;while(acc>=1/120){pas(1/120);acc-=1/120;if(etat!=='jeu')break}dessiner();if(etat==='jeu')requestAnimationFrame(boucle)}
-function sauter(){if(etat==='jeu')vy=SAUT;else demarrer()}
+function sauter(){if(etat==='jeu'){auto=false;vy=SAUT}else{auto=false;demarrer()}}
 function demarrer(){init();etat='jeu';vy=SAUT;acc=0;tPrec=0;play.hidden=true;cv.focus({preventScroll:true});requestAnimationFrame(boucle)}
 function fin(){etat='fini';dessiner();if(score>best){best=score;hiEl.textContent='RECORD '+best;try{localStorage.setItem('jmb-flappy',best)}catch(e){}}
   if(score>0&&window.JMBScores)JMBScores.envoyer('flappy',score);play.textContent='▶ REJOUER';play.hidden=false}
-play.addEventListener('click',demarrer);
+play.addEventListener('click',()=>{auto=false;demarrer()});
+document.getElementById('fap').addEventListener('click',()=>{auto=true;demarrer()});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();sauter()});
 cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter'){e.preventDefault();sauter()}});
 document.addEventListener('keydown',e=>{if(etat==='jeu'&&(e.key===' '||e.key==='ArrowUp')&&document.activeElement===cv){e.preventDefault()}});
